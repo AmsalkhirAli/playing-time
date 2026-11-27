@@ -229,6 +229,11 @@ label.lbl{display:block;font-size:14px;color:var(--muted);margin:0 0 4px}
 .season b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:24px;margin-right:3px}
 .track .awayseg{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--surface2) 0 4px,var(--line) 4px 8px)}
 .tabs button{font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--surface);border-radius:10px;font-weight:600;padding:8px 10px}
+.seg button.act{background:var(--turf);border-color:var(--turf);color:#fff}
+.toast.upd{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px}
+.toast.upd[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -236,7 +241,7 @@ label.lbl{display:block;font-size:14px;color:var(--muted);margin:0 0 4px}
   <div class="hd">
     <div class="per"><span id="perNum">P1</span><small id="perOf">/ 4</small></div>
     <div class="clockwrap"><div class="clock" id="clock">0:00</div><div class="rem" id="rem"></div></div>
-    <div class="state" id="state">Ready</div>
+    <div class="state" id="state"></div>
   </div>
   <div class="score" id="score" hidden>
     <button class="sc" id="sUs"><i>+</i><span class="tn" id="tnUs"></span><b id="scUs">0</b></button>
@@ -244,15 +249,15 @@ label.lbl{display:block;font-size:14px;color:var(--muted);margin:0 0 4px}
     <button class="sc" id="sThem"><b id="scThem">0</b><span class="tn" id="tnThem"></span><i>+</i></button>
   </div>
   <div class="ctrl">
-    <button class="btn primary" id="bStart">Kick-off</button>
-    <button class="btn" id="bNext">End P1</button>
-    <button class="btn" id="bUndo" aria-label="Undo last change">↶ Undo</button>
+    <button class="btn primary" id="bStart"></button>
+    <button class="btn" id="bNext"></button>
+    <button class="btn" id="bUndo"></button>
   </div>
   <nav class="tabs">
-    <button data-tab="team">Team</button>
-    <button data-tab="game">Game</button>
-    <button data-tab="stats">Stats</button>
-    <button data-tab="history">History</button>
+    <button data-tab="team"></button>
+    <button data-tab="game"></button>
+    <button data-tab="stats"></button>
+    <button data-tab="history"></button>
   </nav>
 </header>
 <main>
@@ -260,17 +265,195 @@ label.lbl{display:block;font-size:14px;color:var(--muted);margin:0 0 4px}
   <section class="tab" id="tab-game" hidden></section>
   <section class="tab" id="tab-stats" hidden>
     <div id="statsBody"></div>
-    <div class="panel" id="sharePanel"><button class="btn primary" id="bShare" style="width:100%">Share summary</button></div>
+    <div class="panel" id="sharePanel"><button class="btn primary" id="bShare" style="width:100%"></button></div>
   </section>
   <section class="tab" id="tab-history" hidden></section>
 </main>
 <div class="selbar" id="selbar" hidden><div class="in2"><p id="selText"></p><span id="selBtns"></span></div></div>
-<div class="modal" id="modal" hidden><div class="box"><p id="mText"></p><div class="row"><button class="btn" id="mNo">Cancel</button><button class="btn primary" id="mYes">OK</button></div></div></div>
-<div class="sheet" id="sheet" hidden><div class="box"><h2 id="shT"></h2><div class="shb" id="shB"></div><button class="btn" id="shX">Cancel</button></div></div>
+<div class="modal" id="modal" hidden><div class="box"><p id="mText"></p><div class="row"><button class="btn" id="mNo"></button><button class="btn primary" id="mYes"></button></div></div></div>
+<div class="sheet" id="sheet" hidden><div class="box"><h2 id="shT"></h2><div class="shb" id="shB"></div><button class="btn" id="shX"></button></div></div>
 <div class="toast" id="toast" hidden></div>
+<div class="toast upd" id="upd" hidden><span id="updT"></span><button class="btn sm primary" id="updB"></button></div>
 
 <script>
 (function(){
+/* ---------- translations ---------- */
+const LOCALE={en:'en-GB',nl:'nl-BE',fr:'fr-BE'};
+const LANGNAME={en:'English',nl:'Nederlands',fr:'Français'};
+const L={
+en:{
+  tab_team:'Team',tab_game:'Game',tab_stats:'Stats',tab_history:'History',
+  kickoff:'Kick-off',startP:'Start P{p}',pause:'Pause',resume:'Resume',extra:'Play extra time',fulltime:'Full time',endP:'End P{p}',endMatch:'End match',
+  undo:'↶ Undo',undoAria:'Undo last change',
+  st_live:'Live',st_timeup:'Time up',st_break:'Break',st_paused:'Paused',st_ready:'Ready',st_selecting:'Selecting',st_nogame:'No game',
+  left:'{t} left',over:'+{t} over',totalPlayed:'total played',
+  us:'Us',opponent:'Opponent',goalFor:'Goal for {x}',
+  team:'Team',teamName:'Team name',teamPh:'e.g. FC Example U10',language:'Language',
+  format:'Match format',periods:'Periods',minutesEach:'Minutes each',onPitchN:'Players on pitch',less:'Less',more:'More',
+  formatHint:'{p} × {m} min = {t} per game, {n} on the pitch.',
+  addPlayers:'Add players',shirt:'Shirt number',playerName:'Player name',add:'Add',pasteList:'Paste a whole list',
+  pastePh:'One player per line, number first if you like:\n1 Sam\n7 Rayan\n10 Adam',addAll:'Add all',
+  playersN:'Players: {n}',noPlayers:'No players yet.',fullGame:'📌 Full game',fullGameTitle:'Always plays the full game',
+  teamHint:'📌 Full game marks someone who always plays the whole game, like a keeper. Who plays, comes late or is absent is set per game on the <b>Game</b> tab.',
+  goToGame:'Go to the game →',removeAria:'Remove {x}',removeQ:'Remove {x} from the team? Past games keep their minutes.',removeBtn:'Remove',playersAdded:'{n} players added',
+  addFirst:'Add your players first.',setupTeam:'Set up your team',
+  newGame:'New game',oppLabel:'Opponent',oppPh:'e.g. FC Rivals',date:'Date',nextWho:'Next: who’s playing? →',
+  lastGame:'Last game: {d}, {r}. All finished games are in {h}.',
+  whoPlays:'Who’s playing?',tapHint:'Tap a name to change it: ✓ Playing → ⏱ Late → – Not playing.',
+  pill_play:'✓ Playing',pill_late:'⏱ Late',pill_out:'– Not playing',cnt_play:'playing',cnt_late:'late',cnt_out:'not playing',
+  fair_none:'Nobody is playing yet.',fair_all:'Everyone playing can play the whole game ({t}).',
+  fair_rot:'{n} players rotating for {s} places: fair share about <b>{t}</b> each ({pct}%).',
+  lateJoinHint:' Late players join the rotation when you mark them arrived.',
+  nextLineup:'Next: pick the lineup →',cancelGame:'Cancel this game',cancelGameQ:'Cancel this game?',
+  deleteGame:'Delete this game',deleteGameQ:'Delete this game? Its minutes, score and log are lost.',deleteBtn:'Delete',
+  vs:'vs',changeWho:'Change who’s playing',
+  ftNote:'<b>Full time: {r}.</b> The game is saved in History. The <b>Stats</b> tab has the minutes per player.',nextGameBtn:'Start the next game',
+  timeUp:'<b>Time up for P{p}.</b> Tap “{b}”, then make your changes for the next period.',
+  countOn:'<b>{a} of {n}</b> on the pitch.',tapBenchOn:'Tap a bench player to send them on.',moveSomeone:'Move someone to the bench.',
+  introSwap:'Tap a player on the pitch, then a bench player, to swap them. Tap Kick-off when the game starts.',
+  sugg:'Fairest change now: {in} on for {out}',suggSmall:'{a} is {t} further behind their fair share than {b}',makeChange:'Make change',
+  autoP:'Pick fairest lineup for P{p}',autoStart:'Pick a starting lineup for me',
+  onPitchH:'On the pitch',nobodyYet:'Nobody yet.',benchH:'Bench',benchSub:'most time needed first',benchEmpty:'Bench is empty.',
+  notPlaying:'Not playing',latestEvents:'Latest events',
+  ofT:'of {t}',toGo:'{t} to go',fairDone:'✓ fair share',onT:'on {t}',offT:'off {t}',
+  notHereYet:'⏱ Not here yet',tapWhenArrive:'Tap when they arrive',
+  selNotHere:'{x} isn’t here yet.',arrived:'Arrived',notComing:'Not coming',selNotPlaying:'{x} isn’t playing.',selNotPlayingToday:'{x} isn’t playing today.',
+  joinsNow:'Joins now',playsToday:'Plays today',selected:'{x} selected.',tapBenchSwap:'Tap a bench player to swap.',tapPitchSwap:'Tap a player on the pitch to swap.',
+  toBench:'Move to bench',leavesGame:'Leaves game',cancel:'Cancel',ok:'OK',
+  undone:'Undone',lineupPicked:'Lineup picked',isHere:'{x} is here',goalToast:'Goal! {s}',kickOffFirst:'Kick off first',copied:'Summary copied',noCopy:'Copy not available here',
+  whoScored:'Who scored for {x}?',dontKnow:'Don’t know / own goal',removeGoalQ:'Remove this goal?',removeGoalAria:'Remove goal',
+  endEarlyQ:'{w} now? Only {a} of {b} played.',endTheMatch:'End the match',endPeriodBtn:'End period',
+  noGameInProgress:'No game in progress.',seePast:'See past games',notStarted:'Not started',
+  minutesPerPlayer:'Minutes per player',th_player:'Player',th_played:'Played',th_bench:'Bench',th_fair:'Fair share',
+  redHint:'Red means more than 2 minutes behind their fair share by now.',timelineH:'Who was on, who was on the bench',
+  lg_on:'On the pitch',lg_bench:'Bench',lg_away:'Not there',matchLog:'Match log',share:'Share summary',
+  late_na:'late, not arrived',arrivedAt:'late, arrived P{p} {t}',joinedAt:'joined P{p} {t}',leftAt:'left P{p} {t}',
+  allGames:'← All games',delHist:'Delete this game from History',delHistQ:'Delete this game from History? This can’t be undone.',
+  histEmpty:'Finished games appear here, with season totals.',season:'Season',s_games:'games',s_won:'won',s_drawn:'drawn',s_lost:'lost',s_goals:'goals',
+  th_games:'Games',th_minutes:'Minutes',th_perGame:'Per game',gamesH:'Games',newestFirst:'newest first',W:'W',D:'D',L:'L',
+  goalsLine:'Goals: ',ptFull:'Playing time, full match ({t})',ptAfter:'Playing time after P{p} {t}',notPlayingLine:'Not playing: ',
+  nobody:'nobody',updateReady:'A new version is ready.',reload:'Reload',
+  log_start:'Start of P{p}. Bench: {b}',log_startLate:'. Not arrived yet: {l}',log_in:'In: {x}',log_out:'Out: {x}',log_swap:'{a} on for {b}',
+  log_arrived:'Arrived late: {x}',log_joined:'Joined: {x}',log_notComing:'Not coming: {x}',log_left:'Left the game: {x}',
+  log_goalUs:'Goal {t}{sc}. {s}',log_goalThem:'Goal {t}. {s}',log_goalRemoved:'Goal removed. {s}',log_lineup:'Lineup set for P{p}. Bench: {b}',
+  log_end:'End of P{p}',log_timeUp:'Time up'
+},
+nl:{
+  tab_team:'Team',tab_game:'Wedstrijd',tab_stats:'Stats',tab_history:'Historiek',
+  kickoff:'Aftrap',startP:'Start P{p}',pause:'Pauze',resume:'Hervatten',extra:'Verder spelen',fulltime:'Einde',endP:'Einde P{p}',endMatch:'Einde match',
+  undo:'↶ Terug',undoAria:'Laatste wijziging ongedaan maken',
+  st_live:'Bezig',st_timeup:'Tijd om',st_break:'Rust',st_paused:'Gepauzeerd',st_ready:'Klaar',st_selecting:'Selectie',st_nogame:'Geen match',
+  left:'nog {t}',over:'+{t} extra',totalPlayed:'totaal gespeeld',
+  us:'Wij',opponent:'Tegenstander',goalFor:'Doelpunt voor {x}',
+  team:'Team',teamName:'Teamnaam',teamPh:'bv. FC Voorbeeld U10',language:'Taal',
+  format:'Wedstrijdformaat',periods:'Periodes',minutesEach:'Minuten per periode',onPitchN:'Spelers op het veld',less:'Minder',more:'Meer',
+  formatHint:'{p} × {m} min = {t} per wedstrijd, {n} op het veld.',
+  addPlayers:'Spelers toevoegen',shirt:'Rugnummer',playerName:'Naam speler',add:'Toevoegen',pasteList:'Een hele lijst plakken',
+  pastePh:'Eén speler per lijn, eventueel eerst het nummer:\n1 Sam\n7 Rayan\n10 Adam',addAll:'Alles toevoegen',
+  playersN:'Spelers: {n}',noPlayers:'Nog geen spelers.',fullGame:'📌 Hele match',fullGameTitle:'Speelt altijd de hele match',
+  teamHint:'📌 Hele match is voor iemand die altijd de hele wedstrijd speelt, zoals de keeper. Wie speelt, te laat komt of afwezig is, kies je per wedstrijd op het tabblad <b>Wedstrijd</b>.',
+  goToGame:'Naar de wedstrijd →',removeAria:'{x} verwijderen',removeQ:'{x} uit het team verwijderen? Vorige wedstrijden behouden hun minuten.',removeBtn:'Verwijderen',playersAdded:'{n} spelers toegevoegd',
+  addFirst:'Voeg eerst je spelers toe.',setupTeam:'Team instellen',
+  newGame:'Nieuwe wedstrijd',oppLabel:'Tegenstander',oppPh:'bv. FC Rivalen',date:'Datum',nextWho:'Volgende: wie speelt er? →',
+  lastGame:'Vorige wedstrijd: {d}, {r}. Alle gespeelde wedstrijden staan in {h}.',
+  whoPlays:'Wie speelt er?',tapHint:'Tik op een naam om te wisselen: ✓ Speelt → ⏱ Te laat → – Speelt niet.',
+  pill_play:'✓ Speelt',pill_late:'⏱ Te laat',pill_out:'– Speelt niet',cnt_play:'spelen',cnt_late:'te laat',cnt_out:'spelen niet',
+  fair_none:'Nog niemand speelt.',fair_all:'Iedereen die speelt, kan de hele wedstrijd spelen ({t}).',
+  fair_rot:'{n} spelers wisselen af voor {s} plaatsen: eerlijk deel ongeveer <b>{t}</b> per speler ({pct}%).',
+  lateJoinHint:' Wie te laat is, doet mee zodra je hem of haar als aangekomen markeert.',
+  nextLineup:'Volgende: opstelling kiezen →',cancelGame:'Deze wedstrijd annuleren',cancelGameQ:'Deze wedstrijd annuleren?',
+  deleteGame:'Deze wedstrijd verwijderen',deleteGameQ:'Deze wedstrijd verwijderen? Minuten, score en verslag gaan verloren.',deleteBtn:'Verwijderen',
+  vs:'tegen',changeWho:'Wie speelt er? aanpassen',
+  ftNote:'<b>Einde: {r}.</b> De wedstrijd is bewaard in Historiek. Het tabblad <b>Stats</b> toont de minuten per speler.',nextGameBtn:'Volgende wedstrijd starten',
+  timeUp:'<b>Tijd om voor P{p}.</b> Tik op “{b}” en doe daarna je wissels voor de volgende periode.',
+  countOn:'<b>{a} van {n}</b> op het veld.',tapBenchOn:'Tik op een bankspeler om hem of haar in te brengen.',moveSomeone:'Zet iemand op de bank.',
+  introSwap:'Tik op een speler op het veld en daarna op een bankspeler om te wisselen. Tik op Aftrap als de wedstrijd begint.',
+  sugg:'Eerlijkste wissel nu: {in} erin voor {out}',suggSmall:'{a} staat {t} verder achter op het eerlijke deel dan {b}',makeChange:'Wissel doen',
+  autoP:'Eerlijkste opstelling voor P{p}',autoStart:'Kies een basisopstelling voor mij',
+  onPitchH:'Op het veld',nobodyYet:'Nog niemand.',benchH:'Bank',benchSub:'meeste tijd nodig eerst',benchEmpty:'De bank is leeg.',
+  notPlaying:'Speelt niet',latestEvents:'Laatste gebeurtenissen',
+  ofT:'van {t}',toGo:'nog {t}',fairDone:'✓ eerlijk deel',onT:'speelt {t}',offT:'bank {t}',
+  notHereYet:'⏱ Nog niet hier',tapWhenArrive:'Tik bij aankomst',
+  selNotHere:'{x} is er nog niet.',arrived:'Aangekomen',notComing:'Komt niet',selNotPlaying:'{x} speelt niet.',selNotPlayingToday:'{x} speelt vandaag niet.',
+  joinsNow:'Doet nu mee',playsToday:'Speelt vandaag',selected:'{x} gekozen.',tapBenchSwap:'Tik op een bankspeler om te wisselen.',tapPitchSwap:'Tik op een speler op het veld om te wisselen.',
+  toBench:'Naar de bank',leavesGame:'Verlaat de match',cancel:'Annuleren',ok:'OK',
+  undone:'Ongedaan gemaakt',lineupPicked:'Opstelling gekozen',isHere:'{x} is er',goalToast:'Goal! {s}',kickOffFirst:'Eerst de aftrap geven',copied:'Samenvatting gekopieerd',noCopy:'Kopiëren lukt hier niet',
+  whoScored:'Wie scoorde voor {x}?',dontKnow:'Weet niet / eigen doelpunt',removeGoalQ:'Dit doelpunt verwijderen?',removeGoalAria:'Doelpunt verwijderen',
+  endEarlyQ:'{w}? Pas {a} van {b} gespeeld.',endTheMatch:'De wedstrijd nu beëindigen',endPeriodBtn:'Periode beëindigen',
+  noGameInProgress:'Geen wedstrijd bezig.',seePast:'Vorige wedstrijden bekijken',notStarted:'Niet begonnen',
+  minutesPerPlayer:'Minuten per speler',th_player:'Speler',th_played:'Gespeeld',th_bench:'Bank',th_fair:'Eerlijk deel',
+  redHint:'Rood betekent meer dan 2 minuten achter op het eerlijke deel.',timelineH:'Wie stond op het veld, wie op de bank',
+  lg_on:'Op het veld',lg_bench:'Bank',lg_away:'Niet aanwezig',matchLog:'Wedstrijdverslag',share:'Samenvatting delen',
+  late_na:'te laat, nog niet aangekomen',arrivedAt:'te laat, aangekomen P{p} {t}',joinedAt:'kwam erbij P{p} {t}',leftAt:'vertrokken P{p} {t}',
+  allGames:'← Alle wedstrijden',delHist:'Deze wedstrijd uit Historiek verwijderen',delHistQ:'Deze wedstrijd uit Historiek verwijderen? Dit kan niet ongedaan worden.',
+  histEmpty:'Gespeelde wedstrijden verschijnen hier, met de seizoenstotalen.',season:'Seizoen',s_games:'wedstrijden',s_won:'gewonnen',s_drawn:'gelijk',s_lost:'verloren',s_goals:'doelpunten',
+  th_games:'Wedstr.',th_minutes:'Minuten',th_perGame:'Per wedstr.',gamesH:'Wedstrijden',newestFirst:'nieuwste eerst',W:'W',D:'G',L:'V',
+  goalsLine:'Doelpunten: ',ptFull:'Speeltijd, volledige wedstrijd ({t})',ptAfter:'Speeltijd na P{p} {t}',notPlayingLine:'Speelt niet: ',
+  nobody:'niemand',updateReady:'Er is een nieuwe versie.',reload:'Herladen',
+  log_start:'Start P{p}. Bank: {b}',log_startLate:'. Nog niet aangekomen: {l}',log_in:'Erin: {x}',log_out:'Eruit: {x}',log_swap:'{a} erin voor {b}',
+  log_arrived:'Te laat aangekomen: {x}',log_joined:'Kwam erbij: {x}',log_notComing:'Komt niet: {x}',log_left:'Verliet de wedstrijd: {x}',
+  log_goalUs:'Doelpunt {t}{sc}. {s}',log_goalThem:'Doelpunt {t}. {s}',log_goalRemoved:'Doelpunt verwijderd. {s}',log_lineup:'Opstelling voor P{p}. Bank: {b}',
+  log_end:'Einde P{p}',log_timeUp:'Tijd om'
+},
+fr:{
+  tab_team:'Équipe',tab_game:'Match',tab_stats:'Stats',tab_history:'Historique',
+  kickoff:'Coup d’envoi',startP:'Début P{p}',pause:'Pause',resume:'Reprendre',extra:'Prolonger',fulltime:'Fin du match',endP:'Fin P{p}',endMatch:'Fin du match',
+  undo:'↶ Défaire',undoAria:'Annuler la dernière modification',
+  st_live:'En cours',st_timeup:'Temps écoulé',st_break:'Pause',st_paused:'En pause',st_ready:'Prêt',st_selecting:'Sélection',st_nogame:'Pas de match',
+  left:'reste {t}',over:'+{t} en plus',totalPlayed:'temps total',
+  us:'Nous',opponent:'Adversaire',goalFor:'But pour {x}',
+  team:'Équipe',teamName:'Nom de l’équipe',teamPh:'ex. FC Exemple U10',language:'Langue',
+  format:'Format du match',periods:'Périodes',minutesEach:'Minutes par période',onPitchN:'Joueurs sur le terrain',less:'Moins',more:'Plus',
+  formatHint:'{p} × {m} min = {t} par match, {n} sur le terrain.',
+  addPlayers:'Ajouter des joueurs',shirt:'Numéro de maillot',playerName:'Nom du joueur',add:'Ajouter',pasteList:'Coller une liste',
+  pastePh:'Un joueur par ligne, numéro d’abord si vous voulez :\n1 Sam\n7 Rayan\n10 Adam',addAll:'Tout ajouter',
+  playersN:'Joueurs : {n}',noPlayers:'Pas encore de joueurs.',fullGame:'📌 Tout le match',fullGameTitle:'Joue toujours tout le match',
+  teamHint:'📌 Tout le match indique un joueur qui joue toujours tout le match, comme le gardien. Qui joue, arrive en retard ou est absent se règle à chaque match dans l’onglet <b>Match</b>.',
+  goToGame:'Aller au match →',removeAria:'Retirer {x}',removeQ:'Retirer {x} de l’équipe ? Les matchs passés gardent ses minutes.',removeBtn:'Retirer',playersAdded:'{n} joueurs ajoutés',
+  addFirst:'Ajoutez d’abord vos joueurs.',setupTeam:'Créer votre équipe',
+  newGame:'Nouveau match',oppLabel:'Adversaire',oppPh:'ex. FC Rivaux',date:'Date',nextWho:'Suivant : qui joue ? →',
+  lastGame:'Dernier match : {d}, {r}. Tous les matchs joués sont dans {h}.',
+  whoPlays:'Qui joue ?',tapHint:'Touchez un nom pour le changer : ✓ Joue → ⏱ En retard → – Ne joue pas.',
+  pill_play:'✓ Joue',pill_late:'⏱ En retard',pill_out:'– Ne joue pas',cnt_play:'jouent',cnt_late:'en retard',cnt_out:'ne jouent pas',
+  fair_none:'Personne ne joue encore.',fair_all:'Tous les joueurs peuvent jouer tout le match ({t}).',
+  fair_rot:'{n} joueurs tournent pour {s} places : part équitable d’environ <b>{t}</b> chacun ({pct} %).',
+  lateJoinHint:' Les retardataires entrent dans la rotation dès que vous les marquez arrivés.',
+  nextLineup:'Suivant : choisir la composition →',cancelGame:'Annuler ce match',cancelGameQ:'Annuler ce match ?',
+  deleteGame:'Supprimer ce match',deleteGameQ:'Supprimer ce match ? Les minutes, le score et le journal seront perdus.',deleteBtn:'Supprimer',
+  vs:'contre',changeWho:'Modifier qui joue',
+  ftNote:'<b>Fin du match : {r}.</b> Le match est enregistré dans l’Historique. L’onglet <b>Stats</b> montre les minutes par joueur.',nextGameBtn:'Commencer le match suivant',
+  timeUp:'<b>Temps écoulé pour P{p}.</b> Touchez « {b} », puis faites vos changements pour la période suivante.',
+  countOn:'<b>{a} sur {n}</b> sur le terrain.',tapBenchOn:'Touchez un remplaçant pour le faire entrer.',moveSomeone:'Mettez quelqu’un sur le banc.',
+  introSwap:'Touchez un joueur sur le terrain, puis un remplaçant, pour les échanger. Touchez Coup d’envoi quand le match commence.',
+  sugg:'Changement le plus équitable : {in} entre pour {out}',suggSmall:'{a} a {t} de retard en plus sur sa part équitable par rapport à {b}',makeChange:'Faire le changement',
+  autoP:'Composition la plus équitable pour P{p}',autoStart:'Choisir une composition pour moi',
+  onPitchH:'Sur le terrain',nobodyYet:'Personne pour l’instant.',benchH:'Banc',benchSub:'besoin de temps en premier',benchEmpty:'Le banc est vide.',
+  notPlaying:'Ne joue pas',latestEvents:'Derniers événements',
+  ofT:'sur {t}',toGo:'encore {t}',fairDone:'✓ part équitable',onT:'joue {t}',offT:'banc {t}',
+  notHereYet:'⏱ Pas encore là',tapWhenArrive:'Touchez à son arrivée',
+  selNotHere:'{x} n’est pas encore là.',arrived:'Arrivé',notComing:'Ne vient pas',selNotPlaying:'{x} ne joue pas.',selNotPlayingToday:'{x} ne joue pas aujourd’hui.',
+  joinsNow:'Entre maintenant',playsToday:'Joue aujourd’hui',selected:'{x} sélectionné.',tapBenchSwap:'Touchez un remplaçant pour échanger.',tapPitchSwap:'Touchez un joueur sur le terrain pour échanger.',
+  toBench:'Sur le banc',leavesGame:'Quitte le match',cancel:'Annuler',ok:'OK',
+  undone:'Annulé',lineupPicked:'Composition choisie',isHere:'{x} est là',goalToast:'But ! {s}',kickOffFirst:'Donnez d’abord le coup d’envoi',copied:'Résumé copié',noCopy:'Copie impossible ici',
+  whoScored:'Qui a marqué pour {x} ?',dontKnow:'Je ne sais pas / contre son camp',removeGoalQ:'Supprimer ce but ?',removeGoalAria:'Supprimer le but',
+  endEarlyQ:'{w} maintenant ? Seulement {a} sur {b} joué.',endTheMatch:'Terminer le match',endPeriodBtn:'Terminer la période',
+  noGameInProgress:'Aucun match en cours.',seePast:'Voir les matchs passés',notStarted:'Pas commencé',
+  minutesPerPlayer:'Minutes par joueur',th_player:'Joueur',th_played:'Joué',th_bench:'Banc',th_fair:'Part équitable',
+  redHint:'En rouge : plus de 2 minutes de retard sur la part équitable.',timelineH:'Qui était sur le terrain, qui sur le banc',
+  lg_on:'Sur le terrain',lg_bench:'Banc',lg_away:'Absent',matchLog:'Journal du match',share:'Partager le résumé',
+  late_na:'en retard, pas encore arrivé',arrivedAt:'en retard, arrivé P{p} {t}',joinedAt:'a rejoint P{p} {t}',leftAt:'parti P{p} {t}',
+  allGames:'← Tous les matchs',delHist:'Supprimer ce match de l’Historique',delHistQ:'Supprimer ce match de l’Historique ? C’est définitif.',
+  histEmpty:'Les matchs joués apparaissent ici, avec les totaux de la saison.',season:'Saison',s_games:'matchs',s_won:'gagnés',s_drawn:'nuls',s_lost:'perdus',s_goals:'buts',
+  th_games:'Matchs',th_minutes:'Minutes',th_perGame:'Par match',gamesH:'Matchs',newestFirst:'plus récents d’abord',W:'V',D:'N',L:'D',
+  goalsLine:'Buts : ',ptFull:'Temps de jeu, match complet ({t})',ptAfter:'Temps de jeu après P{p} {t}',notPlayingLine:'Ne jouent pas : ',
+  nobody:'personne',updateReady:'Une nouvelle version est prête.',reload:'Recharger',
+  log_start:'Début P{p}. Banc : {b}',log_startLate:'. Pas encore arrivés : {l}',log_in:'Entre : {x}',log_out:'Sort : {x}',log_swap:'{a} entre pour {b}',
+  log_arrived:'Arrivé en retard : {x}',log_joined:'A rejoint : {x}',log_notComing:'Ne vient pas : {x}',log_left:'A quitté le match : {x}',
+  log_goalUs:'But {t}{sc}. {s}',log_goalThem:'But {t}. {s}',log_goalRemoved:'But supprimé. {s}',log_lineup:'Composition pour P{p}. Banc : {b}',
+  log_end:'Fin P{p}',log_timeUp:'Temps écoulé'
+}};
+function detectLang(){const n=(navigator.language||'en').toLowerCase();return n.startsWith('nl')?'nl':n.startsWith('fr')?'fr':'en';}
+
 const KEY='playing-time-v2', OLDKEY='playing-time-v1';
 const $=s=>document.querySelector(s);
 const uid=()=>Math.random().toString(36).slice(2,10);
@@ -278,29 +461,37 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const clone=o=>JSON.parse(JSON.stringify(o));
 function fmt(ms){ms=Math.max(0,Math.round(ms/1000));const m=Math.floor(ms/60),s=ms%60;return m+':'+String(s).padStart(2,'0');}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
-const fmtDate=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);if(!y)return s;return new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});};
 const minute=g=>(Math.floor(g/60000)+1)+'′';
 
+/* t('key',{var:value}) — values are inserted as given; arrays become "a, b" (or "nobody") */
+function t(k,v){
+  let s=(L[S.lang]||L.en)[k];if(s==null)s=L.en[k];if(s==null)return k;
+  if(v)s=s.replace(/\{(\w+)\}/g,(_,n)=>{const x=v[n];return x==null?'':Array.isArray(x)?(x.length?x.join(', '):t('nobody')):String(x);});
+  return s;
+}
+const fmtDate=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);if(!y)return s;return new Date(y,m-1,d).toLocaleDateString(LOCALE[S.lang]||undefined,{weekday:'short',day:'numeric',month:'short'});};
+
 /* ---------- data ----------
- S = { v:2,
+ S = { v:2, lang:'en'|'nl'|'fr',
        team:{ name, settings:{periods,periodMin,onField}, players:[{id,num,name,pin}] },
        game: null | { id, date, opponent, step:'select'|'match',
                       status:{pid:'late'|'out'}  (missing = playing),
                       arrived:{pid:{p,pt,g,kind:'late'|'join'}}, left:{pid:{p,pt,g}},
                       goals:[{side:'us'|'them', pid, p, pt, g}],
                       period, accum, runStart, base, allowOver, periodOver, started, finished,
-                      onPitch, stints, log, periodStarts,
+                      onPitch, stints, log:[{p,pt,k,a} or old {p,pt,txt}], periodStarts,
                       settings, teamName  (frozen when the game ends) },
        history:[ finished games, each with players:[...] snapshot ] }
 */
 function matchFields(){return{period:1,accum:0,runStart:null,base:0,allowOver:false,periodOver:false,started:false,finished:false,onPitch:[],stints:[],log:[],periodStarts:[0]};}
 function newGame(opp,date){return Object.assign(matchFields(),{id:uid(),date:date||today(),opponent:(opp||'').trim(),step:'select',status:{},arrived:{},left:{},goals:[]});}
 function fixGame(g){return Object.assign(matchFields(),{id:uid(),date:today(),opponent:'',step:'match',status:{},arrived:{},left:{},goals:[]},g);}
-function defaults(){return{v:2,team:{name:'',players:[],settings:{periods:4,periodMin:20,onField:8}},game:null,history:[]};}
+function defaults(){return{v:2,lang:detectLang(),team:{name:'',players:[],settings:{periods:4,periodMin:20,onField:8}},game:null,history:[]};}
 function entryOf(g,players,tname){const e=clone(g);e.runStart=null;e.players=clone(players);e.teamName=e.teamName||tname||'';return e;}
 function load(){
-  try{const r=localStorage.getItem(KEY);if(r){const s=JSON.parse(r),d=defaults(),t=s.team||{};
-    d.team={name:t.name||'',players:t.players||[],settings:Object.assign(d.team.settings,t.settings||{})};
+  try{const r=localStorage.getItem(KEY);if(r){const s=JSON.parse(r),d=defaults(),tm=s.team||{};
+    d.lang=L[s.lang]?s.lang:d.lang;
+    d.team={name:tm.name||'',players:tm.players||[],settings:Object.assign(d.team.settings,tm.settings||{})};
     d.game=s.game?fixGame(s.game):null;d.history=s.history||[];return d;}}catch(e){}
   // migrate from version 1 (one squad + one match); the old data is left in place as a backup
   try{const r=localStorage.getItem(OLDKEY);if(r){const o=JSON.parse(r),d=defaults();
@@ -333,9 +524,10 @@ const P=id=>S.team.players.find(p=>p.id===id);
 const nameIn=(players,id)=>{const p=players.find(x=>x.id===id);return p?(p.num?'#'+p.num+' ':'')+p.name:'?';};
 const shortIn=(players,id)=>{const p=players.find(x=>x.id===id);return p?p.name:'?';};
 const nameOf=id=>nameIn(S.team.players,id);
-const teamName=()=>S.team.name.trim()||'Us';
+const teamName=()=>S.team.name.trim()||t('us');
 const tnameOf=m=>(m&&m.teamName)||teamName();
-const oppName=m=>(m&&m.opponent)||'Opponent';
+const oppName=m=>(m&&m.opponent)||t('opponent');
+const scoreLine=m=>{const s=score(m);return tnameOf(m)+' '+s.us+'–'+s.them+' '+oppName(m);};
 
 /* ---------- status per game ---------- */
 const stOf=(m,id)=>(m.status&&m.status[id])||'play';
@@ -344,16 +536,16 @@ const isLate=(m,id)=>stOf(m,id)==='late';
 const availFrom=(m,id)=>m.arrived&&m.arrived[id]?m.arrived[id].g:0;
 function statusText(m,id){
   const parts=[];
-  if(isLate(m,id))parts.push('late, not arrived');
-  const a=m.arrived&&m.arrived[id];if(a)parts.push((a.kind==='join'?'joined':'late, arrived')+' P'+a.p+' '+fmt(a.pt));
-  const l=m.left&&m.left[id];if(l)parts.push('left P'+l.p+' '+fmt(l.pt));
+  if(isLate(m,id))parts.push(t('late_na'));
+  const a=m.arrived&&m.arrived[id];if(a)parts.push(t(a.kind==='join'?'joinedAt':'arrivedAt',{p:a.p,t:fmt(a.pt)}));
+  const l=m.left&&m.left[id];if(l)parts.push(t('leftAt',{p:l.p,t:fmt(l.pt)}));
   return parts.join('; ');
 }
 
 /* ---------- time maths ---------- */
 function pe(m){return m.accum+(m.runStart?Date.now()-m.runStart:0);}
 function gn(m){return m.base+pe(m);}
-function played(m,id,period){const g=gn(m);let t=0;for(const st of m.stints){if(st.pid!==id)continue;if(period&&st.period!==period)continue;t+=(st.e==null?g:st.e)-st.s;}return t;}
+function played(m,id,period){const g=gn(m);let s=0;for(const st of m.stints){if(st.pid!==id)continue;if(period&&st.period!==period)continue;s+=(st.e==null?g:st.e)-st.s;}return s;}
 function openStint(m,id){return m.stints.find(st=>st.pid===id&&st.e==null);}
 function lastOff(m,id){let e=0;for(const st of m.stints)if(st.pid===id&&st.e!=null&&st.e>e)e=st.e;return Math.max(e,availFrom(m,id));}
 function fair(m,players){
@@ -367,44 +559,53 @@ const targetOf=(m,p,f)=>p.pin?total(m):f.target;
 /* how far behind a fair pace a player is now; late arrivals count from when they arrived */
 const behindOf=(m,id,g,ratio)=>Math.max(0,g-availFrom(m,id))*ratio-played(m,id);
 const score=m=>({us:m.goals.filter(x=>x.side==='us').length,them:m.goals.filter(x=>x.side==='them').length});
+const scoreStr=m=>{const s=score(m);return s.us+'–'+s.them;};
+
+/* ---------- log (stored as key + values, shown in the current language) ---------- */
+function logE(k,a){const m=G();m.log.push({p:m.period,pt:pe(m),k,a:a||{}});}
+function logText(e){
+  if(!e.k)return e.txt||'';
+  if(e.k==='start')return t('log_start',e.a)+(e.a.l&&e.a.l.length?t('log_startLate',e.a):'');
+  return t('log_'+e.k,e.a);
+}
+const logRow=e=>`<li><time>P${e.p} ${fmt(e.pt)}</time><span>${esc(logText(e))}</span></li>`;
 
 /* ---------- actions on the current game ---------- */
 function snap(){const m=G();undoStack.push(JSON.stringify({onPitch:m.onPitch,stints:m.stints,log:m.log,goals:m.goals,status:m.status,arrived:m.arrived,left:m.left}));if(undoStack.length>40)undoStack.shift();}
-function undo(){const s=undoStack.pop();if(!s||!G())return;Object.assign(G(),JSON.parse(s));sel=null;save();render();toast('Undone');}
-function logE(txt){const m=G();m.log.push({p:m.period,pt:pe(m),txt});}
+function undo(){const s=undoStack.pop();if(!s||!G())return;Object.assign(G(),JSON.parse(s));sel=null;save();render();toast(t('undone'));}
 function _on(id){const m=G();if(m.onPitch.includes(id))return;m.onPitch.push(id);m.stints.push({pid:id,period:m.period,s:gn(m),e:null});}
 function _off(id){const m=G(),g=gn(m);m.stints.forEach(st=>{if(st.pid===id&&st.e==null)st.e=g;});m.stints=m.stints.filter(st=>!(st.e!=null&&st.e<=st.s));m.onPitch=m.onPitch.filter(x=>x!==id);}
-function putOn(id){snap();_on(id);if(G().started)logE('In: '+nameOf(id));sel=null;save();render();}
-function benchIt(id){snap();_off(id);if(G().started)logE('Out: '+nameOf(id));sel=null;save();render();}
-function swap(out,inn){snap();_off(out);_on(inn);if(G().started)logE(nameOf(inn)+' on for '+nameOf(out));sel=null;save();render();}
+function putOn(id){snap();_on(id);if(G().started)logE('in',{x:nameOf(id)});sel=null;save();render();}
+function benchIt(id){snap();_off(id);if(G().started)logE('out',{x:nameOf(id)});sel=null;save();render();}
+function swap(out,inn){snap();_off(out);_on(inn);if(G().started)logE('swap',{a:nameOf(inn),b:nameOf(out)});sel=null;save();render();}
 function arrive(id){
   const m=G();const was=stOf(m,id);if(was==='play')return;
   snap();delete m.status[id];delete m.left[id];
-  if(m.started){m.arrived[id]={p:m.period,pt:pe(m),g:gn(m),kind:was==='late'?'late':'join'};logE((was==='late'?'Arrived late: ':'Joined: ')+nameOf(id));}
-  sel=null;save();render();toast(P(id).name+' is here');
+  if(m.started){m.arrived[id]={p:m.period,pt:pe(m),g:gn(m),kind:was==='late'?'late':'join'};logE(was==='late'?'arrived':'joined',{x:nameOf(id)});}
+  sel=null;save();render();toast(t('isHere',{x:P(id).name}));
 }
 function leave(id){ // injured, gone home, or not coming after all
   const m=G();const was=stOf(m,id);snap();
   if(m.onPitch.includes(id))_off(id);
   m.status[id]='out';
-  if(m.started){if(was==='late')logE('Not coming: '+nameOf(id));else{m.left[id]={p:m.period,pt:pe(m),g:gn(m)};logE('Left the game: '+nameOf(id));}}
+  if(m.started){if(was==='late')logE('notComing',{x:nameOf(id)});else{m.left[id]={p:m.period,pt:pe(m),g:gn(m)};logE('left',{x:nameOf(id)});}}
   sel=null;save();render();
 }
 function addGoal(side,pid){
   const m=G();if(!m)return;snap();
   m.goals.push({side,pid:pid||null,p:m.period,pt:pe(m),g:gn(m)});
-  const s=score(m);logE('Goal '+(side==='us'?tnameOf(m)+(pid?' ('+nameOf(pid)+')':''):oppName(m))+'. '+s.us+'–'+s.them);
-  save();render();toast('Goal! '+s.us+'–'+s.them);
+  if(side==='us')logE('goalUs',{t:tnameOf(m),sc:pid?' ('+nameOf(pid)+')':'',s:scoreStr(m)});
+  else logE('goalThem',{t:oppName(m),s:scoreStr(m)});
+  save();render();toast(t('goalToast',{s:scoreStr(m)}));
 }
 function goalTap(side){
   const m=G();if(!m)return;
-  if(!m.started){toast('Kick off first');return;}
+  if(!m.started){toast(t('kickOffFirst'));return;}
   if(side==='them'){addGoal('them',null);return;}
   const on=m.onPitch.map(P).filter(Boolean).sort(byNum);
   const others=S.team.players.filter(p=>plays(m,p.id)&&!m.onPitch.includes(p.id)).sort(byNum);
-  sheet('Who scored for '+tnameOf(m)+'?',[...on.map(p=>({label:(p.num?p.num+'  ':'')+p.name,fn:()=>addGoal('us',p.id)})),
-    {label:'Don’t know / own goal',fn:()=>addGoal('us',null)},
-    ...(m.finished?others.map(p=>({label:(p.num?p.num+'  ':'')+p.name,fn:()=>addGoal('us',p.id)})):[])]);
+  const item=p=>({label:(p.num?p.num+'  ':'')+p.name,fn:()=>addGoal('us',p.id)});
+  sheet(t('whoScored',{x:tnameOf(m)}),[...on.map(item),{label:t('dontKnow'),fn:()=>addGoal('us',null)},...(m.finished?others.map(item):[])]);
 }
 
 function start(){
@@ -413,9 +614,9 @@ function start(){
   if(m.runStart){pause();return;}
   if(m.accum===0){
     const ps=S.team.players;
-    const bench=ps.filter(p=>plays(m,p.id)&&!m.onPitch.includes(p.id)).sort(byNum).map(p=>nameOf(p.id));
-    const late=ps.filter(p=>isLate(m,p.id)).sort(byNum).map(p=>nameOf(p.id));
-    logE('Start of P'+m.period+'. Bench: '+(bench.join(', ')||'nobody')+(late.length?'. Not arrived yet: '+late.join(', '):''));
+    const b=ps.filter(p=>plays(m,p.id)&&!m.onPitch.includes(p.id)).sort(byNum).map(p=>nameOf(p.id));
+    const l=ps.filter(p=>isLate(m,p.id)).sort(byNum).map(p=>nameOf(p.id));
+    logE('start',{p:m.period,b,l});
     m.started=true;
   }
   m.allowOver=m.accum>=plen(m);m.periodOver=false;m.runStart=Date.now();
@@ -428,9 +629,9 @@ function endPeriod(){
   const end=gn(m);
   m.stints.forEach(st=>{if(st.e==null)st.e=end;});
   m.stints=m.stints.filter(st=>st.e>st.s);
-  logE('End of P'+m.period);
+  logE('end',{p:m.period});
   undoStack=[];sel=null;m.periodOver=false;
-  if(m.period>=setOf(m).periods){m.finished=true;m.base=end;m.accum=0;m.settings=clone(S.team.settings);m.teamName=teamName();}
+  if(m.period>=setOf(m).periods){m.finished=true;m.base=end;m.accum=0;m.settings=clone(S.team.settings);m.teamName=S.team.name.trim();}
   else{m.period++;m.base=end;m.accum=0;m.periodStarts.push(end);m.onPitch.forEach(id=>m.stints.push({pid:id,period:m.period,s:end,e:null}));}
   if(m.finished){tab='stats';histSel=null;}
   save();render();
@@ -444,8 +645,8 @@ function autoLineup(){
   snap();
   m.onPitch.slice().forEach(id=>{if(!pick.includes(id))_off(id);});
   pick.forEach(id=>_on(id));
-  if(m.started)logE('Lineup set for P'+m.period+'. Bench: '+(avail.filter(p=>!pick.includes(p.id)).sort(byNum).map(p=>nameOf(p.id)).join(', ')||'nobody'));
-  sel=null;save();render();toast('Lineup picked');
+  if(m.started)logE('lineup',{p:m.period,b:avail.filter(p=>!pick.includes(p.id)).sort(byNum).map(p=>nameOf(p.id))});
+  sel=null;save();render();toast(t('lineupPicked'));
 }
 function tapPlayer(id){
   const m=G();if(!m||m.finished)return;
@@ -468,19 +669,27 @@ let actx=null;
 function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback';const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!actx)actx=new C();if(actx.state==='suspended')actx.resume();}catch(e){}}
 function beep(){try{if(!actx)return;const t0=actx.currentTime+0.05;[0,0.35,0.7].forEach((d,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=i===2?1320:880;const len=i===2?0.6:0.25;g.gain.setValueAtTime(0.0001,t0+d);g.gain.exponentialRampToValueAtTime(0.35,t0+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+d+len);o.connect(g);g.connect(actx.destination);o.start(t0+d);o.stop(t0+d+len+0.05);});}catch(e){}}
 function buzz(){try{navigator.vibrate&&navigator.vibrate([400,150,400]);}catch(e){}beep();}
-let toastT;function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,1800);}
+let toastT;function toast(s){const el=$('#toast');el.textContent=s;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,1800);}
 let confirmCb=null;
-function ask(text,yesLabel,cb){$('#mText').textContent=text;$('#mYes').textContent=yesLabel||'OK';confirmCb=cb;$('#modal').hidden=false;}
+function ask(text,yesLabel,cb){$('#mText').textContent=text;$('#mYes').textContent=yesLabel||t('ok');confirmCb=cb;$('#modal').hidden=false;}
 $('#mNo').onclick=()=>{$('#modal').hidden=true;confirmCb=null;};
 $('#mYes').onclick=()=>{$('#modal').hidden=true;const c=confirmCb;confirmCb=null;c&&c();};
 function sheet(title,items){sheetItems=items;$('#shT').textContent=title;$('#shB').innerHTML=items.map((it,i)=>`<button class="btn" data-sh="${i}">${esc(it.label)}</button>`).join('');$('#sheet').hidden=false;}
 $('#shX').onclick=()=>{$('#sheet').hidden=true;sheetItems=[];};
 
 /* ---------- render ---------- */
+function applyStatic(){
+  document.documentElement.lang=S.lang;
+  document.querySelectorAll('.tabs button').forEach(b=>b.textContent=t('tab_'+b.dataset.tab));
+  $('#bUndo').textContent=t('undo');$('#bUndo').setAttribute('aria-label',t('undoAria'));
+  $('#bShare').textContent=t('share');$('#mNo').textContent=t('cancel');$('#shX').textContent=t('cancel');
+  $('#updT').textContent=t('updateReady');$('#updB').textContent=t('reload');
+}
 function render(){
+  applyStatic();
   renderHeader();
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('act',b.dataset.tab===tab));
-  ['team','game','stats','history'].forEach(t=>$('#tab-'+t).hidden=t!==tab);
+  ['team','game','stats','history'].forEach(x=>$('#tab-'+x).hidden=x!==tab);
   if(tab==='team')renderTeam();
   if(tab==='game')renderGame();
   if(tab==='stats')renderStats();
@@ -494,24 +703,24 @@ function renderHeader(){
   $('#score').hidden=!m;
   if(!m){
     $('#perNum').textContent='–';$('#perOf').textContent='';
-    bS.disabled=true;bS.textContent='Kick-off';bN.disabled=true;bN.textContent='End P1';
+    bS.disabled=true;bS.textContent=t('kickoff');bN.disabled=true;bN.textContent=t('endP',{p:1});
     bN.classList.remove('primary');bS.classList.add('primary');
-    s.textContent='No game';s.classList.remove('live');return;
+    s.textContent=t('st_nogame');s.classList.remove('live');return;
   }
   const st=setOf(m),sc=score(m);
   $('#tnUs').textContent=tnameOf(m);$('#tnThem').textContent=oppName(m);
   $('#scUs').textContent=sc.us;$('#scThem').textContent=sc.them;
-  $('#sUs').setAttribute('aria-label','Goal for '+tnameOf(m));$('#sThem').setAttribute('aria-label','Goal for '+oppName(m));
+  $('#sUs').setAttribute('aria-label',t('goalFor',{x:tnameOf(m)}));$('#sThem').setAttribute('aria-label',t('goalFor',{x:oppName(m)}));
   $('#perNum').textContent=m.finished?'FT':'P'+m.period;
   $('#perOf').textContent=m.finished?'':'/ '+st.periods;
   const selecting=m.step==='select'&&!m.started;
   bS.disabled=m.finished||selecting;
-  bS.textContent=m.finished?'Full time':m.runStart?'Pause':m.accum===0?(m.period===1?'Kick-off':'Start P'+m.period):m.periodOver?'Play extra time':'Resume';
+  bS.textContent=m.finished?t('fulltime'):m.runStart?t('pause'):m.accum===0?(m.period===1?t('kickoff'):t('startP',{p:m.period})):m.periodOver?t('extra'):t('resume');
   bN.disabled=m.finished||!m.started;
-  bN.textContent=m.period>=st.periods?'End match':'End P'+m.period;
+  bN.textContent=m.period>=st.periods?t('endMatch'):t('endP',{p:m.period});
   bN.classList.toggle('primary',m.periodOver);
   bS.classList.toggle('primary',!m.periodOver);
-  s.textContent=m.finished?'Full time':m.runStart?'Live':m.periodOver?'Time up':m.started?(m.accum===0?'Break':'Paused'):selecting?'Selecting':'Ready';
+  s.textContent=t(m.finished?'fulltime':m.runStart?'st_live':m.periodOver?'st_timeup':m.started?(m.accum===0?'st_break':'st_paused'):selecting?'st_selecting':'st_ready');
   s.classList.toggle('live',!!m.runStart);
 }
 function tickHeader(){
@@ -519,37 +728,39 @@ function tickHeader(){
   if(!m){$('#clock').textContent='0:00';$('#rem').textContent='';return;}
   const p=pe(m);
   $('#clock').textContent=m.finished?fmt(m.base):fmt(p);
-  $('#rem').textContent=m.finished?'total played':p>plen(m)?'+'+fmt(p-plen(m))+' over':fmt(plen(m)-p)+' left';
+  $('#rem').textContent=m.finished?t('totalPlayed'):p>plen(m)?t('over',{t:fmt(p-plen(m))}):t('left',{t:fmt(plen(m)-p)});
 }
-function stepper(k,label,v){return `<div class="step"><span>${label}</span><div><button data-step="${k}" data-d="-1" aria-label="Less">−</button><b>${v}</b><button data-step="${k}" data-d="1" aria-label="More">+</button></div></div>`;}
+function stepper(k,label,v){return `<div class="step"><span>${label}</span><div><button data-step="${k}" data-d="-1" aria-label="${t('less')}">−</button><b>${v}</b><button data-step="${k}" data-d="1" aria-label="${t('more')}">+</button></div></div>`;}
 
 /* Team tab */
 function renderTeam(){
-  const t=S.team,st=t.settings,n=t.players.length;
-  const rows=t.players.slice().sort(byNum).map(p=>`<li><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}</span>
-    <span class="ctl"><label class="chip" title="Always plays the full game"><input type="checkbox" data-pin="${p.id}" ${p.pin?'checked':''}>📌 Full game</label>
-    <button class="x" data-del="${p.id}" aria-label="Remove ${esc(p.name)}">×</button></span></li>`).join('');
+  const tm=S.team,st=tm.settings,n=tm.players.length;
+  const rows=tm.players.slice().sort(byNum).map(p=>`<li><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}</span>
+    <span class="ctl"><label class="chip" title="${t('fullGameTitle')}"><input type="checkbox" data-pin="${p.id}" ${p.pin?'checked':''}>${t('fullGame')}</label>
+    <button class="x" data-del="${p.id}" aria-label="${esc(t('removeAria',{x:p.name}))}">×</button></span></li>`).join('');
   $('#tab-team').innerHTML=`
-  <div class="panel"><h2>Team</h2>
-    <label class="lbl" for="inTeam">Team name</label>
-    <input type="text" id="inTeam" value="${esc(t.name)}" placeholder="e.g. FC Example U10" maxlength="40"></div>
-  <div class="panel"><h2>Match format</h2>
-    <div class="fmt">${stepper('periods','Periods',st.periods)}${stepper('periodMin','Minutes each',st.periodMin)}${stepper('onField','Players on pitch',st.onField)}</div>
-    <p class="hint">${st.periods} × ${st.periodMin} min = ${fmt(total(null))} per game, ${st.onField} on the pitch.</p></div>
-  <div class="panel"><h2>Add players</h2>
-    <div class="addrow"><input type="text" id="inNum" inputmode="numeric" placeholder="#" maxlength="3" aria-label="Shirt number"><input type="text" id="inName" placeholder="Player name" aria-label="Player name" enterkeyhint="done"><button class="btn primary" data-act="add">Add</button></div>
-    <details><summary>Paste a whole list</summary><textarea id="inBulk" rows="6" placeholder="One player per line, number first if you like:&#10;1 Sam&#10;7 Rayan&#10;10 Adam"></textarea><button class="btn" data-act="bulk">Add all</button></details>
+  <div class="panel"><h2>${t('language')}</h2>
+    <div class="seg" role="group" aria-label="${t('language')}">${Object.keys(L).map(k=>`<button class="${S.lang===k?'act':''}" data-lang="${k}" aria-pressed="${S.lang===k}">${LANGNAME[k]}</button>`).join('')}</div></div>
+  <div class="panel"><h2>${t('team')}</h2>
+    <label class="lbl" for="inTeam">${t('teamName')}</label>
+    <input type="text" id="inTeam" value="${esc(tm.name)}" placeholder="${esc(t('teamPh'))}" maxlength="40"></div>
+  <div class="panel"><h2>${t('format')}</h2>
+    <div class="fmt">${stepper('periods',t('periods'),st.periods)}${stepper('periodMin',t('minutesEach'),st.periodMin)}${stepper('onField',t('onPitchN'),st.onField)}</div>
+    <p class="hint">${t('formatHint',{p:st.periods,m:st.periodMin,t:fmt(total(null)),n:st.onField})}</p></div>
+  <div class="panel"><h2>${t('addPlayers')}</h2>
+    <div class="addrow"><input type="text" id="inNum" inputmode="numeric" placeholder="#" maxlength="3" aria-label="${t('shirt')}"><input type="text" id="inName" placeholder="${t('playerName')}" aria-label="${t('playerName')}" enterkeyhint="done"><button class="btn primary" data-act="add">${t('add')}</button></div>
+    <details><summary>${t('pasteList')}</summary><textarea id="inBulk" rows="6" placeholder="${esc(t('pastePh'))}"></textarea><button class="btn" data-act="bulk">${t('addAll')}</button></details>
   </div>
-  <div class="panel"><h2>Players: ${n}</h2>
-    ${rows?`<ul class="roster">${rows}</ul>`:'<p class="hint">No players yet.</p>'}
-    <p class="hint">📌 Full game marks someone who always plays the whole game, like a keeper. Who plays, comes late or is absent is set per game on the <b>Game</b> tab.</p></div>
-  ${n?`<div class="panel"><button class="btn primary" data-tab="game" style="width:100%">Go to the game →</button></div>`:''}`;
+  <div class="panel"><h2>${t('playersN',{n})}</h2>
+    ${rows?`<ul class="roster">${rows}</ul>`:`<p class="hint">${t('noPlayers')}</p>`}
+    <p class="hint">${t('teamHint')}</p></div>
+  ${n?`<div class="panel"><button class="btn primary" data-tab="game" style="width:100%">${t('goToGame')}</button></div>`:''}`;
 }
 
 /* Game tab */
 function renderGame(){
   const el=$('#tab-game'),m=G();
-  if(!S.team.players.length){el.innerHTML='<div class="empty"><p>Add your players first.</p><button class="btn primary" data-tab="team">Set up your team</button></div>';return;}
+  if(!S.team.players.length){el.innerHTML=`<div class="empty"><p>${t('addFirst')}</p><button class="btn primary" data-tab="team">${t('setupTeam')}</button></div>`;return;}
   if(!m){renderNewGame(el);return;}
   if(m.step==='select'&&!m.started){renderSelect(el,m);return;}
   renderMatch(el,m);
@@ -558,40 +769,39 @@ function resultOf(e){const s=score(e);return s.us>s.them?'W':s.us<s.them?'L':'D'
 function renderNewGame(el){
   const last=S.history.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
   el.innerHTML=`
-  <div class="panel"><h2>New game</h2>
+  <div class="panel"><h2>${t('newGame')}</h2>
     <div class="field2">
-      <div><label class="lbl" for="inOpp">Opponent</label><input type="text" id="inOpp" placeholder="e.g. FC Rivals" maxlength="40" enterkeyhint="done"></div>
-      <div><label class="lbl" for="inDate">Date</label><input type="date" id="inDate" value="${today()}"></div>
+      <div><label class="lbl" for="inOpp">${t('oppLabel')}</label><input type="text" id="inOpp" placeholder="${esc(t('oppPh'))}" maxlength="40" enterkeyhint="done"></div>
+      <div><label class="lbl" for="inDate">${t('date')}</label><input type="date" id="inDate" value="${today()}"></div>
     </div>
-    <button class="btn primary" data-act="newgame" style="width:100%;margin-top:12px">Next: who’s playing? →</button>
+    <button class="btn primary" data-act="newgame" style="width:100%;margin-top:12px">${t('nextWho')}</button>
   </div>
-  ${last?`<p class="hint">Last game: ${esc(fmtDate(last.date))}, ${esc(tnameOf(last))} ${score(last).us}–${score(last).them} ${esc(oppName(last))}. All finished games are in <button class="linkbtn" data-tab="history">History</button>.</p>`:''}`;
+  ${last?`<p class="hint">${t('lastGame',{d:esc(fmtDate(last.date)),r:esc(scoreLine(last)),h:`<button class="linkbtn" data-tab="history">${t('tab_history')}</button>`})}</p>`:''}`;
 }
-const PILL={play:'✓ Playing',late:'⏱ Late',out:'– Not playing'};
 function renderSelect(el,m){
   const ps=S.team.players.slice().sort(byNum),f=fair(m,ps);
   const c={play:0,late:0,out:0};ps.forEach(p=>c[stOf(m,p.id)]++);
-  const fairTxt=!c.play?'Nobody is playing yet.':f.pool.length<=f.slots?`Everyone playing can play the whole game (${fmt(total(m))}).`:`${f.pool.length} players rotating for ${f.slots} places: fair share about <b>${fmt(f.target)}</b> each (${Math.round(f.ratio*100)}%).`;
+  const fairTxt=!c.play?t('fair_none'):f.pool.length<=f.slots?t('fair_all',{t:fmt(total(m))}):t('fair_rot',{n:f.pool.length,s:f.slots,t:fmt(f.target),pct:Math.round(f.ratio*100)});
   el.innerHTML=`
   <div class="panel">
     <div class="field2">
-      <div><label class="lbl" for="gOpp">Opponent</label><input type="text" id="gOpp" data-gf="opponent" value="${esc(m.opponent)}" placeholder="e.g. FC Rivals" maxlength="40"></div>
-      <div><label class="lbl" for="gDate">Date</label><input type="date" id="gDate" data-gf="date" value="${esc(m.date)}"></div>
+      <div><label class="lbl" for="gOpp">${t('oppLabel')}</label><input type="text" id="gOpp" data-gf="opponent" value="${esc(m.opponent)}" placeholder="${esc(t('oppPh'))}" maxlength="40"></div>
+      <div><label class="lbl" for="gDate">${t('date')}</label><input type="date" id="gDate" data-gf="date" value="${esc(m.date)}"></div>
     </div>
   </div>
-  <h2>Who’s playing?</h2>
-  <p class="hint" style="margin:-4px 0 10px">Tap a name to change it: ✓ Playing → ⏱ Late → – Not playing.</p>
-  <div class="counts"><span><b>${c.play}</b>playing</span><span><b>${c.late}</b>late</span><span><b>${c.out}</b>not playing</span></div>
-  ${ps.map(p=>{const s=stOf(m,p.id);return `<button class="selrow s-${s}" data-cycle="${p.id}"><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}${p.pin?' 📌':''}</span><span class="pill">${PILL[s]}</span></button>`;}).join('')}
-  <p class="hint">${fairTxt}${c.late?' Late players join the rotation when you mark them arrived.':''}</p>
-  <button class="btn primary" data-act="tolineup" style="width:100%;margin-top:10px" ${c.play?'':'disabled'}>Next: pick the lineup →</button>
-  <button class="btn danger" data-act="delgame" style="width:100%;margin-top:24px">Cancel this game</button>`;
+  <h2>${t('whoPlays')}</h2>
+  <p class="hint" style="margin:-4px 0 10px">${t('tapHint')}</p>
+  <div class="counts"><span><b>${c.play}</b>${t('cnt_play')}</span><span><b>${c.late}</b>${t('cnt_late')}</span><span><b>${c.out}</b>${t('cnt_out')}</span></div>
+  ${ps.map(p=>{const s=stOf(m,p.id);return `<button class="selrow s-${s}" data-cycle="${p.id}"><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}${p.pin?' 📌':''}</span><span class="pill">${t('pill_'+s)}</span></button>`;}).join('')}
+  <p class="hint">${fairTxt}${c.late?t('lateJoinHint'):''}</p>
+  <button class="btn primary" data-act="tolineup" style="width:100%;margin-top:10px" ${c.play?'':'disabled'}>${t('nextLineup')}</button>
+  <button class="btn danger" data-act="delgame" style="width:100%;margin-top:24px">${t('cancelGame')}</button>`;
 }
 function card(m,p,onP,f){
   const a=m.arrived&&m.arrived[p.id];
   return `<button class="pc ${onP?'on':'bn'}${sel===p.id?' sel':''}" data-pid="${p.id}">
-    <span class="pc-top"><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}</span>${p.pin?'<span title="Plays full game">📌</span>':''}${a?`<span class="lt" title="${esc(statusText(m,p.id))}">⏱</span>`:''}</span>
-    <span class="pc-mid"><span class="big" data-t="played" data-id="${p.id}"></span><span class="tgt">of ${fmt(targetOf(m,p,f))}</span></span>
+    <span class="pc-top"><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}</span>${p.pin?'<span>📌</span>':''}${a?`<span class="lt" title="${esc(statusText(m,p.id))}">⏱</span>`:''}</span>
+    <span class="pc-mid"><span class="big" data-t="played" data-id="${p.id}"></span><span class="tgt">${t('ofT',{t:fmt(targetOf(m,p,f))})}</span></span>
     <span class="bar"><i data-t="bar" data-id="${p.id}"></i></span>
     <span class="pc-bot"><span data-t="stint" data-id="${p.id}"></span><span data-t="need" data-id="${p.id}"></span></span>
   </button>`;
@@ -599,8 +809,8 @@ function card(m,p,onP,f){
 function lateCard(p){
   return `<button class="pc late${sel===p.id?' sel':''}" data-pid="${p.id}">
     <span class="pc-top"><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}</span></span>
-    <span class="latetag">⏱ Not here yet</span>
-    <span class="pc-bot"><span>Tap when they arrive</span></span>
+    <span class="latetag">${t('notHereYet')}</span>
+    <span class="pc-bot"><span>${t('tapWhenArrive')}</span></span>
   </button>`;
 }
 function renderMatch(el,m){
@@ -609,12 +819,12 @@ function renderMatch(el,m){
   const bench=ps.filter(p=>plays(m,p.id)&&!m.onPitch.includes(p.id)).sort((a,b)=>(behindOf(m,b.id,g,f.ratio)-behindOf(m,a.id,g,f.ratio))||byNum(a,b));
   const late=ps.filter(p=>isLate(m,p.id)).sort(byNum);
   const out=ps.filter(p=>stOf(m,p.id)==='out').sort(byNum);
-  let h=`<div class="gamehd"><span>vs <b>${esc(oppName(m))}</b> · ${esc(fmtDate(m.date))}</span>${!m.started?'<button class="btn sm" data-act="toselect">Change who’s playing</button>':''}</div>`;
-  if(m.finished){const sc=score(m);h+=`<div class="note"><b>Full time: ${esc(tnameOf(m))} ${sc.us}–${sc.them} ${esc(oppName(m))}.</b> The game is saved in History. The <b>Stats</b> tab has the minutes per player.</div><button class="btn primary" data-act="nextgame" style="width:100%;margin-bottom:10px">Start the next game</button>`;}
+  let h=`<div class="gamehd"><span>${t('vs')} <b>${esc(oppName(m))}</b> · ${esc(fmtDate(m.date))}</span>${!m.started?`<button class="btn sm" data-act="toselect">${t('changeWho')}</button>`:''}</div>`;
+  if(m.finished){h+=`<div class="note">${t('ftNote',{r:esc(scoreLine(m))})}</div><button class="btn primary" data-act="nextgame" style="width:100%;margin-bottom:10px">${t('nextGameBtn')}</button>`;}
   else{
-    if(m.periodOver)h+=`<div class="note warn"><b>Time up for P${m.period}.</b> Tap “${m.period>=setOf(m).periods?'End match':'End P'+m.period}”, then make your changes for the next period.</div>`;
-    if(onP.length!==N)h+=`<div class="note warn"><b>${onP.length} of ${N}</b> on the pitch. ${onP.length<N?'Tap a bench player to send them on.':'Move someone to the bench.'}</div>`;
-    else if(!m.started)h+='<div class="note">Tap a player on the pitch, then a bench player, to swap them. Tap Kick-off when the game starts.</div>';
+    if(m.periodOver)h+=`<div class="note warn">${t('timeUp',{p:m.period,b:m.period>=setOf(m).periods?t('endMatch'):t('endP',{p:m.period})})}</div>`;
+    if(onP.length!==N)h+=`<div class="note warn">${t('countOn',{a:onP.length,n:N})} ${onP.length<N?t('tapBenchOn'):t('moveSomeone')}</div>`;
+    else if(!m.started)h+=`<div class="note">${t('introSwap')}</div>`;
   }
   if(m.started&&!m.finished&&onP.length===N){
     const behind=p=>behindOf(m,p.id,g,f.ratio);
@@ -622,31 +832,30 @@ function renderMatch(el,m){
     if(bc.length&&pc.length){
       const bi=bc.reduce((a,b)=>behind(b)>behind(a)?b:a),po=pc.reduce((a,b)=>behind(b)<behind(a)?b:a);
       const gap=behind(bi)-behind(po);
-      if(gap>60000)h+=`<div class="sugg"><div class="txt">Fairest change now: <span class="in">${esc(nameOf(bi.id))}</span> on for <span class="out">${esc(nameOf(po.id))}</span><small>${esc(bi.name)} is ${fmt(gap)} further behind their fair share than ${esc(po.name)}</small></div><button class="btn primary" data-swap="${po.id}|${bi.id}">Make change</button></div>`;
+      if(gap>60000)h+=`<div class="sugg"><div class="txt">${t('sugg',{in:`<span class="in">${esc(nameOf(bi.id))}</span>`,out:`<span class="out">${esc(nameOf(po.id))}</span>`})}<small>${esc(t('suggSmall',{a:bi.name,t:fmt(gap),b:po.name}))}</small></div><button class="btn primary" data-swap="${po.id}|${bi.id}">${t('makeChange')}</button></div>`;
     }
   }
   if(!m.runStart&&!m.finished&&ps.some(p=>plays(m,p.id)))
-    h+=`<button class="btn" data-act="auto" style="width:100%;margin-top:4px">${m.started?'Pick fairest lineup for P'+m.period:'Pick a starting lineup for me'}</button>`;
-  h+=`<h3>On the pitch <span>${onP.length} / ${N}</span></h3><div class="grid">${onP.map(p=>card(m,p,true,f)).join('')||'<p class="hint">Nobody yet.</p>'}</div>`;
-  if(!m.finished||bench.length)h+=`<h3>Bench <span>most time needed first</span></h3><div class="grid">${(m.finished?'':late.map(lateCard).join(''))+bench.map(p=>card(m,p,false,f)).join('')||'<p class="hint">Bench is empty.</p>'}</div>`;
-  if(out.length)h+=`<p class="absent">Not playing: ${out.map(p=>m.finished?esc(p.name):`<button class="linkbtn" data-pid="${p.id}">${esc(p.name)}</button>`).join(', ')}</p>`;
-  if(m.log.length)h+=`<h3>Latest events</h3><div class="panel"><ul class="log">${m.log.slice(-6).reverse().map(logRow).join('')}</ul></div>`;
-  if(!m.finished)h+=`<button class="btn danger" data-act="delgame" style="width:100%;margin-top:14px">Delete this game</button>`;
+    h+=`<button class="btn" data-act="auto" style="width:100%;margin-top:4px">${m.started?t('autoP',{p:m.period}):t('autoStart')}</button>`;
+  h+=`<h3>${t('onPitchH')} <span>${onP.length} / ${N}</span></h3><div class="grid">${onP.map(p=>card(m,p,true,f)).join('')||`<p class="hint">${t('nobodyYet')}</p>`}</div>`;
+  if(!m.finished||bench.length)h+=`<h3>${t('benchH')} <span>${t('benchSub')}</span></h3><div class="grid">${(m.finished?'':late.map(lateCard).join(''))+bench.map(p=>card(m,p,false,f)).join('')||`<p class="hint">${t('benchEmpty')}</p>`}</div>`;
+  if(out.length)h+=`<p class="absent">${t('notPlaying')}: ${out.map(p=>m.finished?esc(p.name):`<button class="linkbtn" data-pid="${p.id}">${esc(p.name)}</button>`).join(', ')}</p>`;
+  if(m.log.length)h+=`<h3>${t('latestEvents')}</h3><div class="panel"><ul class="log">${m.log.slice(-6).reverse().map(logRow).join('')}</ul></div>`;
+  if(!m.finished)h+=`<button class="btn danger" data-act="delgame" style="width:100%;margin-top:14px">${t('deleteGame')}</button>`;
   el.innerHTML=h;
 }
-const logRow=e=>`<li><time>P${e.p} ${fmt(e.pt)}</time><span>${esc(e.txt)}</span></li>`;
 function renderSelbar(){
   const bar=$('#selbar'),m=G();
   if(sel===null||tab!=='game'||!m||m.finished||!P(sel)){bar.hidden=true;return;}
   const p=P(sel),s=stOf(m,sel),nm=`<b>${esc(p.name)}</b>`;let txt,btns;
-  if(s==='late'){txt=`${nm} isn’t here yet.`;btns=`<button class="btn primary" data-act="arrive">Arrived</button> <button class="btn" data-act="leave">Not coming</button> `;}
-  else if(s==='out'){txt=`${nm} isn’t playing${m.started?'':' today'}.`;btns=`<button class="btn primary" data-act="arrive">${m.started?'Joins now':'Plays today'}</button> `;}
+  if(s==='late'){txt=t('selNotHere',{x:nm});btns=`<button class="btn primary" data-act="arrive">${t('arrived')}</button> <button class="btn" data-act="leave">${t('notComing')}</button> `;}
+  else if(s==='out'){txt=t(m.started?'selNotPlaying':'selNotPlayingToday',{x:nm});btns=`<button class="btn primary" data-act="arrive">${t(m.started?'joinsNow':'playsToday')}</button> `;}
   else{
     const onP=m.onPitch.includes(sel);
-    txt=`${nm} selected. ${onP?'Tap a bench player to swap.':'Tap a player on the pitch to swap.'}`;
-    btns=(onP?`<button class="btn" data-act="tobench">Move to bench</button> `:'')+`<button class="btn" data-act="leave">${m.started?'Leaves game':'Not playing'}</button> `;
+    txt=t('selected',{x:nm})+' '+t(onP?'tapBenchSwap':'tapPitchSwap');
+    btns=(onP?`<button class="btn" data-act="tobench">${t('toBench')}</button> `:'')+`<button class="btn" data-act="leave">${t(m.started?'leavesGame':'notPlaying')}</button> `;
   }
-  $('#selText').innerHTML=txt;$('#selBtns').innerHTML=btns+`<button class="btn" data-act="cancelsel">Cancel</button>`;
+  $('#selText').innerHTML=txt;$('#selBtns').innerHTML=btns+`<button class="btn" data-act="cancelsel">${t('cancel')}</button>`;
   bar.hidden=false;
 }
 
@@ -656,7 +865,7 @@ function gameStatsHTML(m,players,live){
   const rel=p=>stOf(m,p.id)!=='out'||m.stints.some(s=>s.pid===p.id)||(m.left&&m.left[p.id])||(m.arrived&&m.arrived[p.id]);
   const all=players.slice().sort(byNum),rows=all.filter(rel),notPlaying=all.filter(p=>!rel(p));
   const goalsBy=id=>m.goals.filter(x=>x.side==='us'&&x.pid===id).length;
-  const goals=m.goals.map((x,i)=>({x,i})).sort((a,b)=>a.x.g-b.x.g).map(({x,i})=>`<li><time>${minute(x.g)}</time><span>⚽ ${x.side==='us'?esc(tnameOf(m))+(x.pid?' – '+esc(shortIn(players,x.pid)):''):esc(oppName(m))}</span>${live?`<button class="x" data-delgoal="${i}" aria-label="Remove goal">×</button>`:''}</li>`).join('');
+  const goals=m.goals.map((x,i)=>({x,i})).sort((a,b)=>a.x.g-b.x.g).map(({x,i})=>`<li><time>${minute(x.g)}</time><span>⚽ ${x.side==='us'?esc(tnameOf(m))+(x.pid?' – '+esc(shortIn(players,x.pid)):''):esc(oppName(m))}</span>${live?`<button class="x" data-delgoal="${i}" aria-label="${t('removeGoalAria')}">×</button>`:''}</li>`).join('');
   let pc='';for(let i=1;i<=np;i++)pc+=`<th>P${i}</th>`;
   const tr=rows.map(p=>{
     const pl=played(m,p.id),s=stOf(m,p.id),lf=m.left&&m.left[p.id],stt=statusText(m,p.id);
@@ -681,21 +890,21 @@ function gameStatsHTML(m,players,live){
   }).join('');
   return `
   <div class="panel result"><div class="sl"><span>${esc(tnameOf(m))}</span><b>${sc.us} – ${sc.them}</b><span>${esc(oppName(m))}</span></div>
-    <p class="hint" style="text-align:center;margin-top:2px">${esc(fmtDate(m.date))}${m.finished?' · Full time':m.started?' · P'+m.period+' '+fmt(pe(m)):' · Not started'}</p>
+    <p class="hint" style="text-align:center;margin-top:2px">${esc(fmtDate(m.date))} · ${m.finished?t('fulltime'):m.started?'P'+m.period+' '+fmt(pe(m)):t('notStarted')}</p>
     ${goals?`<ul class="log">${goals}</ul>`:''}</div>
-  <div class="panel"><h2>Minutes per player</h2>
-    <div class="scroll"><table><thead><tr><th>#</th><th>Player</th><th>Played</th><th>Bench</th><th>Fair share</th><th>⚽</th>${pc}</tr></thead><tbody>${tr}</tbody></table></div>
-    ${notPlaying.length?`<p class="hint">Not playing: ${notPlaying.map(p=>esc(p.name)).join(', ')}</p>`:''}
-    ${live&&!m.finished?'<p class="hint">Red means more than 2 minutes behind their fair share by now.</p>':''}</div>
-  <div class="panel"><h2>Who was on, who was on the bench</h2>
+  <div class="panel"><h2>${t('minutesPerPlayer')}</h2>
+    <div class="scroll"><table><thead><tr><th>#</th><th>${t('th_player')}</th><th>${t('th_played')}</th><th>${t('th_bench')}</th><th>${t('th_fair')}</th><th>⚽</th>${pc}</tr></thead><tbody>${tr}</tbody></table></div>
+    ${notPlaying.length?`<p class="hint">${t('notPlaying')}: ${notPlaying.map(p=>esc(p.name)).join(', ')}</p>`:''}
+    ${live&&!m.finished?`<p class="hint">${t('redHint')}</p>`:''}</div>
+  <div class="panel"><h2>${t('timelineH')}</h2>
     <div class="tl">${tl}<div class="axis">${axis}</div></div>
-    <div class="legend"><span><i style="background:var(--on)"></i>On the pitch</span><span><i style="background:var(--bench-soft);outline:1px solid var(--line)"></i>Bench</span><span><i style="background:repeating-linear-gradient(135deg,var(--surface2) 0 3px,var(--line) 3px 6px)"></i>Not there</span></div></div>
-  ${m.log.length?`<div class="panel"><h2>Match log</h2><ul class="log">${m.log.map(logRow).join('')}</ul></div>`:''}`;
+    <div class="legend"><span><i style="background:var(--on)"></i>${t('lg_on')}</span><span><i style="background:var(--bench-soft);outline:1px solid var(--line)"></i>${t('lg_bench')}</span><span><i style="background:repeating-linear-gradient(135deg,var(--surface2) 0 3px,var(--line) 3px 6px)"></i>${t('lg_away')}</span></div></div>
+  ${m.log.length?`<div class="panel"><h2>${t('matchLog')}</h2><ul class="log">${m.log.map(logRow).join('')}</ul></div>`:''}`;
 }
 function renderStats(){
   const m=G();
   $('#sharePanel').hidden=!m;
-  if(!m){$('#statsBody').innerHTML=`<div class="empty"><p>No game in progress.</p>${S.history.length?'<button class="btn" data-tab="history">See past games</button>':''}</div>`;return;}
+  if(!m){$('#statsBody').innerHTML=`<div class="empty"><p>${t('noGameInProgress')}</p>${S.history.length?`<button class="btn" data-tab="history">${t('seePast')}</button>`:''}</div>`;return;}
   $('#statsBody').innerHTML=gameStatsHTML(m,S.team.players,true);
 }
 
@@ -704,13 +913,13 @@ function renderHistory(){
   const el=$('#tab-history');
   if(histSel){
     const e=S.history.find(h=>h.id===histSel);
-    if(e){el.innerHTML=`<button class="btn" data-act="histback" style="margin-bottom:12px">← All games</button>${gameStatsHTML(e,e.players||[],false)}
-      <div class="panel"><button class="btn primary" data-act="sharehist" style="width:100%">Share summary</button></div>
-      <button class="btn danger" data-act="delhist" style="width:100%">Delete this game from History</button>`;return;}
+    if(e){el.innerHTML=`<button class="btn" data-act="histback" style="margin-bottom:12px">${t('allGames')}</button>${gameStatsHTML(e,e.players||[],false)}
+      <div class="panel"><button class="btn primary" data-act="sharehist" style="width:100%">${t('share')}</button></div>
+      <button class="btn danger" data-act="delhist" style="width:100%">${t('delHist')}</button>`;return;}
     histSel=null;
   }
   const H=S.history.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  if(!H.length){el.innerHTML='<div class="empty"><p>Finished games appear here, with season totals.</p></div>';return;}
+  if(!H.length){el.innerHTML=`<div class="empty"><p>${t('histEmpty')}</p></div>`;return;}
   const r={W:0,D:0,L:0};let gf=0,ga=0;
   const agg={};
   H.forEach(e=>{
@@ -724,13 +933,13 @@ function renderHistory(){
   });
   const ag=Object.values(agg).sort(byNum);
   el.innerHTML=`
-  <div class="panel"><h2>Season</h2>
-    <div class="season"><span><b>${H.length}</b>games</span><span><b>${r.W}</b>won</span><span><b>${r.D}</b>drawn</span><span><b>${r.L}</b>lost</span><span><b>${gf}–${ga}</b>goals</span></div>
-    ${ag.length?`<div class="scroll"><table><thead><tr><th>#</th><th>Player</th><th>Games</th><th>Minutes</th><th>Per game</th><th>⚽</th></tr></thead><tbody>
+  <div class="panel"><h2>${t('season')}</h2>
+    <div class="season"><span><b>${H.length}</b>${t('s_games')}</span><span><b>${r.W}</b>${t('s_won')}</span><span><b>${r.D}</b>${t('s_drawn')}</span><span><b>${r.L}</b>${t('s_lost')}</span><span><b>${gf}–${ga}</b>${t('s_goals')}</span></div>
+    ${ag.length?`<div class="scroll"><table><thead><tr><th>#</th><th>${t('th_player')}</th><th>${t('th_games')}</th><th>${t('th_minutes')}</th><th>${t('th_perGame')}</th><th>⚽</th></tr></thead><tbody>
       ${ag.map(a=>`<tr><td>${esc(a.num||'')}</td><td>${esc(a.name)}</td><td>${a.games}</td><td>${fmt(a.ms)}</td><td>${a.games?fmt(a.ms/a.games):'–'}</td><td>${a.goals||''}</td></tr>`).join('')}
     </tbody></table></div>`:''}</div>
-  <h3>Games <span>newest first</span></h3>
-  ${H.map(e=>{const s=score(e),w=resultOf(e);return `<button class="hrow" data-hist="${e.id}"><span class="when">${esc(fmtDate(e.date))}</span><span class="vs">vs ${esc(oppName(e))}</span><span class="res">${s.us}–${s.them}</span><span class="wdl ${w}">${w}</span></button>`;}).join('')}`;
+  <h3>${t('gamesH')} <span>${t('newestFirst')}</span></h3>
+  ${H.map(e=>{const s=score(e),w=resultOf(e);return `<button class="hrow" data-hist="${e.id}"><span class="when">${esc(fmtDate(e.date))}</span><span class="vs">${t('vs')} ${esc(oppName(e))}</span><span class="res">${s.us}–${s.them}</span><span class="wdl ${w}">${t(w)}</span></button>`;}).join('')}`;
 }
 
 function updateLive(){
@@ -739,63 +948,64 @@ function updateLive(){
   const g=gn(m),f=fair(m,S.team.players);
   document.querySelectorAll('[data-t]').forEach(el=>{
     const id=el.dataset.id,p=P(id);if(!p)return;
-    const pl=played(m,id),t=targetOf(m,p,f);
+    const pl=played(m,id),tg=targetOf(m,p,f);
     switch(el.dataset.t){
       case 'played':el.textContent=fmt(pl);break;
-      case 'bar':el.style.width=Math.min(100,t?pl/t*100:0)+'%';break;
-      case 'need':{const n=t-pl;if(n>500){el.textContent=fmt(n)+' to go';el.className='';}else{el.textContent='✓ fair share';el.className='ok';}break;}
-      case 'stint':{if(m.onPitch.includes(id)){const st=openStint(m,id);el.textContent=st&&m.started?'on '+fmt(g-st.s):'';}else el.textContent=m.started&&!m.finished?'off '+fmt(g-lastOff(m,id)):'';break;}
+      case 'bar':el.style.width=Math.min(100,tg?pl/tg*100:0)+'%';break;
+      case 'need':{const n=tg-pl;if(n>500){el.textContent=t('toGo',{t:fmt(n)});el.className='';}else{el.textContent=t('fairDone');el.className='ok';}break;}
+      case 'stint':{if(m.onPitch.includes(id)){const st=openStint(m,id);el.textContent=st&&m.started?t('onT',{t:fmt(g-st.s)}):'';}else el.textContent=m.started&&!m.finished?t('offT',{t:fmt(g-lastOff(m,id))}):'';break;}
     }
   });
 }
 
 /* ---------- share ---------- */
 function summaryText(m,players){
-  const sc=score(m),all=players.slice().sort(byNum);
+  const all=players.slice().sort(byNum);
   const rel=p=>stOf(m,p.id)!=='out'||played(m,p.id)>0||(m.left&&m.left[p.id]);
   const out=[];
-  out.push(tnameOf(m)+' '+sc.us+'–'+sc.them+' '+oppName(m)+(m.date?' ('+fmtDate(m.date)+')':''));
+  out.push(scoreLine(m)+(m.date?' ('+fmtDate(m.date)+')':''));
   const us=m.goals.filter(x=>x.side==='us').sort((a,b)=>a.g-b.g);
-  if(us.length)out.push('Goals: '+us.map(x=>(x.pid?shortIn(players,x.pid):'?')+' '+minute(x.g)).join(', '));
+  if(us.length)out.push(t('goalsLine')+us.map(x=>(x.pid?shortIn(players,x.pid):'?')+' '+minute(x.g)).join(', '));
   out.push('');
-  out.push(m.finished?'Playing time, full match ('+fmt(gn(m))+')':'Playing time after P'+m.period+' '+fmt(pe(m)));
+  out.push(m.finished?t('ptFull',{t:fmt(gn(m))}):t('ptAfter',{p:m.period,t:fmt(pe(m))}));
   all.filter(rel).forEach(p=>{
     const per=[];for(let i=1;i<=setOf(m).periods;i++){const v=played(m,p.id,i);if(v)per.push('P'+i+' '+fmt(v));}
     const st=statusText(m,p.id);
     out.push((p.num?'#'+p.num+' ':'')+p.name+': '+fmt(played(m,p.id))+(per.length?' ('+per.join(', ')+')':'')+(st?' – '+st:''));
   });
   const np=all.filter(p=>!rel(p));
-  if(np.length)out.push('','Not playing: '+np.map(p=>p.name).join(', '));
+  if(np.length)out.push('',t('notPlayingLine')+np.map(p=>p.name).join(', '));
   return out.join('\n');
 }
 async function shareText(text){
   try{if(navigator.share){await navigator.share({text});return;}}catch(e){if(e&&e.name==='AbortError')return;}
-  try{await navigator.clipboard.writeText(text);toast('Summary copied');}
-  catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Summary copied');}catch(_){toast('Copy not available here');}ta.remove();}
+  try{await navigator.clipboard.writeText(text);toast(t('copied'));}
+  catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(t('copied'));}catch(_){toast(t('noCopy'));}ta.remove();}
 }
 
 /* ---------- events ---------- */
 function addPlayer(num,name){name=name.trim();if(!name)return false;S.team.players.push({id:uid(),num:String(num||'').trim(),name,pin:false});return true;}
 const CYCLE={play:'late',late:'out',out:'play'};
 document.addEventListener('click',e=>{
-  const t=e.target.closest('button');if(!t)return;
+  const b=e.target.closest('button');if(!b)return;
   const m=G();
-  if(t.dataset.tab){tab=t.dataset.tab;sel=null;render();window.scrollTo(0,0);return;}
-  if(t.dataset.sh!=null){const it=sheetItems[+t.dataset.sh];$('#sheet').hidden=true;sheetItems=[];it&&it.fn();return;}
-  if(t.dataset.pid){tapPlayer(t.dataset.pid);return;}
-  if(t.dataset.swap){const[o,i]=t.dataset.swap.split('|');swap(o,i);return;}
-  if(t.dataset.cycle){const id=t.dataset.cycle,n=CYCLE[stOf(m,id)];if(n==='play')delete m.status[id];else m.status[id]=n;if(n!=='play'&&m.onPitch.includes(id))_off(id);save();render();return;}
-  if(t.dataset.hist){histSel=t.dataset.hist;render();window.scrollTo(0,0);return;}
-  if(t.dataset.delgoal!=null){const i=+t.dataset.delgoal;ask('Remove this goal?','Remove',()=>{snap();m.goals.splice(i,1);logE('Goal removed. '+score(m).us+'–'+score(m).them);save();render();});return;}
-  if(t.dataset.step){
-    const k=t.dataset.step,d=+t.dataset.d,st=S.team.settings;
+  if(b.dataset.tab){tab=b.dataset.tab;sel=null;render();window.scrollTo(0,0);return;}
+  if(b.dataset.lang){S.lang=b.dataset.lang;save();render();return;}
+  if(b.dataset.sh!=null){const it=sheetItems[+b.dataset.sh];$('#sheet').hidden=true;sheetItems=[];it&&it.fn();return;}
+  if(b.dataset.pid){tapPlayer(b.dataset.pid);return;}
+  if(b.dataset.swap){const[o,i]=b.dataset.swap.split('|');swap(o,i);return;}
+  if(b.dataset.cycle){const id=b.dataset.cycle,n=CYCLE[stOf(m,id)];if(n==='play')delete m.status[id];else m.status[id]=n;if(n!=='play'&&m.onPitch.includes(id))_off(id);save();render();return;}
+  if(b.dataset.hist){histSel=b.dataset.hist;render();window.scrollTo(0,0);return;}
+  if(b.dataset.delgoal!=null){const i=+b.dataset.delgoal;ask(t('removeGoalQ'),t('removeBtn'),()=>{snap();m.goals.splice(i,1);logE('goalRemoved',{s:scoreStr(m)});save();render();});return;}
+  if(b.dataset.step){
+    const k=b.dataset.step,d=+b.dataset.d,st=S.team.settings;
     const lim={periods:[Math.max(1,m&&!m.finished?m.period:1),8],periodMin:[1,60],onField:[1,11]}[k];
     st[k]=Math.min(lim[1],Math.max(lim[0],st[k]+d));save();render();return;
   }
-  if(t.dataset.del){const id=t.dataset.del;ask('Remove '+P(id).name+' from the team? Past games keep their minutes.','Remove',()=>{if(m&&m.onPitch.includes(id))_off(id);S.team.players=S.team.players.filter(p=>p.id!==id);save();render();});return;}
-  switch(t.dataset.act){
+  if(b.dataset.del){const id=b.dataset.del;ask(t('removeQ',{x:P(id).name}),t('removeBtn'),()=>{if(m&&m.onPitch.includes(id))_off(id);S.team.players=S.team.players.filter(p=>p.id!==id);save();render();});return;}
+  switch(b.dataset.act){
     case 'add':{if(addPlayer($('#inNum').value,$('#inName').value)){save();render();$('#inName').focus();}break;}
-    case 'bulk':{let n=0;$('#inBulk').value.split(/\n+/).forEach(l=>{const mm=l.match(/^\s*#?(\d{1,3})?[\s.\-:)]*(.*?)\s*$/);if(mm&&mm[2]&&addPlayer(mm[1],mm[2]))n++;});save();render();toast(n+' players added');break;}
+    case 'bulk':{let n=0;$('#inBulk').value.split(/\n+/).forEach(l=>{const mm=l.match(/^\s*#?(\d{1,3})?[\s.\-:)]*(.*?)\s*$/);if(mm&&mm[2]&&addPlayer(mm[1],mm[2]))n++;});save();render();toast(t('playersAdded',{n}));break;}
     case 'newgame':{S.game=newGame($('#inOpp').value,$('#inDate').value);undoStack=[];sel=null;save();render();window.scrollTo(0,0);break;}
     case 'tolineup':m.step='match';save();render();window.scrollTo(0,0);break;
     case 'toselect':m.step='select';sel=null;save();render();window.scrollTo(0,0);break;
@@ -805,29 +1015,30 @@ document.addEventListener('click',e=>{
     case 'arrive':if(sel)arrive(sel);break;
     case 'cancelsel':sel=null;render();break;
     case 'nextgame':S.game=null;undoStack=[];sel=null;tab='game';save();render();window.scrollTo(0,0);break;
-    case 'delgame':ask(m&&m.started?'Delete this game? Its minutes, score and log are lost.':'Cancel this game?','Delete',()=>{unwake();S.game=null;undoStack=[];sel=null;save();render();});break;
+    case 'delgame':ask(m&&m.started?t('deleteGameQ'):t('cancelGameQ'),t('deleteBtn'),()=>{unwake();S.game=null;undoStack=[];sel=null;save();render();});break;
     case 'histback':histSel=null;render();break;
     case 'sharehist':{const h=S.history.find(x=>x.id===histSel);if(h)shareText(summaryText(h,h.players||[]));break;}
-    case 'delhist':ask('Delete this game from History? This can’t be undone.','Delete',()=>{S.history=S.history.filter(h=>h.id!==histSel);if(G()&&G().id===histSel)S.game=null;histSel=null;save();render();});break;
+    case 'delhist':ask(t('delHistQ'),t('deleteBtn'),()=>{S.history=S.history.filter(h=>h.id!==histSel);if(G()&&G().id===histSel)S.game=null;histSel=null;save();render();});break;
   }
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='inName'||e.target.id==='inNum')){e.preventDefault();if(addPlayer($('#inNum').value,$('#inName').value)){save();render();const n=$('#inName');n&&n.focus();}}});
 document.addEventListener('change',e=>{
-  const t=e.target;
-  if(t.id==='inTeam'){S.team.name=t.value.trim();save();renderHeader();return;}
-  if(t.dataset.gf&&G()){G()[t.dataset.gf]=t.value.trim();save();renderHeader();return;}
-  if(t.dataset.pin){const p=P(t.dataset.pin);if(p){p.pin=t.checked;save();render();}}
+  const x=e.target;
+  if(x.id==='inTeam'){S.team.name=x.value.trim();save();renderHeader();return;}
+  if(x.dataset.gf&&G()){G()[x.dataset.gf]=x.value.trim();save();renderHeader();return;}
+  if(x.dataset.pin){const p=P(x.dataset.pin);if(p){p.pin=x.checked;save();render();}}
 });
 $('#bStart').onclick=start;
 $('#bNext').onclick=()=>{
   const m=G();if(!m)return;const last=m.period>=setOf(m).periods;
-  if(pe(m)<plen(m)-1000)ask((last?'End the match':'End P'+m.period)+' now? Only '+fmt(pe(m))+' of '+fmt(plen(m))+' played.',last?'End match':'End period',endPeriod);
+  if(pe(m)<plen(m)-1000)ask(t('endEarlyQ',{w:last?t('endTheMatch'):t('endP',{p:m.period}),a:fmt(pe(m)),b:fmt(plen(m))}),last?t('endMatch'):t('endPeriodBtn'),endPeriod);
   else endPeriod();
 };
 $('#bUndo').onclick=undo;
 $('#sUs').onclick=()=>goalTap('us');
 $('#sThem').onclick=()=>goalTap('them');
 $('#bShare').onclick=()=>{const m=G();if(m)shareText(summaryText(m,S.team.players));};
+$('#updB').onclick=()=>location.reload();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){wake();render();}});
 
 /* ---------- tick ---------- */
@@ -835,7 +1046,7 @@ let statsTick=0;
 setInterval(()=>{
   const m=G();
   if(m&&m.runStart&&!m.allowOver&&pe(m)>=plen(m)){
-    m.accum=plen(m);m.runStart=null;m.periodOver=true;logE('Time up');buzz();unwake();save();render();return;
+    m.accum=plen(m);m.runStart=null;m.periodOver=true;logE('timeUp');buzz();unwake();save();render();return;
   }
   updateLive();
   if(tab==='stats'&&m&&m.runStart&&++statsTick%4===0)renderStats();
@@ -843,7 +1054,23 @@ setInterval(()=>{
 save();render();
 if(G()&&G().runStart)wake();
 document.addEventListener('pointerdown',unlockAudio,{once:true});
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+
+/* ---------- updates: check each time the app comes to the front; switch to a new version
+   at once when the clock is stopped, otherwise offer a Reload button ---------- */
+if('serviceWorker' in navigator){
+  const hadController=!!navigator.serviceWorker.controller;let reloading=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!hadController||reloading)return;
+    const m=G();
+    if(m&&m.runStart){$('#upd').hidden=false;return;}
+    reloading=true;location.reload();
+  });
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js').then(reg=>{
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{});});
+    }).catch(()=>{});
+  });
+}
 })();
 </script>
 </body>
