@@ -83,6 +83,7 @@ h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:20px;font-
 h3 span{font-family:"Barlow",sans-serif;font-size:14px;font-weight:500;color:var(--muted)}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
 .hint{color:var(--muted);font-size:14px;margin:8px 0 0}
+.row2{display:flex;gap:8px;flex-wrap:wrap}.row2 .btn{flex:1 1 140px}
 .empty{text-align:center;color:var(--muted);padding:40px 16px}
 
 .note{border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:15px;background:var(--surface2)}
@@ -283,6 +284,10 @@ const LANGNAME={en:'English',nl:'Nederlands',fr:'Français'};
 const L={
 en:{
   tab_team:'Team',tab_game:'Game',tab_stats:'Stats',tab_history:'History',
+  backup:'Backup',exportBtn:'Export backup',importBtn:'Import backup',lastBackup:'Last backup: {d}.',noBackup:'No backup yet.',
+  backupHint:'All data stays on this phone. Export a backup now and then (save it to Files or Drive, or send it to another delegate). Import it on a new phone to get everything back.',
+  storeSafe:'This phone keeps the data safe.',storeRisk:'Tip: add the app to your home screen so the phone doesn’t clear the data.',
+  exported:'Backup saved',importQ:'Replace all data on this phone with the backup from {d} ({n} players, {g} games)? This can’t be undone.',importOk:'Backup loaded',importBad:'This file isn’t a Playing Time backup.',replaceBtn:'Replace',
   kickoff:'Kick-off',startP:'Start P{p}',pause:'Pause',resume:'Resume',extra:'Play extra time',fulltime:'Full time',endP:'End P{p}',endMatch:'End match',
   undo:'↶ Undo',undoAria:'Undo last change',
   st_live:'Live',st_timeup:'Time up',st_break:'Break',st_paused:'Paused',st_ready:'Ready',st_selecting:'Selecting',st_nogame:'No game',
@@ -340,6 +345,10 @@ en:{
 },
 nl:{
   tab_team:'Team',tab_game:'Wedstrijd',tab_stats:'Stats',tab_history:'Historiek',
+  backup:'Back-up',exportBtn:'Back-up exporteren',importBtn:'Back-up importeren',lastBackup:'Laatste back-up: {d}.',noBackup:'Nog geen back-up.',
+  backupHint:'Alle gegevens blijven op deze telefoon. Maak af en toe een back-up (bewaar ze in Bestanden of Drive, of stuur ze naar een andere afgevaardigde). Importeer ze op een nieuwe telefoon om alles terug te krijgen.',
+  storeSafe:'Deze telefoon bewaart de gegevens veilig.',storeRisk:'Tip: zet de app op je beginscherm, zodat de telefoon de gegevens niet wist.',
+  exported:'Back-up bewaard',importQ:'Alle gegevens op deze telefoon vervangen door de back-up van {d} ({n} spelers, {g} wedstrijden)? Dit kan niet ongedaan worden.',importOk:'Back-up geladen',importBad:'Dit bestand is geen Playing Time-back-up.',replaceBtn:'Vervangen',
   kickoff:'Aftrap',startP:'Start P{p}',pause:'Pauze',resume:'Hervatten',extra:'Verder spelen',fulltime:'Einde',endP:'Einde P{p}',endMatch:'Einde match',
   undo:'↶ Terug',undoAria:'Laatste wijziging ongedaan maken',
   st_live:'Bezig',st_timeup:'Tijd om',st_break:'Rust',st_paused:'Gepauzeerd',st_ready:'Klaar',st_selecting:'Selectie',st_nogame:'Geen match',
@@ -397,6 +406,10 @@ nl:{
 },
 fr:{
   tab_team:'Équipe',tab_game:'Match',tab_stats:'Stats',tab_history:'Historique',
+  backup:'Sauvegarde',exportBtn:'Exporter la sauvegarde',importBtn:'Importer une sauvegarde',lastBackup:'Dernière sauvegarde : {d}.',noBackup:'Pas encore de sauvegarde.',
+  backupHint:'Toutes les données restent sur ce téléphone. Exportez une sauvegarde de temps en temps (dans Fichiers ou Drive, ou envoyez-la à un autre délégué). Importez-la sur un nouveau téléphone pour tout récupérer.',
+  storeSafe:'Ce téléphone conserve les données en sécurité.',storeRisk:'Astuce : ajoutez l’app à l’écran d’accueil pour que le téléphone n’efface pas les données.',
+  exported:'Sauvegarde enregistrée',importQ:'Remplacer toutes les données de ce téléphone par la sauvegarde du {d} ({n} joueurs, {g} matchs) ? C’est irréversible.',importOk:'Sauvegarde chargée',importBad:'Ce fichier n’est pas une sauvegarde Playing Time.',replaceBtn:'Remplacer',
   kickoff:'Coup d’envoi',startP:'Début P{p}',pause:'Pause',resume:'Reprendre',extra:'Prolonger',fulltime:'Fin du match',endP:'Fin P{p}',endMatch:'Fin du match',
   undo:'↶ Défaire',undoAria:'Annuler la dernière modification',
   st_live:'En cours',st_timeup:'Temps écoulé',st_break:'Pause',st_paused:'En pause',st_ready:'Prêt',st_selecting:'Sélection',st_nogame:'Pas de match',
@@ -492,7 +505,7 @@ function load(){
   try{const r=localStorage.getItem(KEY);if(r){const s=JSON.parse(r),d=defaults(),tm=s.team||{};
     d.lang=L[s.lang]?s.lang:d.lang;
     d.team={name:tm.name||'',players:tm.players||[],settings:Object.assign(d.team.settings,tm.settings||{})};
-    d.game=s.game?fixGame(s.game):null;d.history=s.history||[];return d;}}catch(e){}
+    d.game=s.game?fixGame(s.game):null;d.history=s.history||[];d.lastBackup=s.lastBackup||null;return d;}}catch(e){}
   // migrate from version 1 (one squad + one match); the old data is left in place as a backup
   try{const r=localStorage.getItem(OLDKEY);if(r){const o=JSON.parse(r),d=defaults();
     d.team.settings=Object.assign(d.team.settings,o.settings||{});
@@ -754,7 +767,12 @@ function renderTeam(){
   <div class="panel"><h2>${t('playersN',{n})}</h2>
     ${rows?`<ul class="roster">${rows}</ul>`:`<p class="hint">${t('noPlayers')}</p>`}
     <p class="hint">${t('teamHint')}</p></div>
-  ${n?`<div class="panel"><button class="btn primary" data-tab="game" style="width:100%">${t('goToGame')}</button></div>`:''}`;
+  ${n?`<div class="panel"><button class="btn primary" data-tab="game" style="width:100%">${t('goToGame')}</button></div>`:''}
+  <div class="panel"><h2>${t('backup')}</h2>
+    <div class="row2"><button class="btn" data-act="export">${t('exportBtn')}</button><button class="btn" data-act="import">${t('importBtn')}</button></div>
+    <input type="file" id="inImport" accept="application/json,.json" hidden>
+    <p class="hint">${S.lastBackup?t('lastBackup',{d:esc(fmtDate(S.lastBackup))}):t('noBackup')} ${persisted===true?t('storeSafe'):persisted===false?t('storeRisk'):''}</p>
+    <p class="hint">${t('backupHint')}</p></div>`;
 }
 
 /* Game tab */
@@ -1018,12 +1036,15 @@ document.addEventListener('click',e=>{
     case 'delgame':ask(m&&m.started?t('deleteGameQ'):t('cancelGameQ'),t('deleteBtn'),()=>{unwake();S.game=null;undoStack=[];sel=null;save();render();});break;
     case 'histback':histSel=null;render();break;
     case 'sharehist':{const h=S.history.find(x=>x.id===histSel);if(h)shareText(summaryText(h,h.players||[]));break;}
+    case 'export':exportBackup();break;
+    case 'import':{const f=$('#inImport');f.value='';f.click();break;}
     case 'delhist':ask(t('delHistQ'),t('deleteBtn'),()=>{S.history=S.history.filter(h=>h.id!==histSel);if(G()&&G().id===histSel)S.game=null;histSel=null;save();render();});break;
   }
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='inName'||e.target.id==='inNum')){e.preventDefault();if(addPlayer($('#inNum').value,$('#inName').value)){save();render();const n=$('#inName');n&&n.focus();}}});
 document.addEventListener('change',e=>{
   const x=e.target;
+  if(x.id==='inImport'){if(x.files&&x.files[0])importBackup(x.files[0]);return;}
   if(x.id==='inTeam'){S.team.name=x.value.trim();save();renderHeader();return;}
   if(x.dataset.gf&&G()){G()[x.dataset.gf]=x.value.trim();save();renderHeader();return;}
   if(x.dataset.pin){const p=P(x.dataset.pin);if(p){p.pin=x.checked;save();render();}}
@@ -1040,6 +1061,44 @@ $('#sThem').onclick=()=>goalTap('them');
 $('#bShare').onclick=()=>{const m=G();if(m)shareText(summaryText(m,S.team.players));};
 $('#updB').onclick=()=>location.reload();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){wake();render();}});
+
+/* ---------- storage safety + backup (data never leaves the phone unless the user shares the file) ---------- */
+let persisted=null;
+async function askPersist(){
+  try{if(!(navigator.storage&&navigator.storage.persist))return;
+    persisted=await navigator.storage.persisted();
+    if(!persisted)persisted=await navigator.storage.persist();
+    if(tab==='team')renderTeam();
+  }catch(e){}
+}
+function backupName(){const n=(S.team.name||'team').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'team';return'playing-time-'+n+'-'+today()+'.json';}
+async function exportBackup(){
+  const data=clone(S);delete data.lastBackup;
+  const blob=new Blob([JSON.stringify({app:'playing-time',v:2,date:today(),exported:new Date().toISOString(),data},null,1)],{type:'application/json'});
+  const name=backupName(),file=new File([blob],name,{type:'application/json'});
+  let done=false;
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});done=true;}}
+  catch(e){if(e&&e.name==='AbortError')return;}
+  if(!done){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);}
+  S.lastBackup=today();save();render();toast(t('exported'));askPersist();
+}
+function importBackup(f){
+  const r=new FileReader();
+  r.onload=()=>{
+    let b;try{b=JSON.parse(r.result);}catch(e){b=null;}
+    const d=b&&b.app==='playing-time'&&b.data;
+    if(!d||!d.team||!Array.isArray(d.team.players)){toast(t('importBad'));return;}
+    const when=b.date||(b.exported||'').slice(0,10);
+    ask(t('importQ',{d:fmtDate(when)||'?',n:d.team.players.length,g:(d.history||[]).length}),t('replaceBtn'),()=>{
+      const keep=S.lang;d.lastBackup=when||today();if(!L[d.lang])d.lang=keep;
+      try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}
+      unwake();S=load();sel=null;undoStack=[];histSel=null;tab='team';save();render();toast(t('importOk'));
+    });
+  };
+  r.readAsText(f);
+}
+askPersist();
 
 /* ---------- tick ---------- */
 let statsTick=0;
