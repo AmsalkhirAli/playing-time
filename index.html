@@ -122,7 +122,7 @@ h3 span{font-family:"Barlow",sans-serif;font-size:14px;font-weight:500;color:var
 .otag{font-size:12px;font-weight:600;color:var(--bench);white-space:nowrap}
 .shb{border:0;background:none;font:inherit;color:inherit;padding:4px 2px;min-height:30px}
 .shirt.gk{background:#fdf0c8;color:#5b4300}
-.gkbtn{flex:0 0 46px}.kitbtn.gkbtn.on{background:#fdf0c8;border-color:#d39b14}
+.gkbtn{flex:0 0 46px}.tdbtn{flex:0 0 46px}.kitbtn.tdbtn.on{background:#fdf0c8;border-color:#d39b14}.kitbtn.gkbtn.on{background:#fdf0c8;border-color:#d39b14}
 .selrow .otag{margin-left:auto}.selrow .otag+.sz{margin-left:6px}
 .shirt{display:inline-flex;align-items:center;gap:4px;background:var(--surface2);border-radius:999px;padding:2px 2px 2px 10px;font-size:14px}
 .shirt .x{width:30px;height:30px;font-size:18px}
@@ -347,10 +347,11 @@ en:{
   otherH:'Other team',otherHint:'Paste the selection the other team shared (their WhatsApp message from “Share selection”). Their players and shirt numbers are then blocked here.',
   otherPaste:'Paste the other team’s selection',otherApply:'Apply',otherGot:'<b>{t}</b>: {n} players, shirts {s} blocked.',otherClear:'Clear',
   otherBad:'No players or shirt numbers found in that text.',otherUnknown:'Not in your squad: {x}',otherDefault:'other team',inOther:'with {t}',otherOk:'Other team’s selection applied',
+  tardyBtn:'Late: starts on the bench',tardyTxt:'late – starts on the bench',tardyOff:'Not late after all',
   gkHint:'Tap 🧤 next to a player to select him as keeper: he gets a keeper shirt and starts in goal.',shirtGk:'Keeper shirt',gkName:'keeper',
   prepH:'Selection',prepHint:'Tap the players selected for this game. Each one gets a shirt in his size, with the same number as before when possible.',
   prepNoShirts:'Add the club shirts (number and size) in the Team tab and the app hands out the numbers for you.',selN:'<b>{n}</b> selected',shirtsN:'{n} shirts',noShirt:'no shirt',
-  shareSel:'Share selection',nextDay:'Next: game day →',dayH:'Game day',dayHint:'Mark who is late, absent or not in order. The app then proposes who starts.',
+  shareSel:'Share selection',nextDay:'Next: game day →',dayH:'Game day',dayHint:'Tap a name: plays → coming later → absent. Tap ⏰ for a player who arrived late (he plays, but starts on the bench) and 👟 for not in order. The app then proposes who starts.',
   startH:'Suggested start',startHint:'Present and in order first, then the players with the fewest minutes this season.',benchStartH:'Start on the bench',
   useLineup:'Use this lineup →',backSel:'← Back to selection',pill_abs:'Absent',cnt_abs:'absent',seasonPct:'{p}% this season',newPlayer:'new',
   shirtsH:'Shirts',shirtsHint:'Add the club shirts with number and size. When you prepare a game, the app hands them out by size and keeps each player’s number when it can.',
@@ -385,7 +386,7 @@ en:{
   newGame:'New game',oppLabel:'Opponent',oppPh:'e.g. FC Rivals',date:'Date',nextWho:'Next: selection →',
   lastGame:'Last game: {d}, {r}. All finished games are in {h}.',
   whoPlays:'Who’s playing?',tapHint:'Tap a name to change it: ✓ Playing → ⏱ Late → – Not playing.',
-  pill_play:'✓ Playing',pill_late:'⏱ Late',pill_out:'– Not playing',cnt_play:'playing',cnt_late:'late',cnt_out:'not playing',
+  pill_play:'✓ Playing',pill_late:'⏱ Coming later',pill_out:'– Not playing',cnt_play:'playing',cnt_late:'coming later',cnt_out:'not playing',
   fair_none:'Nobody is playing yet.',fair_all:'Everyone playing can play the whole game ({t}).',
   fair_rot:'{n} players rotating for {s} places: fair share about <b>{t}</b> each ({pct}%).',
   lateJoinHint:' Late players join the rotation when you mark them arrived.',
@@ -428,10 +429,11 @@ nl:{
   otherH:'Andere ploeg',otherHint:'Plak de selectie die de andere ploeg deelde (hun WhatsApp-bericht via “Selectie delen”). Hun spelers en rugnummers worden hier dan geblokkeerd.',
   otherPaste:'Selectie van de andere ploeg plakken',otherApply:'Toepassen',otherGot:'<b>{t}</b>: {n} spelers, truitjes {s} geblokkeerd.',otherClear:'Wissen',
   otherBad:'Geen spelers of rugnummers gevonden in die tekst.',otherUnknown:'Niet in jouw kern: {x}',otherDefault:'andere ploeg',inOther:'bij {t}',otherOk:'Selectie andere ploeg toegepast',
+  tardyBtn:'Te laat: start op de bank',tardyTxt:'te laat – start op de bank',tardyOff:'Toch niet te laat',
   gkHint:'Tik op 🧤 naast een speler om hem als keeper te selecteren: hij krijgt een keepertruitje en start in doel.',shirtGk:'Keepertruitje',gkName:'keeper',
   prepH:'Selectie',prepHint:'Tik op de spelers die geselecteerd zijn voor deze wedstrijd. Elke speler krijgt een truitje in zijn maat, met hetzelfde nummer als vorige keer als dat kan.',
   prepNoShirts:'Voeg de clubtruitjes (nummer en maat) toe in het tabblad Team, dan deelt de app de nummers voor je uit.',selN:'<b>{n}</b> geselecteerd',shirtsN:'{n} truitjes',noShirt:'geen truitje',
-  shareSel:'Selectie delen',nextDay:'Volgende: matchdag →',dayH:'Matchdag',dayHint:'Duid aan wie te laat, afwezig of niet in orde is. De app stelt dan voor wie start.',
+  shareSel:'Selectie delen',nextDay:'Volgende: matchdag →',dayH:'Matchdag',dayHint:'Tik op een naam: speelt → komt later → afwezig. Tik op ⏰ voor wie te laat was (speelt mee, maar start op de bank) en op 👟 voor niet in orde. De app stelt dan voor wie start.',
   startH:'Voorstel basis',startHint:'Eerst wie er is en in orde is, dan de spelers met de minste minuten dit seizoen.',benchStartH:'Start op de bank',
   useLineup:'Gebruik deze opstelling →',backSel:'← Terug naar selectie',pill_abs:'Afwezig',cnt_abs:'afwezig',seasonPct:'{p}% dit seizoen',newPlayer:'nieuw',
   shirtsH:'Truitjes',shirtsHint:'Voeg de clubtruitjes toe met nummer en maat. Bij het voorbereiden van een wedstrijd deelt de app ze uit volgens maat en houdt elke speler zijn nummer als dat kan.',
@@ -466,7 +468,7 @@ nl:{
   newGame:'Nieuwe wedstrijd',oppLabel:'Tegenstander',oppPh:'bv. FC Rivalen',date:'Datum',nextWho:'Volgende: selectie →',
   lastGame:'Vorige wedstrijd: {d}, {r}. Alle gespeelde wedstrijden staan in {h}.',
   whoPlays:'Wie speelt er?',tapHint:'Tik op een naam om te wisselen: ✓ Speelt → ⏱ Te laat → – Speelt niet.',
-  pill_play:'✓ Speelt',pill_late:'⏱ Te laat',pill_out:'– Speelt niet',cnt_play:'spelen',cnt_late:'te laat',cnt_out:'spelen niet',
+  pill_play:'✓ Speelt',pill_late:'⏱ Komt later',pill_out:'– Speelt niet',cnt_play:'spelen',cnt_late:'komen later',cnt_out:'spelen niet',
   fair_none:'Nog niemand speelt.',fair_all:'Iedereen die speelt, kan de hele wedstrijd spelen ({t}).',
   fair_rot:'{n} spelers wisselen af voor {s} plaatsen: eerlijk deel ongeveer <b>{t}</b> per speler ({pct}%).',
   lateJoinHint:' Wie te laat is, doet mee zodra je hem of haar als aangekomen markeert.',
@@ -509,10 +511,11 @@ fr:{
   otherH:'Autre équipe',otherHint:'Collez la sélection partagée par l’autre équipe (leur message WhatsApp via « Partager la sélection »). Leurs joueurs et numéros sont alors bloqués ici.',
   otherPaste:'Coller la sélection de l’autre équipe',otherApply:'Appliquer',otherGot:'<b>{t}</b> : {n} joueurs, maillots {s} bloqués.',otherClear:'Effacer',
   otherBad:'Aucun joueur ni numéro trouvé dans ce texte.',otherUnknown:'Pas dans votre noyau : {x}',otherDefault:'autre équipe',inOther:'chez {t}',otherOk:'Sélection de l’autre équipe appliquée',
+  tardyBtn:'En retard : commence sur le banc',tardyTxt:'en retard – commence sur le banc',tardyOff:'Finalement pas en retard',
   gkHint:'Touchez 🧤 à côté d’un joueur pour le sélectionner comme gardien : il reçoit un maillot de gardien et commence dans le but.',shirtGk:'Maillot de gardien',gkName:'gardien',
   prepH:'Sélection',prepHint:'Touchez les joueurs sélectionnés pour ce match. Chacun reçoit un maillot à sa taille, avec le même numéro que la dernière fois si possible.',
   prepNoShirts:'Ajoutez les maillots du club (numéro et taille) dans l’onglet Équipe et l’app distribue les numéros pour vous.',selN:'<b>{n}</b> sélectionnés',shirtsN:'{n} maillots',noShirt:'pas de maillot',
-  shareSel:'Partager la sélection',nextDay:'Suivant : jour du match →',dayH:'Jour du match',dayHint:'Indiquez qui est en retard, absent ou pas en ordre. L’app propose ensuite qui commence.',
+  shareSel:'Partager la sélection',nextDay:'Suivant : jour du match →',dayH:'Jour du match',dayHint:'Touchez un nom : joue → arrive plus tard → absent. Touchez ⏰ pour un joueur arrivé en retard (il joue, mais commence sur le banc) et 👟 pour pas en ordre. L’app propose ensuite qui commence.',
   startH:'Proposition de départ',startHint:'D’abord les présents en ordre, puis ceux qui ont le moins de minutes cette saison.',benchStartH:'Commence sur le banc',
   useLineup:'Utiliser cette composition →',backSel:'← Retour à la sélection',pill_abs:'Absent',cnt_abs:'absents',seasonPct:'{p}% cette saison',newPlayer:'nouveau',
   shirtsH:'Maillots',shirtsHint:'Ajoutez les maillots du club avec numéro et taille. En préparant un match, l’app les distribue par taille et garde le numéro de chaque joueur si possible.',
@@ -547,7 +550,7 @@ fr:{
   newGame:'Nouveau match',oppLabel:'Adversaire',oppPh:'ex. FC Rivaux',date:'Date',nextWho:'Suivant : sélection →',
   lastGame:'Dernier match : {d}, {r}. Tous les matchs joués sont dans {h}.',
   whoPlays:'Qui joue ?',tapHint:'Touchez un nom pour le changer : ✓ Joue → ⏱ En retard → – Ne joue pas.',
-  pill_play:'✓ Joue',pill_late:'⏱ En retard',pill_out:'– Ne joue pas',cnt_play:'jouent',cnt_late:'en retard',cnt_out:'ne jouent pas',
+  pill_play:'✓ Joue',pill_late:'⏱ Arrive plus tard',pill_out:'– Ne joue pas',cnt_play:'jouent',cnt_late:'arrivent plus tard',cnt_out:'ne jouent pas',
   fair_none:'Personne ne joue encore.',fair_all:'Tous les joueurs peuvent jouer tout le match ({t}).',
   fair_rot:'{n} joueurs tournent pour {s} places : part équitable d’environ <b>{t}</b> chacun ({pct} %).',
   lateJoinHint:' Les retardataires entrent dans la rotation dès que vous les marquez arrivés.',
@@ -616,7 +619,7 @@ const fmtDate=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);if(!y)ret
                       settings, teamName  (frozen when the game ends) },
        history:[ finished games, each with players:[...] snapshot ] }
 */
-function matchFields(){return{period:1,accum:0,runStart:null,base:0,allowOver:false,periodOver:false,started:false,finished:false,onPitch:[],stints:[],log:[],periodStarts:[0],pos:{},formation:null,kit:{}};}
+function matchFields(){return{period:1,accum:0,runStart:null,base:0,allowOver:false,periodOver:false,started:false,finished:false,onPitch:[],stints:[],log:[],periodStarts:[0],pos:{},formation:null,kit:{},tardy:{}};}
 function newGame(opp,date){
   const last=S.history.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
   const ids=S.team.players.map(p=>p.id),sel=last&&last.sel?ids.filter(id=>last.sel.includes(id)):ids.slice();
@@ -684,6 +687,7 @@ function statusText(m,id){
   if(isLate(m,id))parts.push(t('late_na'));
   const a=m.arrived&&m.arrived[id];if(a)parts.push(t(a.kind==='join'?'joinedAt':'arrivedAt',{p:a.p,t:fmt(a.pt)}));
   const l=m.left&&m.left[id];if(l)parts.push(t('leftAt',{p:l.p,t:fmt(l.pt)}));
+  if(isTardy(m,id)&&!(m.arrived&&m.arrived[id]))parts.push(t('tardyTxt'));
   const k=kitOf(m,id);if(k)parts.push(t('kitNot').toLowerCase()+(k.miss.length?' ('+k.miss.map(c=>t('kit_'+c)).join(', ')+')':'')+(k.fixed?', '+t('kitFixed',{p:k.fixed.p,t:fmt(k.fixed.pt)}):''));
   return parts.join('; ');
 }
@@ -700,7 +704,10 @@ function toggleKit(id){
   sel=null;save();render();
 }
 function toggleMiss(id,c){const m=G(),k=kitOf(m,id);if(!k||m.finished)return;const i=k.miss.indexOf(c);if(i<0)k.miss.push(c);else k.miss.splice(i,1);save();render();}
-const kitMark=(m,id)=>notOk(m,id)?' 👟':'';
+const kitMark=(m,id)=>(isTardy(m,id)?' ⏰':'')+(notOk(m,id)?' 👟':'');
+/* Arrived late: still plays, but starts on the bench (discipline). */
+const isTardy=(m,id)=>!!(m&&m.tardy&&m.tardy[id]);
+function toggleTardy(id){const m=G();if(!m||m.finished)return;snap();if(!m.tardy)m.tardy={};if(m.tardy[id])delete m.tardy[id];else{m.tardy[id]=true;if(!m.started&&m.onPitch.includes(id))_off(id);}sel=null;save();render();}
 
 /* ---------- time maths ---------- */
 function pe(m){return m.accum+(m.runStart?Date.now()-m.runStart:0);}
@@ -732,7 +739,7 @@ function logText(e){
 const logRow=e=>`<li><time>P${e.p} ${fmt(e.pt)}</time><span>${esc(logText(e))}</span></li>`;
 
 /* ---------- actions on the current game ---------- */
-function snap(){const m=G();undoStack.push(JSON.stringify({kit:m.kit||{},pos:m.pos,formation:m.formation,onPitch:m.onPitch,stints:m.stints,log:m.log,goals:m.goals,status:m.status,arrived:m.arrived,left:m.left}));if(undoStack.length>40)undoStack.shift();}
+function snap(){const m=G();undoStack.push(JSON.stringify({tardy:m.tardy||{},kit:m.kit||{},pos:m.pos,formation:m.formation,onPitch:m.onPitch,stints:m.stints,log:m.log,goals:m.goals,status:m.status,arrived:m.arrived,left:m.left}));if(undoStack.length>40)undoStack.shift();}
 function undo(){const s=undoStack.pop();if(!s||!G())return;Object.assign(G(),JSON.parse(s));sel=null;chain=null;save();render();toast(t('undone'));}
 /* ---------- shirts ----------
    S.team.shirts = [{num,size}] is the club's set of match shirts; players have a size.
@@ -787,11 +794,11 @@ function addShirt(num,size,gk){num=String(num||'').replace(/[^0-9]/g,'');if(!num
 function seasonRatio(id){let pl=0,tot=0;S.history.forEach(e=>{if(!(e.players||[]).some(p=>p.id===id))return;const ms=played(e,id);if(stOf(e,id)==='out'&&!ms)return;pl+=ms;tot+=total(e);});return tot?pl/tot:null;}
 function startPlan(m){
   const N=Nof(m),o=startOrder(m),gks=o.filter(p=>isGk(m,p.id));if(!gks.length)return o;
-  const inG=m.onPitch.find(id=>m.pos[id]==='G'&&isGk(m,id)),g=inG?P(inG):(gks.find(p=>!notOk(m,p.id))||gks[0]);
+  const inG=m.onPitch.find(id=>m.pos[id]==='G'&&isGk(m,id)),g=inG?P(inG):(gks.find(p=>!notOk(m,p.id)&&!isTardy(m,p.id))||gks.find(p=>!isTardy(m,p.id))||gks[0]);
   const field=o.filter(p=>!isGk(m,p.id));
   return [g,...field.slice(0,N-1),...gks.filter(x=>x!==g),...field.slice(N-1)];
 }
-function startOrder(m){const r=p=>seasonRatio(p.id)||0;return S.team.players.filter(p=>stOf(m,p.id)==='play').sort((a,b)=>((b.pin?1:0)-(a.pin?1:0))||((notOk(m,a.id)?1:0)-(notOk(m,b.id)?1:0))||(r(a)-r(b))||byNum(a,b));}
+function startOrder(m){const r=p=>seasonRatio(p.id)||0;return S.team.players.filter(p=>stOf(m,p.id)==='play').sort((a,b)=>((isTardy(m,a.id)?1:0)-(isTardy(m,b.id)?1:0))||((b.pin?1:0)-(a.pin?1:0))||((notOk(m,a.id)?1:0)-(notOk(m,b.id)?1:0))||(r(a)-r(b))||byNum(a,b));}
 
 /* ---------- formations and positions ----------
    A formation lists the outfield lines from defence to attack ("3-3-1"); the keeper is always added.
@@ -855,7 +862,7 @@ function moveTo(id,slot){
 }
 function arrive(id){
   const m=G();const was=stOf(m,id);if(was==='play')return;
-  snap();delete m.status[id];delete m.left[id];
+  snap();delete m.status[id];delete m.left[id];if(was==='late'){if(!m.tardy)m.tardy={};m.tardy[id]=true;}
   if(m.started){m.arrived[id]={p:m.period,pt:pe(m),g:gn(m),kind:was==='late'?'late':'join'};logE(was==='late'?'arrived':'joined',{x:nameOf(id)});}
   sel=null;save();render();toast(t('isHere',{x:P(id).name}));
 }
@@ -917,7 +924,7 @@ function autoLineup(){
   const pinned=avail.filter(p=>p.pin).sort(byNum);
   const pool=avail.filter(p=>!p.pin).sort((a,b)=>(played(m,a.id)-played(m,b.id))||((m.onPitch.includes(a.id)?1:0)-(m.onPitch.includes(b.id)?1:0))*(m.started?1:-1)||byNum(a,b));
   const gks=avail.filter(p=>isGk(m,p.id));let pick;
-  if(!m.started){const kept=m.onPitch.map(P).filter(p=>p&&plays(m,p.id)),hasG=kept.some(p=>isGk(m,p.id));
+  if(!m.started){const kept=m.onPitch.map(P).filter(p=>p&&plays(m,p.id)&&!isTardy(m,p.id)),hasG=kept.some(p=>isGk(m,p.id));
     pick=[...kept,...startPlan(m).filter(p=>!m.onPitch.includes(p.id)&&!(hasG&&isGk(m,p.id)))].slice(0,Nof(m)).map(p=>p.id);}
   else if(gks.length){const cur=gks.find(p=>m.pos[p.id]==='G'),g=cur||gks.slice().sort((a,b)=>played(m,a.id)-played(m,b.id))[0];
     pick=[g,...pinned.filter(p=>!isGk(m,p.id)),...pool.filter(p=>!isGk(m,p.id))].slice(0,Nof(m)).map(p=>p.id);}
@@ -1126,8 +1133,8 @@ function renderSelect(el,m){
   <button class="linkbtn" data-act="toprep" style="margin:0 0 6px">${t('backSel')}</button>
   <h2>${t('dayH')}</h2>
   <p class="hint" style="margin:-4px 0 10px">${t('dayHint')}</p>
-  <div class="counts"><span><b>${c.play}</b>${t('cnt_play')}</span><span><b>${c.late}</b>${t('cnt_late')}</span><span><b>${c.out}</b>${t('cnt_abs')}</span>${ps.some(p=>stOf(m,p.id)!=='out'&&kitOf(m,p.id))?`<span><b>${ps.filter(p=>stOf(m,p.id)!=='out'&&kitOf(m,p.id)).length}</b>👟 ${t('kitNot').toLowerCase()}</span>`:''}</div>
-  ${ps.map(p=>{const s=stOf(m,p.id),k=s!=='out'&&kitOf(m,p.id);return `<div class="selwrap"><button class="selrow s-${s}" data-cycle="${p.id}"><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}${p.pin?' 📌':''}${gkMark(m,p.id)}</span><span class="pill">${t(s==='out'?'pill_abs':'pill_'+s)}</span></button>${s!=='out'?`<button class="kitbtn${k?' on':''}" data-kit="${p.id}" aria-pressed="${!!k}" aria-label="${esc(t('kitNot'))}: ${esc(p.name)}">👟</button>`:''}</div>
+  <div class="counts"><span><b>${c.play}</b>${t('cnt_play')}</span><span><b>${c.late}</b>${t('cnt_late')}</span><span><b>${c.out}</b>${t('cnt_abs')}</span>${ps.some(p=>stOf(m,p.id)==='play'&&isTardy(m,p.id))?`<span><b>${ps.filter(p=>stOf(m,p.id)==='play'&&isTardy(m,p.id)).length}</b>⏰ ${t('tardyTxt').split(' – ')[0]}</span>`:''}${ps.some(p=>stOf(m,p.id)!=='out'&&kitOf(m,p.id))?`<span><b>${ps.filter(p=>stOf(m,p.id)!=='out'&&kitOf(m,p.id)).length}</b>👟 ${t('kitNot').toLowerCase()}</span>`:''}</div>
+  ${ps.map(p=>{const s=stOf(m,p.id),k=s!=='out'&&kitOf(m,p.id);return `<div class="selwrap"><button class="selrow s-${s}" data-cycle="${p.id}"><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}${p.pin?' 📌':''}${gkMark(m,p.id)}${isTardy(m,p.id)?' ⏰':''}</span><span class="pill">${t(s==='out'?'pill_abs':'pill_'+s)}</span></button>${s==='play'?`<button class="kitbtn tdbtn${isTardy(m,p.id)?' on':''}" data-tardy="${p.id}" aria-pressed="${isTardy(m,p.id)}" aria-label="${esc(t('tardyBtn'))}: ${esc(p.name)}">⏰</button>`:''}${s!=='out'?`<button class="kitbtn${k?' on':''}" data-kit="${p.id}" aria-pressed="${!!k}" aria-label="${esc(t('kitNot'))}: ${esc(p.name)}">👟</button>`:''}</div>
     ${k?`<div class="kitmiss"><b>${t('kitNot')}:</b>${KIT.map(c=>`<button class="chip${k.miss.includes(c)?' on':''}" data-miss="${p.id}:${c}" aria-pressed="${k.miss.includes(c)}">${t('kit_'+c)}</button>`).join('')}</div>`:''}`;}).join('')}
   <p class="hint">${t('kitHint')}</p>
   <p class="hint">${fairTxt}${c.late?t('lateJoinHint'):''}</p>
@@ -1180,7 +1187,7 @@ function renderMatch(el,m){
   }
   if(m.started&&!m.finished&&onP.length===N){
     const behind=p=>behindOf(m,p.id,g,f.ratio);
-    const bc=bench.filter(p=>!p.pin&&!isGk(m,p.id)),pc=onP.filter(p=>!p.pin&&m.pos[p.id]!=='G');
+    const bc=bench.filter(p=>!p.pin&&!isGk(m,p.id)&&!(isTardy(m,p.id)&&m.period===1)),pc=onP.filter(p=>!p.pin&&m.pos[p.id]!=='G');
     if(bc.length&&pc.length){
       const bi=bc.reduce((a,b)=>behind(b)>behind(a)?b:a),po=pc.reduce((a,b)=>behind(b)<behind(a)?b:a);
       const gap=behind(bi)-behind(po);
@@ -1212,7 +1219,7 @@ function renderSelbar(){
   if(isSlotSel()&&tab==='game'&&m&&!m.finished){$('#selText').innerHTML=t('selSlot',{r:'<b>'+t('r_'+roleOf(m,sel.slice(5)))+'</b>'});$('#selBtns').innerHTML=`<button class="btn" data-act="cancelsel">${t('cancel')}</button>`;bar.hidden=false;return;}
   if(sel===null||tab!=='game'||!m||m.finished||!P(sel)){bar.hidden=true;return;}
   const p=P(sel),s=stOf(m,sel),nm=`<b>${esc(p.name)}</b>`;let txt,btns;
-  const kb=`<button class="btn" data-act="kit">👟 ${t(notOk(m,sel)?'kitNowOk':'kitNot')}</button> `;
+  const kb=(m.started?'':`<button class="btn" data-act="tardy">⏰ ${t(isTardy(m,sel)?'tardyOff':'tardyBtn')}</button> `)+`<button class="btn" data-act="kit">👟 ${t(notOk(m,sel)?'kitNowOk':'kitNot')}</button> `;
   if(s==='late'){txt=t('selNotHere',{x:nm});btns=`<button class="btn primary" data-act="arrive">${t('arrived')}</button> <button class="btn" data-act="leave">${t('notComing')}</button> `+kb;}
   else if(s==='out'){txt=t(m.started?'selNotPlaying':'selNotPlayingToday',{x:nm});btns=`<button class="btn primary" data-act="arrive">${t(m.started?'joinsNow':'playsToday')}</button> `;}
   else{
@@ -1295,8 +1302,8 @@ function renderHistory(){
     r[resultOf(e)]++;const s=score(e);gf+=s.us;ga+=s.them;
     (e.players||[]).forEach(p=>{
       const pl=played(e,p.id),gl=e.goals.filter(x=>x.side==='us'&&x.pid===p.id).length;
-      if(!pl&&!gl&&!(e.kit&&e.kit[p.id]))return;
-      const cur=P(p.id)||p,a=agg[p.id]||(agg[p.id]={num:cur.num,name:cur.name,games:0,ms:0,goals:0,r:{},kit:0});if(e.kit&&e.kit[p.id])a.kit++;
+      if(!pl&&!gl&&!(e.kit&&e.kit[p.id])&&!(e.tardy&&e.tardy[p.id]))return;
+      const cur=P(p.id)||p,a=agg[p.id]||(agg[p.id]={num:cur.num,name:cur.name,games:0,ms:0,goals:0,r:{},kit:0});if(e.kit&&e.kit[p.id])a.kit++;if(e.tardy&&e.tardy[p.id])a.tardy=(a.tardy||0)+1;
       if(pl){a.games++;a.ms+=pl;}a.goals+=gl;
       const rm=roleMs(e,p.id);ROLES.forEach(r=>{if(rm[r])a.r[r]=(a.r[r]||0)+rm[r];});
     });
@@ -1305,8 +1312,8 @@ function renderHistory(){
   el.innerHTML=`
   <div class="panel"><h2>${t('season')}</h2>
     <div class="season"><span><b>${H.length}</b>${t('s_games')}</span><span><b>${r.W}</b>${t('s_won')}</span><span><b>${r.D}</b>${t('s_drawn')}</span><span><b>${r.L}</b>${t('s_lost')}</span><span><b>${gf}–${ga}</b>${t('s_goals')}</span></div>
-    ${ag.length?`<div class="scroll"><table><thead><tr><th>#</th><th>${t('th_player')}</th><th>${t('th_games')}</th><th>${t('th_minutes')}</th><th>${t('th_perGame')}</th><th>⚽</th><th title="${esc(t('kitNot'))}">👟</th><th>${t('th_pos')}</th></tr></thead><tbody>
-      ${ag.map(a=>`<tr><td>${esc(a.num||'')}</td><td>${esc(a.name)}</td><td>${a.games}</td><td>${fmt(a.ms)}</td><td>${a.games?fmt(a.ms/a.games):'–'}</td><td>${a.goals||''}</td><td>${a.kit||''}</td><td>${ROLES.filter(r=>a.r[r]>=60000).map(r=>t('rs_'+r)+' '+Math.round(a.r[r]/60000)+"'").join(' · ')||'–'}</td></tr>`).join('')}
+    ${ag.length?`<div class="scroll"><table><thead><tr><th>#</th><th>${t('th_player')}</th><th>${t('th_games')}</th><th>${t('th_minutes')}</th><th>${t('th_perGame')}</th><th>⚽</th><th title="${esc(t('tardyTxt'))}">⏰</th><th title="${esc(t('kitNot'))}">👟</th><th>${t('th_pos')}</th></tr></thead><tbody>
+      ${ag.map(a=>`<tr><td>${esc(a.num||'')}</td><td>${esc(a.name)}</td><td>${a.games}</td><td>${fmt(a.ms)}</td><td>${a.games?fmt(a.ms/a.games):'–'}</td><td>${a.goals||''}</td><td>${a.tardy||''}</td><td>${a.kit||''}</td><td>${ROLES.filter(r=>a.r[r]>=60000).map(r=>t('rs_'+r)+' '+Math.round(a.r[r]/60000)+"'").join(' · ')||'–'}</td></tr>`).join('')}
     </tbody></table></div>`:''}</div>
   <h3>${t('gamesH')} <span>${t('newestFirst')}</span></h3>
   ${H.map(e=>{const s=score(e),w=resultOf(e);return `<button class="hrow" data-hist="${e.id}"><span class="when">${esc(fmtDate(e.date))}</span><span class="vs">${t('vs')} ${esc(oppName(e))}</span><span class="res">${s.us}–${s.them}</span><span class="wdl ${w}">${t(w)}</span></button>`;}).join('')}`;
@@ -1367,6 +1374,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.pid){tapPlayer(b.dataset.pid);return;}
   if(b.dataset.slot){tapSlot(b.dataset.slot);return;}
   if(b.dataset.kit){toggleKit(b.dataset.kit);return;}
+  if(b.dataset.tardy){toggleTardy(b.dataset.tardy);return;}
   if(b.dataset.gk){const id=b.dataset.gk,i=m.gk.indexOf(id);if(i<0)m.gk.push(id);else m.gk.splice(i,1);delete m.shirtLock[id];save();render();return;}
   if(b.dataset.shgk){const s=shirts().find(x=>x.num===b.dataset.shgk);if(s){s.gk=!s.gk;save();render();}return;}
   if(b.dataset.pick){const id=b.dataset.pick,i=m.sel.indexOf(id);if(i<0){m.sel.push(id);delete m.status[id];}else{m.sel.splice(i,1);m.status[id]='out';delete m.shirtLock[id];m.gk=m.gk.filter(x=>x!==id);if(m.onPitch.includes(id))_off(id);}save();render();return;}
@@ -1406,6 +1414,7 @@ document.addEventListener('click',e=>{
     case 'auto':autoLineup();break;
     case 'tobench':if(sel)benchIt(sel);break;
     case 'kit':if(sel)toggleKit(sel);break;
+    case 'tardy':if(sel)toggleTardy(sel);break;
     case 'leave':if(sel)leave(sel);break;
     case 'arrive':if(sel)arrive(sel);break;
     case 'cancelsel':sel=null;setChain(null);render();break;
