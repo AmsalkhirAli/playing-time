@@ -404,7 +404,7 @@ en:{
   introSwap:'Tap a player on the pitch, then a bench player, to swap them. Tap two pitch players to swap their places. Tap Kick-off when the game starts.',
   sugg:'Fairest change now: {in} on for {out}',suggSmall:'{a} is {t} further behind their fair share than {b}',makeChange:'Make change',
   autoP:'Pick fairest lineup for P{p}',autoStart:'Pick a starting lineup for me',
-  onPitchH:'On the pitch',nobodyYet:'Nobody yet.',benchH:'Bench',benchSub:'by shirt number',benchEmpty:'Bench is empty.',
+  onPitchH:'On the pitch',nobodyYet:'Nobody yet.',benchH:'Bench',benchSub:'A–Z',benchEmpty:'Bench is empty.',
   notPlaying:'Not playing',latestEvents:'Latest events',
   ofT:'of {t}',toGo:'{t} to go',fairDone:'✓ fair share',onT:'on {t}',offT:'off {t}',
   notHereYet:'⏱ Not here yet',tapWhenArrive:'Tap when they arrive',
@@ -487,7 +487,7 @@ nl:{
   introSwap:'Tik op een speler op het veld en daarna op een bankspeler om te wisselen. Tik op twee veldspelers om ze van plaats te laten wisselen. Tik op Aftrap als de wedstrijd begint.',
   sugg:'Eerlijkste wissel nu: {in} erin voor {out}',suggSmall:'{a} staat {t} verder achter op het eerlijke deel dan {b}',makeChange:'Wissel doen',
   autoP:'Eerlijkste opstelling voor P{p}',autoStart:'Kies een basisopstelling voor mij',
-  onPitchH:'Op het veld',nobodyYet:'Nog niemand.',benchH:'Bank',benchSub:'op rugnummer',benchEmpty:'De bank is leeg.',
+  onPitchH:'Op het veld',nobodyYet:'Nog niemand.',benchH:'Bank',benchSub:'A–Z',benchEmpty:'De bank is leeg.',
   notPlaying:'Speelt niet',latestEvents:'Laatste gebeurtenissen',
   ofT:'van {t}',toGo:'nog {t}',fairDone:'✓ eerlijk deel',onT:'speelt {t}',offT:'bank {t}',
   notHereYet:'⏱ Nog niet hier',tapWhenArrive:'Tik bij aankomst',
@@ -570,7 +570,7 @@ fr:{
   introSwap:'Touchez un joueur sur le terrain, puis un remplaçant, pour les échanger. Touchez deux joueurs du terrain pour échanger leurs places. Touchez Coup d’envoi quand le match commence.',
   sugg:'Changement le plus équitable : {in} entre pour {out}',suggSmall:'{a} a {t} de retard en plus sur sa part équitable par rapport à {b}',makeChange:'Faire le changement',
   autoP:'Composition la plus équitable pour P{p}',autoStart:'Choisir une composition pour moi',
-  onPitchH:'Sur le terrain',nobodyYet:'Personne pour l’instant.',benchH:'Banc',benchSub:'par numéro',benchEmpty:'Le banc est vide.',
+  onPitchH:'Sur le terrain',nobodyYet:'Personne pour l’instant.',benchH:'Banc',benchSub:'A–Z',benchEmpty:'Le banc est vide.',
   notPlaying:'Ne joue pas',latestEvents:'Derniers événements',
   ofT:'sur {t}',toGo:'encore {t}',fairDone:'✓ part équitable',onT:'joue {t}',offT:'banc {t}',
   notHereYet:'⏱ Pas encore là',tapWhenArrive:'Touchez à son arrivée',
@@ -674,6 +674,7 @@ const setOf=m=>(m&&m.settings)||S.team.settings;
 const plen=m=>setOf(m).periodMin*60000;
 const total=m=>setOf(m).periods*plen(m);
 const Nof=m=>setOf(m).onField;
+const byName=(a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'});
 const byNum=(a,b)=>((parseInt(a.num)||999)-(parseInt(b.num)||999))||a.name.localeCompare(b.name);
 const P=id=>S.team.players.find(p=>p.id===id);
 const nameIn=(players,id)=>{const p=players.find(x=>x.id===id);return p?(p.num?'#'+p.num+' ':'')+p.name:'?';};
@@ -756,7 +757,6 @@ function undo(){const s=undoStack.pop();if(!s||!G())return;Object.assign(G(),JSO
 const SIZES=['116','128','140','152','164','XS','S','M','L','XL','XXL'];
 const shirts=()=>S.team.shirts||(S.team.shirts=[]);
 const numCmp=(a,b)=>((parseInt(a)||999)-(parseInt(b)||999))||String(a).localeCompare(String(b));
-const byName=(a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'});
 function fitScore(ps,ss){if(!ps||!ss)return 0;const a=SIZES.indexOf(ps),b=SIZES.indexOf(ss);if(a<0||b<0)return ps===ss?0:9;const d=b-a;return d===0?0:d>0?d*2-1:-d*2;}
 function woreCounts(){const w={};S.history.forEach(e=>(e.players||[]).forEach(p=>{if(!p.num)return;if(e.sel?!e.sel.includes(p.id):stOf(e,p.id)==='out')return;const o=w[p.id]||(w[p.id]={});o[p.num]=(o[p.num]||0)+1;}));return w;}
 const isGk=(m,id)=>!!(m&&m.gk&&m.gk.includes(id));
@@ -892,8 +892,8 @@ function goalTap(side){
   const m=G();if(!m)return;
   if(!m.started){toast(t('kickOffFirst'));return;}
   if(side==='them'){addGoal('them',null);return;}
-  const on=m.onPitch.map(P).filter(Boolean).sort(byNum);
-  const others=S.team.players.filter(p=>plays(m,p.id)&&!m.onPitch.includes(p.id)).sort(byNum);
+  const on=m.onPitch.map(P).filter(Boolean).sort(byName);
+  const others=S.team.players.filter(p=>plays(m,p.id)&&!m.onPitch.includes(p.id)).sort(byName);
   const item=p=>({label:(p.num?p.num+'  ':'')+p.name,fn:()=>addGoal('us',p.id)});
   sheet(t('whoScored',{x:tnameOf(m)}),[...on.map(item),{label:t('dontKnow'),fn:()=>addGoal('us',null)},...(m.finished?others.map(item):[])]);
 }
@@ -904,8 +904,8 @@ function start(){
   if(m.runStart){pause();return;}
   if(m.accum===0){
     const ps=S.team.players;
-    const b=ps.filter(p=>plays(m,p.id)&&!m.onPitch.includes(p.id)).sort(byNum).map(p=>nameOf(p.id));
-    const l=ps.filter(p=>isLate(m,p.id)).sort(byNum).map(p=>nameOf(p.id));
+    const b=ps.filter(p=>plays(m,p.id)&&!m.onPitch.includes(p.id)).sort(byName).map(p=>nameOf(p.id));
+    const l=ps.filter(p=>isLate(m,p.id)).sort(byName).map(p=>nameOf(p.id));
     logE('start',{p:m.period,b,l});
     m.started=true;
   }
@@ -944,7 +944,7 @@ function autoLineup(){
     const all=freeSlots(m),G0=all.find(x=>x.id==='G'),fs=gkIn&&!isGk(m,id)?all.filter(x=>x.id!=='G'):all;
     const s=(isGk(m,id)&&G0)||(!gkIn&&P(id).pin&&G0)||prefSlot(m,id,fs)||fs.find(x=>x.id!=='G')||fs[0];_on(id,s&&s.id);
   });
-  if(m.started)logE('lineup',{p:m.period,b:avail.filter(p=>!pick.includes(p.id)).sort(byNum).map(p=>nameOf(p.id))});
+  if(m.started)logE('lineup',{p:m.period,b:avail.filter(p=>!pick.includes(p.id)).sort(byName).map(p=>nameOf(p.id))});
   sel=null;save();render();toast(t('lineupPicked'));
 }
 function tapPlayer(id){
@@ -1044,7 +1044,7 @@ function stepper(k,label,v){return `<div class="step"><span>${label}</span><div>
 function renderTeam(){
   const tm=S.team,st=tm.settings,n=tm.players.length;
   const szOpts=v=>`<option value="">${t('sizeQ')}</option>`+SIZES.concat(v&&!SIZES.includes(v)?[v]:[]).map(s=>`<option ${s===v?'selected':''}>${esc(s)}</option>`).join('');
-  const rows=tm.players.slice().sort(byNum).map(p=>`<li><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}</span>
+  const rows=tm.players.slice().sort(byName).map(p=>`<li><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}</span>
     <span class="ctl"><select class="szsel" data-size="${p.id}" aria-label="${esc(t('sizeQ'))}: ${esc(p.name)}">${szOpts(p.size||'')}</select><label class="chip" title="${t('fullGameTitle')}"><input type="checkbox" data-pin="${p.id}" ${p.pin?'checked':''}>${t('fullGame')}</label>
     <button class="x" data-del="${p.id}" aria-label="${esc(t('removeAria',{x:p.name}))}">×</button></span></li>`).join('');
   $('#tab-team').innerHTML=`
@@ -1188,9 +1188,9 @@ function renderMatch(el,m){
   if(!m.finished){const before=JSON.stringify(m.pos);ensurePos(m);if(JSON.stringify(m.pos)!==before)save();}
   const ps=S.team.players,f=fair(m,ps),N=Nof(m),g=gn(m);
   const onP=m.onPitch.map(P).filter(Boolean).sort((a,b)=>played(m,b.id)-played(m,a.id));
-  const bench=ps.filter(p=>plays(m,p.id)&&!m.onPitch.includes(p.id)).sort(byNum);
-  const late=ps.filter(p=>isLate(m,p.id)).sort(byNum);
-  const out=ps.filter(p=>stOf(m,p.id)==='out').sort(byNum);
+  const bench=ps.filter(p=>plays(m,p.id)&&!m.onPitch.includes(p.id)).sort(byName);
+  const late=ps.filter(p=>isLate(m,p.id)).sort(byName);
+  const out=ps.filter(p=>stOf(m,p.id)==='out').sort(byName);
   let h=`<div class="gamehd"><span>${t('vs')} <b>${esc(oppName(m))}</b> · ${esc(fmtDate(m.date))}</span>${!m.started?`<button class="btn sm" data-act="toselect">${t('changeWho')}</button>`:''}</div>`;
   if(m.finished){h+=`<div class="note">${t('ftNote',{r:esc(scoreLine(m))})}</div><button class="btn primary" data-act="nextgame" style="width:100%;margin-bottom:10px">${t('nextGameBtn')}</button>`;}
   else{
@@ -1210,7 +1210,7 @@ function renderMatch(el,m){
   if(!m.runStart&&!m.finished&&ps.some(p=>plays(m,p.id)))
     h+=`<button class="btn" data-act="auto" style="width:100%;margin-top:4px">${m.started?t('autoP',{p:m.period}):t('autoStart')}</button>`;
   const fo=formOf(m),fl=formsFor(N);
-  const list=S.view==='list',byName=(a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'});
+  const list=S.view==='list';
   h+=`<div class="viewsw" role="group"><button class="${list?'':'act'}" data-view="pitch" aria-pressed="${!list}">${t('viewPitch')}</button><button class="${list?'act':''}" data-view="list" aria-pressed="${list}">${t('viewList')}</button></div>`;
   h+=`<h3>${t('onPitchH')} <span>${onP.length} / ${N}${fo?' · '+fo:''}</span></h3>`;
   if(!m.finished&&!m.runStart&&fl.length>1)h+=`<div class="forms" role="group">${fl.map(x=>`<button class="${x===fo?'act':''}" data-form="${x}" aria-pressed="${x===fo}">${x}</button>`).join('')}</div>`;
@@ -1248,7 +1248,7 @@ function renderSelbar(){
 function gameStatsHTML(m,players,live){
   const g=gn(m),f=fair(m,players),np=setOf(m).periods,sc=score(m);
   const rel=p=>stOf(m,p.id)!=='out'||m.stints.some(s=>s.pid===p.id)||(m.left&&m.left[p.id])||(m.arrived&&m.arrived[p.id]);
-  const all=players.slice().sort(byNum),rows=all.filter(rel),notPlaying=all.filter(p=>!rel(p));
+  const all=players.slice().sort(byName),rows=all.filter(rel),notPlaying=all.filter(p=>!rel(p));
   const goalsBy=id=>m.goals.filter(x=>x.side==='us'&&x.pid===id).length;
   const goals=m.goals.map((x,i)=>({x,i})).sort((a,b)=>a.x.g-b.x.g).map(({x,i})=>`<li><time>${minute(x.g)}</time><span>⚽ ${x.side==='us'?esc(tnameOf(m))+(x.pid?' – '+esc(shortIn(players,x.pid)):''):esc(oppName(m))}</span>${live?`<button class="x" data-delgoal="${i}" aria-label="${t('removeGoalAria')}">×</button>`:''}</li>`).join('');
   let pc='';for(let i=1;i<=np;i++)pc+=`<th>P${i}</th>`;
@@ -1321,7 +1321,7 @@ function renderHistory(){
       const rm=roleMs(e,p.id);ROLES.forEach(r=>{if(rm[r])a.r[r]=(a.r[r]||0)+rm[r];});
     });
   });
-  const ag=Object.values(agg).sort(byNum);
+  const ag=Object.values(agg).sort(byName);
   el.innerHTML=`
   <div class="panel"><h2>${t('season')}</h2>
     <div class="season"><span><b>${H.length}</b>${t('s_games')}</span><span><b>${r.W}</b>${t('s_won')}</span><span><b>${r.D}</b>${t('s_drawn')}</span><span><b>${r.L}</b>${t('s_lost')}</span><span><b>${gf}–${ga}</b>${t('s_goals')}</span></div>
@@ -1350,7 +1350,7 @@ function updateLive(){
 
 /* ---------- share ---------- */
 function summaryText(m,players){
-  const all=players.slice().sort(byNum);
+  const all=players.slice().sort(byName);
   const rel=p=>stOf(m,p.id)!=='out'||played(m,p.id)>0||(m.left&&m.left[p.id]);
   const out=[];
   out.push(scoreLine(m)+(m.date?' ('+fmtDate(m.date)+')':''));
