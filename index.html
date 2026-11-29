@@ -119,6 +119,11 @@ h3 span{font-family:"Barlow",sans-serif;font-size:14px;font-weight:500;color:var
 .szsel.big{min-height:46px;border-radius:10px;flex:0 0 96px}
 #inShNum{width:64px;flex:0 0 64px}
 .shirts{display:flex;flex-wrap:wrap;gap:6px}
+.otag{font-size:12px;font-weight:600;color:var(--bench);white-space:nowrap}
+.shb{border:0;background:none;font:inherit;color:inherit;padding:4px 2px;min-height:30px}
+.shirt.gk{background:#fdf0c8;color:#5b4300}
+.gkbtn{flex:0 0 46px}.kitbtn.gkbtn.on{background:#fdf0c8;border-color:#d39b14}
+.selrow .otag{margin-left:auto}.selrow .otag+.sz{margin-left:6px}
 .shirt{display:inline-flex;align-items:center;gap:4px;background:var(--surface2);border-radius:999px;padding:2px 2px 2px 10px;font-size:14px}
 .shirt .x{width:30px;height:30px;font-size:18px}
 .slist{list-style:none;margin:0;padding:0;columns:2;column-gap:12px}
@@ -339,13 +344,17 @@ const LANGNAME={en:'English',nl:'Nederlands',fr:'Français'};
 const L={
 en:{
   tab_team:'Team',tab_game:'Game',tab_stats:'Stats',tab_history:'History',
+  otherH:'Other team',otherHint:'Paste the selection the other team shared (their WhatsApp message from “Share selection”). Their players and shirt numbers are then blocked here.',
+  otherPaste:'Paste the other team’s selection',otherApply:'Apply',otherGot:'<b>{t}</b>: {n} players, shirts {s} blocked.',otherClear:'Clear',
+  otherBad:'No players or shirt numbers found in that text.',otherUnknown:'Not in your squad: {x}',otherDefault:'other team',inOther:'with {t}',otherOk:'Other team’s selection applied',
+  gkHint:'Tap 🧤 next to a player to select him as keeper: he gets a keeper shirt and starts in goal.',shirtGk:'Keeper shirt',gkName:'keeper',
   prepH:'Selection',prepHint:'Tap the players selected for this game. Each one gets a shirt in his size, with the same number as before when possible.',
   prepNoShirts:'Add the club shirts (number and size) in the Team tab and the app hands out the numbers for you.',selN:'<b>{n}</b> selected',shirtsN:'{n} shirts',noShirt:'no shirt',
   shareSel:'Share selection',nextDay:'Next: game day →',dayH:'Game day',dayHint:'Mark who is late, absent or not in order. The app then proposes who starts.',
   startH:'Suggested start',startHint:'Present and in order first, then the players with the fewest minutes this season.',benchStartH:'Start on the bench',
   useLineup:'Use this lineup →',backSel:'← Back to selection',pill_abs:'Absent',cnt_abs:'absent',seasonPct:'{p}% this season',newPlayer:'new',
   shirtsH:'Shirts',shirtsHint:'Add the club shirts with number and size. When you prepare a game, the app hands them out by size and keeps each player’s number when it can.',
-  pasteShirts:'Paste a list of shirts',shirtsPh:'One shirt per line: number and size\n1 S\n2 M\n3 M',shirtsAdded:'{n} shirts added',sizeQ:'Size',selShareH:'Selection {tm} – {opp}',
+  pasteShirts:'Paste a list of shirts',shirtsPh:'One shirt per line: number and size, add K for a keeper shirt\n1 M K\n2 S\n3 M',shirtsAdded:'{n} shirts added',sizeQ:'Size',selShareH:'Selection {tm} – {opp}',
   kitNot:'Not in order',kitNowOk:'In order now',kitHint:'👟 = not in order (missing gear). Tap 👟 to mark a player, then tick what is missing.',
   kit_shin:'shin guards',kit_boots:'boots',kit_kit:'kit',kit_socks:'socks',kitFixed:'in order from P{p} {t}',log_kitNo:'{x} not in order',log_kitOk:'{x} in order now',
   viewPitch:'Pitch',viewList:'List',doneBtn:'Done',
@@ -416,13 +425,17 @@ en:{
 },
 nl:{
   tab_team:'Team',tab_game:'Wedstrijd',tab_stats:'Stats',tab_history:'Historiek',
+  otherH:'Andere ploeg',otherHint:'Plak de selectie die de andere ploeg deelde (hun WhatsApp-bericht via “Selectie delen”). Hun spelers en rugnummers worden hier dan geblokkeerd.',
+  otherPaste:'Selectie van de andere ploeg plakken',otherApply:'Toepassen',otherGot:'<b>{t}</b>: {n} spelers, truitjes {s} geblokkeerd.',otherClear:'Wissen',
+  otherBad:'Geen spelers of rugnummers gevonden in die tekst.',otherUnknown:'Niet in jouw kern: {x}',otherDefault:'andere ploeg',inOther:'bij {t}',otherOk:'Selectie andere ploeg toegepast',
+  gkHint:'Tik op 🧤 naast een speler om hem als keeper te selecteren: hij krijgt een keepertruitje en start in doel.',shirtGk:'Keepertruitje',gkName:'keeper',
   prepH:'Selectie',prepHint:'Tik op de spelers die geselecteerd zijn voor deze wedstrijd. Elke speler krijgt een truitje in zijn maat, met hetzelfde nummer als vorige keer als dat kan.',
   prepNoShirts:'Voeg de clubtruitjes (nummer en maat) toe in het tabblad Team, dan deelt de app de nummers voor je uit.',selN:'<b>{n}</b> geselecteerd',shirtsN:'{n} truitjes',noShirt:'geen truitje',
   shareSel:'Selectie delen',nextDay:'Volgende: matchdag →',dayH:'Matchdag',dayHint:'Duid aan wie te laat, afwezig of niet in orde is. De app stelt dan voor wie start.',
   startH:'Voorstel basis',startHint:'Eerst wie er is en in orde is, dan de spelers met de minste minuten dit seizoen.',benchStartH:'Start op de bank',
   useLineup:'Gebruik deze opstelling →',backSel:'← Terug naar selectie',pill_abs:'Afwezig',cnt_abs:'afwezig',seasonPct:'{p}% dit seizoen',newPlayer:'nieuw',
   shirtsH:'Truitjes',shirtsHint:'Voeg de clubtruitjes toe met nummer en maat. Bij het voorbereiden van een wedstrijd deelt de app ze uit volgens maat en houdt elke speler zijn nummer als dat kan.',
-  pasteShirts:'Lijst met truitjes plakken',shirtsPh:'Eén truitje per regel: nummer en maat\n1 S\n2 M\n3 M',shirtsAdded:'{n} truitjes toegevoegd',sizeQ:'Maat',selShareH:'Selectie {tm} – {opp}',
+  pasteShirts:'Lijst met truitjes plakken',shirtsPh:'Eén truitje per regel: nummer en maat, K voor een keepertruitje\n1 M K\n2 S\n3 M',shirtsAdded:'{n} truitjes toegevoegd',sizeQ:'Maat',selShareH:'Selectie {tm} – {opp}',
   kitNot:'Niet in orde',kitNowOk:'Nu in orde',kitHint:'👟 = niet in orde (materiaal ontbreekt). Tik op 👟 om een speler aan te duiden en vink aan wat ontbreekt.',
   kit_shin:'scheenbeschermers',kit_boots:'voetbalschoenen',kit_kit:'uitrusting',kit_socks:'kousen',kitFixed:'in orde vanaf P{p} {t}',log_kitNo:'{x} niet in orde',log_kitOk:'{x} nu in orde',
   viewPitch:'Veld',viewList:'Lijst',doneBtn:'Klaar',
@@ -493,13 +506,17 @@ nl:{
 },
 fr:{
   tab_team:'Équipe',tab_game:'Match',tab_stats:'Stats',tab_history:'Historique',
+  otherH:'Autre équipe',otherHint:'Collez la sélection partagée par l’autre équipe (leur message WhatsApp via « Partager la sélection »). Leurs joueurs et numéros sont alors bloqués ici.',
+  otherPaste:'Coller la sélection de l’autre équipe',otherApply:'Appliquer',otherGot:'<b>{t}</b> : {n} joueurs, maillots {s} bloqués.',otherClear:'Effacer',
+  otherBad:'Aucun joueur ni numéro trouvé dans ce texte.',otherUnknown:'Pas dans votre noyau : {x}',otherDefault:'autre équipe',inOther:'chez {t}',otherOk:'Sélection de l’autre équipe appliquée',
+  gkHint:'Touchez 🧤 à côté d’un joueur pour le sélectionner comme gardien : il reçoit un maillot de gardien et commence dans le but.',shirtGk:'Maillot de gardien',gkName:'gardien',
   prepH:'Sélection',prepHint:'Touchez les joueurs sélectionnés pour ce match. Chacun reçoit un maillot à sa taille, avec le même numéro que la dernière fois si possible.',
   prepNoShirts:'Ajoutez les maillots du club (numéro et taille) dans l’onglet Équipe et l’app distribue les numéros pour vous.',selN:'<b>{n}</b> sélectionnés',shirtsN:'{n} maillots',noShirt:'pas de maillot',
   shareSel:'Partager la sélection',nextDay:'Suivant : jour du match →',dayH:'Jour du match',dayHint:'Indiquez qui est en retard, absent ou pas en ordre. L’app propose ensuite qui commence.',
   startH:'Proposition de départ',startHint:'D’abord les présents en ordre, puis ceux qui ont le moins de minutes cette saison.',benchStartH:'Commence sur le banc',
   useLineup:'Utiliser cette composition →',backSel:'← Retour à la sélection',pill_abs:'Absent',cnt_abs:'absents',seasonPct:'{p}% cette saison',newPlayer:'nouveau',
   shirtsH:'Maillots',shirtsHint:'Ajoutez les maillots du club avec numéro et taille. En préparant un match, l’app les distribue par taille et garde le numéro de chaque joueur si possible.',
-  pasteShirts:'Coller une liste de maillots',shirtsPh:'Un maillot par ligne : numéro et taille\n1 S\n2 M\n3 M',shirtsAdded:'{n} maillots ajoutés',sizeQ:'Taille',selShareH:'Sélection {tm} – {opp}',
+  pasteShirts:'Coller une liste de maillots',shirtsPh:'Un maillot par ligne : numéro et taille, K pour un maillot de gardien\n1 M K\n2 S\n3 M',shirtsAdded:'{n} maillots ajoutés',sizeQ:'Taille',selShareH:'Sélection {tm} – {opp}',
   kitNot:'Pas en ordre',kitNowOk:'En ordre maintenant',kitHint:'👟 = pas en ordre (équipement manquant). Touchez 👟 pour marquer un joueur, puis cochez ce qui manque.',
   kit_shin:'protège-tibias',kit_boots:'chaussures',kit_kit:'équipement',kit_socks:'chaussettes',kitFixed:'en ordre depuis P{p} {t}',log_kitNo:'{x} pas en ordre',log_kitOk:'{x} en ordre maintenant',
   viewPitch:'Terrain',viewList:'Liste',doneBtn:'OK',
@@ -604,13 +621,13 @@ function newGame(opp,date){
   const last=S.history.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
   const ids=S.team.players.map(p=>p.id),sel=last&&last.sel?ids.filter(id=>last.sel.includes(id)):ids.slice();
   const status={};ids.forEach(id=>{if(!sel.includes(id))status[id]='out';});
-  return Object.assign(matchFields(),{id:uid(),date:date||today(),opponent:(opp||'').trim(),step:'prep',sel,shirt:{},shirtLock:{},status,arrived:{},left:{},goals:[]});
+  return Object.assign(matchFields(),{id:uid(),date:date||today(),opponent:(opp||'').trim(),step:'prep',sel,gk:last&&last.gk?last.gk.filter(id=>sel.includes(id)):[],shirt:{},shirtLock:{},status,arrived:{},left:{},goals:[]});
 }
 function fixGame(g){
   const m=Object.assign(matchFields(),{id:uid(),date:today(),opponent:'',step:'match',status:{},arrived:{},left:{},goals:[]},g);
   if(m.step==='select')m.step='day';
   if(!m.sel)m.sel=S.team.players.filter(p=>(m.status[p.id]||'play')!=='out').map(p=>p.id);
-  if(!m.shirt)m.shirt={};if(!m.shirtLock)m.shirtLock={};
+  if(!m.shirt)m.shirt={};if(!m.shirtLock)m.shirtLock={};if(!m.gk)m.gk=[];
   return m;
 }
 function defaults(){return{v:2,lang:detectLang(),team:{name:'',players:[],settings:{periods:4,periodMin:20,onField:8}},game:null,history:[]};}
@@ -728,23 +745,52 @@ const numCmp=(a,b)=>((parseInt(a)||999)-(parseInt(b)||999))||String(a).localeCom
 const byName=(a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'});
 function fitScore(ps,ss){if(!ps||!ss)return 0;const a=SIZES.indexOf(ps),b=SIZES.indexOf(ss);if(a<0||b<0)return ps===ss?0:9;const d=b-a;return d===0?0:d>0?d*2-1:-d*2;}
 function woreCounts(){const w={};S.history.forEach(e=>(e.players||[]).forEach(p=>{if(!p.num)return;if(e.sel?!e.sel.includes(p.id):stOf(e,p.id)==='out')return;const o=w[p.id]||(w[p.id]={});o[p.num]=(o[p.num]||0)+1;}));return w;}
+const isGk=(m,id)=>!!(m&&m.gk&&m.gk.includes(id));
+const gkMark=(m,id)=>isGk(m,id)?' 🧤':'';
 function assignShirts(m){
-  const list=shirts();if(!list.length){m.shirt={};return;}
-  const old=m.shirt||{},lock=m.shirtLock||{},w=woreCounts(),res={},used=new Set(),wore=(id,n)=>(w[id]||{})[n]||0;
+  const all=shirts();if(!all.length){m.shirt={};return;}
+  const gkS=all.filter(s=>s.gk),fieldS=all.filter(s=>!s.gk);
+  const poolOf=p=>isGk(m,p.id)?(gkS.length?gkS:fieldS):(fieldS.length?fieldS:all);
+  const list=all;
+  const old=m.shirt||{},lock=m.shirtLock||{},w=woreCounts(),res={},used=new Set(m.other?m.other.shirts:[]),wore=(id,n)=>(w[id]||{})[n]||0;
   const sel=m.sel.map(P).filter(Boolean),rest=()=>sel.filter(p=>!(p.id in res));
   sel.forEach(p=>{const n=old[p.id];if(lock[p.id]&&n&&list.some(s=>s.num===n)&&!used.has(n)){res[p.id]=n;used.add(n);}});
-  rest().sort((a,b)=>wore(b.id,b.num)-wore(a.id,a.num)).forEach(p=>{const s=list.find(s=>s.num===p.num);if(s&&!used.has(s.num)&&fitScore(p.size,s.size)===0){res[p.id]=s.num;used.add(s.num);}});
+  rest().sort((a,b)=>wore(b.id,b.num)-wore(a.id,a.num)).forEach(p=>{const s=poolOf(p).find(s=>s.num===p.num);if(s&&!used.has(s.num)&&fitScore(p.size,s.size)===0){res[p.id]=s.num;used.add(s.num);}});
   rest().sort((a,b)=>((b.size?1:0)-(a.size?1:0))||byNum(a,b)).forEach(p=>{
-    const free=list.filter(s=>!used.has(s.num));if(!free.length){res[p.id]=null;return;}
+    const free=poolOf(p).filter(s=>!used.has(s.num));if(!free.length){res[p.id]=null;return;}
     free.sort((a,b)=>(fitScore(p.size,a.size)-fitScore(p.size,b.size))||(wore(p.id,b.num)-wore(p.id,a.num))||numCmp(a.num,b.num));
     res[p.id]=free[0].num;used.add(free[0].num);
   });
   m.shirt=res;
 }
+/* The other team (same club, other phone) shares its selection as text: "#7 Adam" lines.
+   Pasting it here blocks those players and shirt numbers for this game. Names match loosely. */
+const normName=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim();
+function parseOther(txt){
+  const lines=String(txt||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean),players=[],shirts=[];let name='';
+  const hm=lines[0]&&!/^#?\d/.test(lines[0])&&lines[0].match(/^\S+\s+(.+?)\s+[–-]\s+/);if(hm)name=hm[1].trim();
+  lines.forEach((l,i)=>{if(i===0&&hm)return;
+    const mm=l.match(/^#(\d{1,3})\s+(.+)$/)||l.match(/^(\d{1,3})[.)]?\s+(.+)$/);
+    if(mm){const n=normName(mm[2]);if(n){shirts.push(mm[1]);players.push(n);}return;}
+    const n=normName(l);if(n&&/^[a-z]/.test(n)&&n.split(' ').length<=4)players.push(n);});
+  return{name,players,shirts};
+}
+const otherIds=m=>m&&m.other?S.team.players.filter(p=>m.other.players.includes(normName(p.name))).map(p=>p.id):[];
+function applyOther(m,o){
+  m.other={name:o.name||t('otherDefault'),players:o.players,shirts:o.shirts};
+  otherIds(m).forEach(id=>{const i=m.sel.indexOf(id);if(i>=0){m.sel.splice(i,1);m.status[id]='out';if(m.onPitch.includes(id))_off(id);}m.gk=m.gk.filter(x=>x!==id);delete m.shirtLock[id];});
+  Object.keys(m.shirtLock).forEach(id=>{if(o.shirts.includes(m.shirt[id]))delete m.shirtLock[id];});
+}
 function applyShirts(m){if(!shirts().length)return;assignShirts(m);m.sel.forEach(id=>{const n=m.shirt[id],p=P(id);if(n&&p)p.num=n;});}
-function addShirt(num,size){num=String(num||'').replace(/[^0-9]/g,'');if(!num)return false;size=String(size||'').trim().toUpperCase();const s=shirts().find(x=>x.num===num);if(s)s.size=size;else shirts().push({num,size});shirts().sort((a,b)=>numCmp(a.num,b.num));return true;}
+function addShirt(num,size,gk){num=String(num||'').replace(/[^0-9]/g,'');if(!num)return false;size=String(size||'').trim().toUpperCase();const s=shirts().find(x=>x.num===num);if(s){s.size=size;s.gk=!!gk;}else shirts().push({num,size,gk:!!gk});shirts().sort((a,b)=>numCmp(a.num,b.num));return true;}
 /* Who should start: pinned players, then present and in order, then fewest minutes this season. */
 function seasonRatio(id){let pl=0,tot=0;S.history.forEach(e=>{if(!(e.players||[]).some(p=>p.id===id))return;const ms=played(e,id);if(stOf(e,id)==='out'&&!ms)return;pl+=ms;tot+=total(e);});return tot?pl/tot:null;}
+function startPlan(m){
+  const N=Nof(m),o=startOrder(m),gks=o.filter(p=>isGk(m,p.id));if(!gks.length)return o;
+  const inG=m.onPitch.find(id=>m.pos[id]==='G'&&isGk(m,id)),g=inG?P(inG):(gks.find(p=>!notOk(m,p.id))||gks[0]);
+  const field=o.filter(p=>!isGk(m,p.id));
+  return [g,...field.slice(0,N-1),...gks.filter(x=>x!==g),...field.slice(N-1)];
+}
 function startOrder(m){const r=p=>seasonRatio(p.id)||0;return S.team.players.filter(p=>stOf(m,p.id)==='play').sort((a,b)=>((b.pin?1:0)-(a.pin?1:0))||((notOk(m,a.id)?1:0)-(notOk(m,b.id)?1:0))||(r(a)-r(b))||byNum(a,b));}
 
 /* ---------- formations and positions ----------
@@ -870,11 +916,18 @@ function autoLineup(){
   const avail=S.team.players.filter(p=>plays(m,p.id));
   const pinned=avail.filter(p=>p.pin).sort(byNum);
   const pool=avail.filter(p=>!p.pin).sort((a,b)=>(played(m,a.id)-played(m,b.id))||((m.onPitch.includes(a.id)?1:0)-(m.onPitch.includes(b.id)?1:0))*(m.started?1:-1)||byNum(a,b));
-  const pick=(m.started?[...pinned,...pool]:[...m.onPitch.map(P).filter(p=>p&&plays(m,p.id)),...startOrder(m).filter(p=>!m.onPitch.includes(p.id))]).slice(0,Nof(m)).map(p=>p.id);
+  const gks=avail.filter(p=>isGk(m,p.id));let pick;
+  if(!m.started){const kept=m.onPitch.map(P).filter(p=>p&&plays(m,p.id)),hasG=kept.some(p=>isGk(m,p.id));
+    pick=[...kept,...startPlan(m).filter(p=>!m.onPitch.includes(p.id)&&!(hasG&&isGk(m,p.id)))].slice(0,Nof(m)).map(p=>p.id);}
+  else if(gks.length){const cur=gks.find(p=>m.pos[p.id]==='G'),g=cur||gks.slice().sort((a,b)=>played(m,a.id)-played(m,b.id))[0];
+    pick=[g,...pinned.filter(p=>!isGk(m,p.id)),...pool.filter(p=>!isGk(m,p.id))].slice(0,Nof(m)).map(p=>p.id);}
+  else pick=[...pinned,...pool].slice(0,Nof(m)).map(p=>p.id);
+  const gkIn=pick.some(id=>isGk(m,id));
   snap();ensurePos(m);
   m.onPitch.slice().forEach(id=>{if(!pick.includes(id))_off(id);});
-  pick.filter(id=>!m.onPitch.includes(id)).sort((a,b)=>(P(b).pin?1:0)-(P(a).pin?1:0)).forEach(id=>{
-    const fs=freeSlots(m),s=(P(id).pin&&fs.find(x=>x.id==='G'))||prefSlot(m,id,fs)||fs.find(x=>x.id!=='G')||fs[0];_on(id,s&&s.id);
+  pick.filter(id=>!m.onPitch.includes(id)).sort((a,b)=>((isGk(m,b)?2:0)+(P(b).pin?1:0))-((isGk(m,a)?2:0)+(P(a).pin?1:0))).forEach(id=>{
+    const all=freeSlots(m),G0=all.find(x=>x.id==='G'),fs=gkIn&&!isGk(m,id)?all.filter(x=>x.id!=='G'):all;
+    const s=(isGk(m,id)&&G0)||(!gkIn&&P(id).pin&&G0)||prefSlot(m,id,fs)||fs.find(x=>x.id!=='G')||fs[0];_on(id,s&&s.id);
   });
   if(m.started)logE('lineup',{p:m.period,b:avail.filter(p=>!pick.includes(p.id)).sort(byNum).map(p=>nameOf(p.id))});
   sel=null;save();render();toast(t('lineupPicked'));
@@ -996,8 +1049,8 @@ function renderTeam(){
     ${rows?`<ul class="roster">${rows}</ul>`:`<p class="hint">${t('noPlayers')}</p>`}
     <p class="hint">${t('teamHint')}</p></div>
   <div class="panel"><h2>${t('shirtsH')}${shirts().length?` <small class="hint">${t('shirtsN',{n:shirts().length})}</small>`:''}</h2>
-    ${shirts().length?`<div class="shirts">${shirts().map(s=>`<span class="shirt"><b>#${esc(s.num)}</b>${s.size?' '+esc(s.size):''}<button class="x" data-delshirt="${esc(s.num)}" aria-label="${esc(t('removeAria',{x:'#'+s.num}))}">×</button></span>`).join('')}</div>`:''}
-    <div class="addrow" style="margin-top:10px"><input type="text" id="inShNum" inputmode="numeric" placeholder="#" maxlength="3" aria-label="${t('shirt')}"><select id="inShSize" class="szsel big" aria-label="${t('sizeQ')}">${szOpts('')}</select><button class="btn primary" data-act="addshirt">${t('add')}</button></div>
+    ${shirts().length?`<div class="shirts">${shirts().map(s=>`<span class="shirt${s.gk?' gk':''}"><button class="shb" data-shgk="${esc(s.num)}" aria-pressed="${!!s.gk}" title="${esc(t('shirtGk'))}">${s.gk?'🧤 ':''}<b>#${esc(s.num)}</b>${s.size?' '+esc(s.size):''}</button><button class="x" data-delshirt="${esc(s.num)}" aria-label="${esc(t('removeAria',{x:'#'+s.num}))}">×</button></span>`).join('')}</div>`:''}
+    <div class="addrow" style="margin-top:10px"><input type="text" id="inShNum" inputmode="numeric" placeholder="#" maxlength="3" aria-label="${t('shirt')}"><select id="inShSize" class="szsel big" aria-label="${t('sizeQ')}">${szOpts('')}</select><label class="chip" title="${esc(t('shirtGk'))}"><input type="checkbox" id="inShGk">🧤</label><button class="btn primary" data-act="addshirt">${t('add')}</button></div>
     <details><summary>${t('pasteShirts')}</summary><textarea id="inShBulk" rows="5" placeholder="${esc(t('shirtsPh'))}"></textarea><button class="btn" data-act="bulkshirts">${t('addAll')}</button></details>
     <p class="hint">${t('shirtsHint')}</p></div>
   ${n?`<div class="panel"><button class="btn primary" data-tab="game" style="width:100%">${t('goToGame')}</button></div>`:''}
@@ -1032,11 +1085,11 @@ function renderNewGame(el){
 }
 function renderPrep(el,m){
   const before=JSON.stringify(m.shirt);assignShirts(m);if(JSON.stringify(m.shirt)!==before)save();
-  const ps=S.team.players.slice().sort(byName),has=shirts().length,taken={};
+  const ps=S.team.players.slice().sort(byName),has=shirts().length,taken={},oIds=otherIds(m),oSh=m.other?m.other.shirts:[];
   m.sel.forEach(id=>{if(m.shirt[id])taken[m.shirt[id]]=id;});
   const row=p=>{const on=m.sel.includes(p.id),n=on?m.shirt[p.id]:null,s=n&&shirts().find(x=>x.num===n);
-    const opts=`<option value="">${t('noShirt')}</option>`+shirts().map(x=>{const o=taken[x.num]&&taken[x.num]!==p.id?P(taken[x.num]):null;return `<option value="${esc(x.num)}" ${x.num===n?'selected':''}>#${esc(x.num)}${x.size?' · '+esc(x.size):''}${o?' ⇄ '+esc(o.name):''}</option>`;}).join('');
-    return `<div class="selwrap"><button class="selrow pick${on?'':' s-out'}" data-pick="${p.id}" aria-pressed="${on}"><span class="ck">${on?'✓':''}</span><span class="nm">${esc(p.name)}${p.pin?' 📌':''}</span>${p.size?`<span class="sz">${esc(p.size)}</span>`:''}</button>${on&&has?`<select class="shsel${n?(s&&fitScore(p.size,s.size)?' warn':''):' none'}" data-shirt="${p.id}" aria-label="${esc(t('shirt'))}: ${esc(p.name)}">${opts}</select>`:''}</div>`;};
+    const opts=`<option value="">${t('noShirt')}</option>`+shirts().map(x=>{const o=taken[x.num]&&taken[x.num]!==p.id?P(taken[x.num]):null,bl=oSh.includes(x.num);return `<option value="${esc(x.num)}" ${x.num===n?'selected':''} ${bl?'disabled':''}>${bl?'⛔ ':''}${x.gk?'🧤':''}#${esc(x.num)}${x.size?' · '+esc(x.size):''}${o?' ⇄ '+esc(o.name):''}</option>`;}).join('');
+    return `<div class="selwrap"><button class="selrow pick${on?'':' s-out'}" data-pick="${p.id}" aria-pressed="${on}"><span class="ck">${on?'✓':''}</span><span class="nm">${esc(p.name)}${p.pin?' 📌':''}</span>${oIds.includes(p.id)?`<small class="otag">${t('inOther',{t:esc(m.other.name)})}</small>`:''}${p.size?`<span class="sz">${esc(p.size)}</span>`:''}</button>${on?`<button class="kitbtn gkbtn${isGk(m,p.id)?' on':''}" data-gk="${p.id}" aria-pressed="${isGk(m,p.id)}" aria-label="${esc(t('gkName'))}: ${esc(p.name)}">🧤</button>`:''}${on&&has?`<select class="shsel${n?(s&&fitScore(p.size,s.size)?' warn':''):' none'}" data-shirt="${p.id}" aria-label="${esc(t('shirt'))}: ${esc(p.name)}">${opts}</select>`:''}</div>`;};
   el.innerHTML=`
   <div class="panel">
     <div class="field2">
@@ -1045,15 +1098,19 @@ function renderPrep(el,m){
     </div>
   </div>
   <h2>${t('prepH')}</h2>
-  <p class="hint" style="margin:-4px 0 10px">${has?t('prepHint'):t('prepNoShirts')}</p>
+  <p class="hint" style="margin:-4px 0 10px">${has?t('prepHint'):t('prepNoShirts')} ${t('gkHint')}</p>
   <div class="counts"><span>${t('selN',{n:m.sel.length})}</span>${has?`<span>${t('shirtsN',{n:has})}</span>`:''}</div>
   ${ps.map(row).join('')}
+  <div class="panel" style="margin-top:12px"><h2>${t('otherH')}</h2>
+    ${m.other?`<p style="margin:0 0 6px">${t('otherGot',{t:esc(m.other.name),n:m.other.players.length,s:m.other.shirts.join(', ')||'–'})} <button class="linkbtn" data-act="otherclear">${t('otherClear')}</button></p>${(()=>{const known=new Set(S.team.players.map(p=>normName(p.name))),u=m.other.players.filter(n=>!known.has(n));return u.length?`<p class="hint">${t('otherUnknown',{x:u.map(esc)})}</p>`:'';})()}`:''}
+    <details><summary>${t('otherPaste')}</summary><textarea id="inOther" rows="6"></textarea><button class="btn" data-act="otherapply">${t('otherApply')}</button></details>
+    <p class="hint">${t('otherHint')}</p></div>
   <div class="row2" style="margin-top:10px"><button class="btn" data-act="sharesel" ${m.sel.length?'':'disabled'}>${t('shareSel')}</button><button class="btn primary" data-act="today" ${m.sel.length?'':'disabled'}>${t('nextDay')}</button></div>
   <button class="btn danger" data-act="delgame" style="width:100%;margin-top:24px">${t('cancelGame')}</button>`;
 }
 function selShareText(m){
   const ps=m.sel.map(P).filter(Boolean).sort((a,b)=>numCmp(m.shirt[a.id]||a.num,m.shirt[b.id]||b.num));
-  return [t('selShareH',{tm:tnameOf(m),opp:oppName(m)})+(m.date?' ('+fmtDate(m.date)+')':''),'',...ps.map(p=>{const n=shirts().length?m.shirt[p.id]:p.num;return (n?'#'+n+' ':'')+p.name;})].join('\n');
+  return [t('selShareH',{tm:tnameOf(m),opp:oppName(m)})+(m.date?' ('+fmtDate(m.date)+')':''),'',...ps.map(p=>{const n=shirts().length?m.shirt[p.id]:p.num;return (n?'#'+n+' ':'')+p.name+(isGk(m,p.id)?' 🧤':'');})].join('\n');
 }
 function renderSelect(el,m){
   const ps=S.team.players.filter(p=>m.sel.includes(p.id)).sort(byName),f=fair(m,ps);
@@ -1070,12 +1127,12 @@ function renderSelect(el,m){
   <h2>${t('dayH')}</h2>
   <p class="hint" style="margin:-4px 0 10px">${t('dayHint')}</p>
   <div class="counts"><span><b>${c.play}</b>${t('cnt_play')}</span><span><b>${c.late}</b>${t('cnt_late')}</span><span><b>${c.out}</b>${t('cnt_abs')}</span>${ps.some(p=>stOf(m,p.id)!=='out'&&kitOf(m,p.id))?`<span><b>${ps.filter(p=>stOf(m,p.id)!=='out'&&kitOf(m,p.id)).length}</b>👟 ${t('kitNot').toLowerCase()}</span>`:''}</div>
-  ${ps.map(p=>{const s=stOf(m,p.id),k=s!=='out'&&kitOf(m,p.id);return `<div class="selwrap"><button class="selrow s-${s}" data-cycle="${p.id}"><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}${p.pin?' 📌':''}</span><span class="pill">${t(s==='out'?'pill_abs':'pill_'+s)}</span></button>${s!=='out'?`<button class="kitbtn${k?' on':''}" data-kit="${p.id}" aria-pressed="${!!k}" aria-label="${esc(t('kitNot'))}: ${esc(p.name)}">👟</button>`:''}</div>
+  ${ps.map(p=>{const s=stOf(m,p.id),k=s!=='out'&&kitOf(m,p.id);return `<div class="selwrap"><button class="selrow s-${s}" data-cycle="${p.id}"><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}${p.pin?' 📌':''}${gkMark(m,p.id)}</span><span class="pill">${t(s==='out'?'pill_abs':'pill_'+s)}</span></button>${s!=='out'?`<button class="kitbtn${k?' on':''}" data-kit="${p.id}" aria-pressed="${!!k}" aria-label="${esc(t('kitNot'))}: ${esc(p.name)}">👟</button>`:''}</div>
     ${k?`<div class="kitmiss"><b>${t('kitNot')}:</b>${KIT.map(c=>`<button class="chip${k.miss.includes(c)?' on':''}" data-miss="${p.id}:${c}" aria-pressed="${k.miss.includes(c)}">${t('kit_'+c)}</button>`).join('')}</div>`:''}`;}).join('')}
   <p class="hint">${t('kitHint')}</p>
   <p class="hint">${fairTxt}${c.late?t('lateJoinHint'):''}</p>
-  ${c.play?(()=>{const o=startOrder(m),N=Nof(m),st=o.slice(0,N),bn=o.slice(N);
-    const li=p=>{const r=seasonRatio(p.id);return `<li><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}${p.pin?' 📌':''}${kitMark(m,p.id)}</span><small>${r==null?(S.history.length?'–':t('newPlayer')):t('seasonPct',{p:Math.round(r*100)})}</small></li>`;};
+  ${c.play?(()=>{const o=startPlan(m),N=Nof(m),st=o.slice(0,N),bn=o.slice(N);
+    const li=p=>{const r=seasonRatio(p.id);return `<li><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}${p.pin?' 📌':''}${gkMark(m,p.id)}${kitMark(m,p.id)}</span><small>${r==null?(S.history.length?'–':t('newPlayer')):t('seasonPct',{p:Math.round(r*100)})}</small></li>`;};
     return `<div class="panel startp"><h2>${t('startH')}</h2><p class="hint" style="margin:-6px 0 8px">${t('startHint')}</p><ul class="slist">${st.map(li).join('')}</ul>${bn.length?`<h3 style="margin-top:12px">${t('benchStartH')}</h3><ul class="slist bn">${bn.map(li).join('')}</ul>`:''}</div>`;})():''}
   <button class="btn primary" data-act="tolineup" style="width:100%;margin-top:10px" ${c.play?'':'disabled'}>${m.onPitch.length?t('nextLineup'):t('useLineup')}</button>
   <button class="btn danger" data-act="delgame" style="width:100%;margin-top:24px">${t('cancelGame')}</button>`;
@@ -1084,7 +1141,7 @@ function card(m,p,onP,f){
   const a=m.arrived&&m.arrived[p.id];
   const r=onP&&m.pos&&m.pos[p.id]?roleOf(m,m.pos[p.id]):null;
   return `<button class="pc ${onP?'on':'bn'}${sel===p.id||chain===p.id?' sel':''}" data-pid="${p.id}">
-    <span class="pc-top"><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}${kitMark(m,p.id)}</span>${r?`<span class="rtag r-${r}">${t('rs_'+r)}</span>`:''}${p.pin?'<span>📌</span>':''}${a?`<span class="lt" title="${esc(statusText(m,p.id))}">⏱</span>`:''}</span>
+    <span class="pc-top"><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}${gkMark(m,p.id)}${kitMark(m,p.id)}</span>${r?`<span class="rtag r-${r}">${t('rs_'+r)}</span>`:''}${p.pin?'<span>📌</span>':''}${a?`<span class="lt" title="${esc(statusText(m,p.id))}">⏱</span>`:''}</span>
     <span class="pc-mid"><span class="big" data-t="played" data-id="${p.id}"></span><span class="tgt">${t('ofT',{t:fmt(targetOf(m,p,f))})}</span></span>
     <span class="bar"><i data-t="bar" data-id="${p.id}"></i></span>
     <span class="pc-bot"><span data-t="stint" data-id="${p.id}"></span><span data-t="need" data-id="${p.id}"></span></span>
@@ -1105,7 +1162,7 @@ function pitchHTML(m){
     return `<button class="ps${sel===id||chain===id?' sel':''}" data-pid="${id}"><span class="pn">${esc(p.num||'·')}</span><span class="nm">${esc(p.name)}${p.pin?' 📌':''}${kitMark(m,id)}</span><span class="pt" data-t="played" data-id="${id}"></span><span class="bar"><i data-t="bar" data-id="${id}"></i></span></button>`;};
   return `<div class="pitch"><div class="mid"></div>${lines.slice().reverse().map(l=>`<div class="pl">${l.map(cell).join('')}</div>`).join('')}</div>`;
 }
-function benchCard(p){return `<button class="bc${sel===p.id?' sel':''}" data-pid="${p.id}"><span class="num">${esc(p.num||'–')}</span><span class="bx"><span class="nm">${esc(p.name)}${p.pin?' 📌':''}${kitMark(G(),p.id)}</span><span class="bt"><span data-t="played" data-id="${p.id}"></span> · <small data-t="need" data-id="${p.id}"></small></span></span></button>`;}
+function benchCard(p){return `<button class="bc${sel===p.id?' sel':''}" data-pid="${p.id}"><span class="num">${esc(p.num||'–')}</span><span class="bx"><span class="nm">${esc(p.name)}${p.pin?' 📌':''}${gkMark(G(),p.id)}${kitMark(G(),p.id)}</span><span class="bt"><span data-t="played" data-id="${p.id}"></span> · <small data-t="need" data-id="${p.id}"></small></span></span></button>`;}
 function lateBench(p){return `<button class="bc late${sel===p.id?' sel':''}" data-pid="${p.id}"><span class="num">${esc(p.num||'–')}</span><span class="bx"><span class="nm">${esc(p.name)}</span><span class="bt"><small>⏱ ${t('notHereYet')}</small></span></span></button>`;}
 function renderMatch(el,m){
   if(!m.finished){const before=JSON.stringify(m.pos);ensurePos(m);if(JSON.stringify(m.pos)!==before)save();}
@@ -1123,7 +1180,7 @@ function renderMatch(el,m){
   }
   if(m.started&&!m.finished&&onP.length===N){
     const behind=p=>behindOf(m,p.id,g,f.ratio);
-    const bc=bench.filter(p=>!p.pin),pc=onP.filter(p=>!p.pin&&m.pos[p.id]!=='G');
+    const bc=bench.filter(p=>!p.pin&&!isGk(m,p.id)),pc=onP.filter(p=>!p.pin&&m.pos[p.id]!=='G');
     if(bc.length&&pc.length){
       const bi=bc.reduce((a,b)=>behind(b)>behind(a)?b:a),po=pc.reduce((a,b)=>behind(b)<behind(a)?b:a);
       const gap=behind(bi)-behind(po);
@@ -1310,7 +1367,9 @@ document.addEventListener('click',e=>{
   if(b.dataset.pid){tapPlayer(b.dataset.pid);return;}
   if(b.dataset.slot){tapSlot(b.dataset.slot);return;}
   if(b.dataset.kit){toggleKit(b.dataset.kit);return;}
-  if(b.dataset.pick){const id=b.dataset.pick,i=m.sel.indexOf(id);if(i<0){m.sel.push(id);delete m.status[id];}else{m.sel.splice(i,1);m.status[id]='out';delete m.shirtLock[id];if(m.onPitch.includes(id))_off(id);}save();render();return;}
+  if(b.dataset.gk){const id=b.dataset.gk,i=m.gk.indexOf(id);if(i<0)m.gk.push(id);else m.gk.splice(i,1);delete m.shirtLock[id];save();render();return;}
+  if(b.dataset.shgk){const s=shirts().find(x=>x.num===b.dataset.shgk);if(s){s.gk=!s.gk;save();render();}return;}
+  if(b.dataset.pick){const id=b.dataset.pick,i=m.sel.indexOf(id);if(i<0){m.sel.push(id);delete m.status[id];}else{m.sel.splice(i,1);m.status[id]='out';delete m.shirtLock[id];m.gk=m.gk.filter(x=>x!==id);if(m.onPitch.includes(id))_off(id);}save();render();return;}
   if(b.dataset.delshirt){S.team.shirts=shirts().filter(s=>s.num!==b.dataset.delshirt);save();render();return;}
   if(b.dataset.miss){const[i,c]=b.dataset.miss.split(':');toggleMiss(i,c);return;}
   if(b.dataset.form){setFormation(b.dataset.form);return;}
@@ -1338,9 +1397,11 @@ document.addEventListener('click',e=>{
     case 'tolineup':m.step='match';save();if(!m.onPitch.length)autoLineup();else render();window.scrollTo(0,0);break;
     case 'today':applyShirts(m);m.step='day';sel=null;save();render();window.scrollTo(0,0);break;
     case 'toprep':m.step='prep';sel=null;save();render();window.scrollTo(0,0);break;
+    case 'otherapply':{const o=parseOther($('#inOther').value);if(!o.players.length&&!o.shirts.length){toast(t('otherBad'));break;}applyOther(m,o);save();render();toast(t('otherOk'));break;}
+    case 'otherclear':m.other=null;save();render();break;
     case 'sharesel':assignShirts(m);shareText(selShareText(m));break;
-    case 'addshirt':{if(addShirt($('#inShNum').value,$('#inShSize').value)){save();render();const n=$('#inShNum');n&&n.focus();}break;}
-    case 'bulkshirts':{let n=0;$('#inShBulk').value.split(/\n+/).forEach(l=>{const mm=l.match(/^\s*#?(\d{1,3})[\s.\-:,)]*([A-Za-z0-9]*)/);if(mm&&addShirt(mm[1],mm[2]))n++;});save();render();toast(t('shirtsAdded',{n}));break;}
+    case 'addshirt':{if(addShirt($('#inShNum').value,$('#inShSize').value,$('#inShGk').checked)){save();render();const n=$('#inShNum');n&&n.focus();}break;}
+    case 'bulkshirts':{let n=0;$('#inShBulk').value.split(/\n+/).forEach(l=>{const mm=l.match(/^\s*#?(\d{1,3})[\s.\-:,)]*([A-Za-z0-9]*)/);if(!mm)return;let sz=mm[2],gk=/(^|\s)(k|gk|keeper|doelman|gardien)\b/i.test(l.slice(mm[0].length));if(/^(k|gk)$/i.test(sz)){sz='';gk=true;}if(addShirt(mm[1],sz,gk))n++;});save();render();toast(t('shirtsAdded',{n}));break;}
     case 'toselect':m.step='day';sel=null;save();render();window.scrollTo(0,0);break;
     case 'auto':autoLineup();break;
     case 'tobench':if(sel)benchIt(sel);break;
