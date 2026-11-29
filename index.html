@@ -83,7 +83,38 @@ h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:20px;font-
 h3 span{font-family:"Barlow",sans-serif;font-size:14px;font-weight:500;color:var(--muted)}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
 .hint{color:var(--muted);font-size:14px;margin:8px 0 0}
-.row2{display:flex;gap:8px;flex-wrap:wrap}.row2 .btn{flex:1 1 140px}
+.row2{display:flex;gap:8px;flex-wrap:wrap}
+.pitch{position:relative;background:var(--turf);border:2px solid rgba(255,255,255,.3);border-radius:14px;padding:12px 6px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.pitch .mid{position:absolute;left:0;right:0;top:50%;border-top:2px solid rgba(255,255,255,.18);pointer-events:none}
+.pitch .mid::after{content:"";position:absolute;left:50%;top:-38px;width:72px;height:72px;margin-left:-36px;border:2px solid rgba(255,255,255,.18);border-radius:50%}
+.pitch .pl{position:relative;display:flex;justify-content:space-around;gap:4px}
+.ps{flex:1 1 0;max-width:92px;min-width:0;min-height:78px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 3px;border-radius:12px;border:2px solid transparent;background:rgba(255,255,255,.95);color:#14231b;font:inherit}
+.ps .pn{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:17px;width:28px;height:28px;border-radius:50%;background:var(--turf);color:#fff;display:grid;place-items:center}
+.ps .nm{flex:none;max-width:100%;font-size:13px;font-weight:600;line-height:1.15}
+.ps .pt{font-size:12px;font-variant-numeric:tabular-nums;color:#4b5a51}
+.ps .bar{width:82%;height:4px;background:#dfe7e2}
+.ps.sel{border-color:var(--amber);box-shadow:0 0 0 3px var(--sel)}
+.ps.empty{background:rgba(255,255,255,.06);border:2px dashed rgba(255,255,255,.55);color:#fff;justify-content:center}
+.ps.empty .pn{background:none;font-size:26px}
+.ps.empty.sel{border-style:solid}
+.ps .pr{font-size:12px;opacity:.85}
+.forms{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.forms button{font:inherit;font-weight:600;padding:7px 12px;min-height:38px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.forms button.act{background:var(--turf);border-color:var(--turf);color:#fff}
+.bench{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.bc{display:flex;align-items:center;gap:8px;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--bench);border-radius:10px;padding:7px 9px;min-height:52px;min-width:0}
+.bc .bx{display:flex;flex-direction:column;min-width:0;flex:1}.bc .bx .nm{flex:none}
+.bc .bt{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bc .bt small{color:var(--muted);font-size:12px}.bc .bt small.lo{color:var(--danger);font-weight:600}.bc .bt small.ok{color:var(--ok)}
+.bc.sel{outline:3px solid var(--sel);outline-offset:-1px}
+.bc.late{border-left-color:var(--line);opacity:.8}
+.step.gtw{grid-column:1/-1}.step .seg.gt button{flex:1;width:auto;height:auto;min-height:42px;font-size:17px}
+.viewsw{display:flex;background:var(--surface2);border-radius:999px;padding:3px;margin:0 0 4px;max-width:260px}
+.viewsw button{flex:1;font:inherit;font-weight:600;border:0;background:none;color:var(--muted);border-radius:999px;min-height:38px}
+.viewsw button.act{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.rtag{font-size:11px;font-weight:700;color:#fff;border-radius:5px;padding:2px 5px;margin-left:auto}
+.pc-bot .lo{color:var(--danger);font-weight:600}
+.r-GK{background:#d39b14!important}.r-DEF{background:#2f6fca!important}.r-MID{background:var(--on)!important}.r-ATT{background:#d0573a!important}.row2 .btn{flex:1 1 140px}
 .empty{text-align:center;color:var(--muted);padding:40px 16px}
 
 .note{border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:15px;background:var(--surface2)}
@@ -284,6 +315,13 @@ const LANGNAME={en:'English',nl:'Nederlands',fr:'Français'};
 const L={
 en:{
   tab_team:'Team',tab_game:'Game',tab_stats:'Stats',tab_history:'History',
+  viewPitch:'Pitch',viewList:'List',doneBtn:'Done',
+  chainTxt:'{x} is on ({r}). Should they play somewhere else? Tap a player on the pitch to swap places.',
+  gameType:'Game type',rs_GK:'GK',rs_DEF:'DEF',rs_MID:'MID',rs_ATT:'ATT',r_GK:'keeper',r_DEF:'defence',r_MID:'midfield',r_ATT:'attack',
+  positionsH:'Positions played',th_pos:'Positions',gtLocked:'Finish or delete the current game first.',
+  selSlot:'Empty {r} spot selected. Tap a bench player to put them here, or a pitch player to move them.',
+  tapSpot:'Tap an empty spot to send them on, or a player on the pitch to swap.',tapMove:'Tap a bench player to swap, or another spot to move them.',
+  log_moved:'{x} moves to {r}',log_posSwap:'{a} and {b} swap places',
   backup:'Backup',exportBtn:'Export backup',importBtn:'Import backup',lastBackup:'Last backup: {d}.',noBackup:'No backup yet.',
   backupHint:'All data stays on this phone. Export a backup now and then (save it to Files or Drive, or send it to another delegate). Import it on a new phone to get everything back.',
   storeSafe:'This phone keeps the data safe.',storeRisk:'Tip: add the app to your home screen so the phone doesn’t clear the data.',
@@ -314,11 +352,11 @@ en:{
   vs:'vs',changeWho:'Change who’s playing',
   ftNote:'<b>Full time: {r}.</b> The game is saved in History. The <b>Stats</b> tab has the minutes per player.',nextGameBtn:'Start the next game',
   timeUp:'<b>Time up for P{p}.</b> Tap “{b}”, then make your changes for the next period.',
-  countOn:'<b>{a} of {n}</b> on the pitch.',tapBenchOn:'Tap a bench player to send them on.',moveSomeone:'Move someone to the bench.',
-  introSwap:'Tap a player on the pitch, then a bench player, to swap them. Tap Kick-off when the game starts.',
+  countOn:'<b>{a} of {n}</b> on the pitch.',tapBenchOn:'Tap a bench player, then a spot on the pitch.',moveSomeone:'Move someone to the bench.',
+  introSwap:'Tap a player on the pitch, then a bench player, to swap them. Tap two pitch players to swap their places. Tap Kick-off when the game starts.',
   sugg:'Fairest change now: {in} on for {out}',suggSmall:'{a} is {t} further behind their fair share than {b}',makeChange:'Make change',
   autoP:'Pick fairest lineup for P{p}',autoStart:'Pick a starting lineup for me',
-  onPitchH:'On the pitch',nobodyYet:'Nobody yet.',benchH:'Bench',benchSub:'most time needed first',benchEmpty:'Bench is empty.',
+  onPitchH:'On the pitch',nobodyYet:'Nobody yet.',benchH:'Bench',benchSub:'by shirt number',benchEmpty:'Bench is empty.',
   notPlaying:'Not playing',latestEvents:'Latest events',
   ofT:'of {t}',toGo:'{t} to go',fairDone:'✓ fair share',onT:'on {t}',offT:'off {t}',
   notHereYet:'⏱ Not here yet',tapWhenArrive:'Tap when they arrive',
@@ -345,6 +383,13 @@ en:{
 },
 nl:{
   tab_team:'Team',tab_game:'Wedstrijd',tab_stats:'Stats',tab_history:'Historiek',
+  viewPitch:'Veld',viewList:'Lijst',doneBtn:'Klaar',
+  chainTxt:'{x} staat erin ({r}). Moet hij ergens anders spelen? Tik op een veldspeler om van plaats te wisselen.',
+  gameType:'Speelvorm',rs_GK:'DM',rs_DEF:'VER',rs_MID:'MID',rs_ATT:'AAN',r_GK:'doel',r_DEF:'verdediging',r_MID:'middenveld',r_ATT:'aanval',
+  positionsH:'Gespeelde posities',th_pos:'Posities',gtLocked:'Beëindig of verwijder eerst de huidige wedstrijd.',
+  selSlot:'Lege plaats ({r}) gekozen. Tik op een bankspeler om hem hier te zetten, of op een veldspeler om hem te verplaatsen.',
+  tapSpot:'Tik op een lege plaats om hem in te brengen, of op een veldspeler om te wisselen.',tapMove:'Tik op een bankspeler om te wisselen, of op een andere plaats om te verplaatsen.',
+  log_moved:'{x} naar {r}',log_posSwap:'{a} en {b} wisselen van plaats',
   backup:'Back-up',exportBtn:'Back-up exporteren',importBtn:'Back-up importeren',lastBackup:'Laatste back-up: {d}.',noBackup:'Nog geen back-up.',
   backupHint:'Alle gegevens blijven op deze telefoon. Maak af en toe een back-up (bewaar ze in Bestanden of Drive, of stuur ze naar een andere afgevaardigde). Importeer ze op een nieuwe telefoon om alles terug te krijgen.',
   storeSafe:'Deze telefoon bewaart de gegevens veilig.',storeRisk:'Tip: zet de app op je beginscherm, zodat de telefoon de gegevens niet wist.',
@@ -375,11 +420,11 @@ nl:{
   vs:'tegen',changeWho:'Wie speelt er? aanpassen',
   ftNote:'<b>Einde: {r}.</b> De wedstrijd is bewaard in Historiek. Het tabblad <b>Stats</b> toont de minuten per speler.',nextGameBtn:'Volgende wedstrijd starten',
   timeUp:'<b>Tijd om voor P{p}.</b> Tik op “{b}” en doe daarna je wissels voor de volgende periode.',
-  countOn:'<b>{a} van {n}</b> op het veld.',tapBenchOn:'Tik op een bankspeler om hem of haar in te brengen.',moveSomeone:'Zet iemand op de bank.',
-  introSwap:'Tik op een speler op het veld en daarna op een bankspeler om te wisselen. Tik op Aftrap als de wedstrijd begint.',
+  countOn:'<b>{a} van {n}</b> op het veld.',tapBenchOn:'Tik op een bankspeler en daarna op een plaats op het veld.',moveSomeone:'Zet iemand op de bank.',
+  introSwap:'Tik op een speler op het veld en daarna op een bankspeler om te wisselen. Tik op twee veldspelers om ze van plaats te laten wisselen. Tik op Aftrap als de wedstrijd begint.',
   sugg:'Eerlijkste wissel nu: {in} erin voor {out}',suggSmall:'{a} staat {t} verder achter op het eerlijke deel dan {b}',makeChange:'Wissel doen',
   autoP:'Eerlijkste opstelling voor P{p}',autoStart:'Kies een basisopstelling voor mij',
-  onPitchH:'Op het veld',nobodyYet:'Nog niemand.',benchH:'Bank',benchSub:'meeste tijd nodig eerst',benchEmpty:'De bank is leeg.',
+  onPitchH:'Op het veld',nobodyYet:'Nog niemand.',benchH:'Bank',benchSub:'op rugnummer',benchEmpty:'De bank is leeg.',
   notPlaying:'Speelt niet',latestEvents:'Laatste gebeurtenissen',
   ofT:'van {t}',toGo:'nog {t}',fairDone:'✓ eerlijk deel',onT:'speelt {t}',offT:'bank {t}',
   notHereYet:'⏱ Nog niet hier',tapWhenArrive:'Tik bij aankomst',
@@ -406,6 +451,13 @@ nl:{
 },
 fr:{
   tab_team:'Équipe',tab_game:'Match',tab_stats:'Stats',tab_history:'Historique',
+  viewPitch:'Terrain',viewList:'Liste',doneBtn:'OK',
+  chainTxt:'{x} est entré ({r}). Doit-il jouer ailleurs ? Touchez un joueur du terrain pour échanger leurs places.',
+  gameType:'Type de match',rs_GK:'GB',rs_DEF:'DEF',rs_MID:'MIL',rs_ATT:'ATT',r_GK:'gardien',r_DEF:'défense',r_MID:'milieu',r_ATT:'attaque',
+  positionsH:'Postes joués',th_pos:'Postes',gtLocked:'Terminez ou supprimez d’abord le match en cours.',
+  selSlot:'Place vide ({r}) sélectionnée. Touchez un remplaçant pour le placer ici, ou un joueur du terrain pour le déplacer.',
+  tapSpot:'Touchez une place vide pour le faire entrer, ou un joueur du terrain pour échanger.',tapMove:'Touchez un remplaçant pour échanger, ou une autre place pour le déplacer.',
+  log_moved:'{x} passe en {r}',log_posSwap:'{a} et {b} échangent leurs places',
   backup:'Sauvegarde',exportBtn:'Exporter la sauvegarde',importBtn:'Importer une sauvegarde',lastBackup:'Dernière sauvegarde : {d}.',noBackup:'Pas encore de sauvegarde.',
   backupHint:'Toutes les données restent sur ce téléphone. Exportez une sauvegarde de temps en temps (dans Fichiers ou Drive, ou envoyez-la à un autre délégué). Importez-la sur un nouveau téléphone pour tout récupérer.',
   storeSafe:'Ce téléphone conserve les données en sécurité.',storeRisk:'Astuce : ajoutez l’app à l’écran d’accueil pour que le téléphone n’efface pas les données.',
@@ -436,11 +488,11 @@ fr:{
   vs:'contre',changeWho:'Modifier qui joue',
   ftNote:'<b>Fin du match : {r}.</b> Le match est enregistré dans l’Historique. L’onglet <b>Stats</b> montre les minutes par joueur.',nextGameBtn:'Commencer le match suivant',
   timeUp:'<b>Temps écoulé pour P{p}.</b> Touchez « {b} », puis faites vos changements pour la période suivante.',
-  countOn:'<b>{a} sur {n}</b> sur le terrain.',tapBenchOn:'Touchez un remplaçant pour le faire entrer.',moveSomeone:'Mettez quelqu’un sur le banc.',
-  introSwap:'Touchez un joueur sur le terrain, puis un remplaçant, pour les échanger. Touchez Coup d’envoi quand le match commence.',
+  countOn:'<b>{a} sur {n}</b> sur le terrain.',tapBenchOn:'Touchez un remplaçant, puis une place sur le terrain.',moveSomeone:'Mettez quelqu’un sur le banc.',
+  introSwap:'Touchez un joueur sur le terrain, puis un remplaçant, pour les échanger. Touchez deux joueurs du terrain pour échanger leurs places. Touchez Coup d’envoi quand le match commence.',
   sugg:'Changement le plus équitable : {in} entre pour {out}',suggSmall:'{a} a {t} de retard en plus sur sa part équitable par rapport à {b}',makeChange:'Faire le changement',
   autoP:'Composition la plus équitable pour P{p}',autoStart:'Choisir une composition pour moi',
-  onPitchH:'Sur le terrain',nobodyYet:'Personne pour l’instant.',benchH:'Banc',benchSub:'besoin de temps en premier',benchEmpty:'Le banc est vide.',
+  onPitchH:'Sur le terrain',nobodyYet:'Personne pour l’instant.',benchH:'Banc',benchSub:'par numéro',benchEmpty:'Le banc est vide.',
   notPlaying:'Ne joue pas',latestEvents:'Derniers événements',
   ofT:'sur {t}',toGo:'encore {t}',fairDone:'✓ part équitable',onT:'joue {t}',offT:'banc {t}',
   notHereYet:'⏱ Pas encore là',tapWhenArrive:'Touchez à son arrivée',
@@ -496,7 +548,7 @@ const fmtDate=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);if(!y)ret
                       settings, teamName  (frozen when the game ends) },
        history:[ finished games, each with players:[...] snapshot ] }
 */
-function matchFields(){return{period:1,accum:0,runStart:null,base:0,allowOver:false,periodOver:false,started:false,finished:false,onPitch:[],stints:[],log:[],periodStarts:[0]};}
+function matchFields(){return{period:1,accum:0,runStart:null,base:0,allowOver:false,periodOver:false,started:false,finished:false,onPitch:[],stints:[],log:[],periodStarts:[0],pos:{},formation:null};}
 function newGame(opp,date){return Object.assign(matchFields(),{id:uid(),date:date||today(),opponent:(opp||'').trim(),step:'select',status:{},arrived:{},left:{},goals:[]});}
 function fixGame(g){return Object.assign(matchFields(),{id:uid(),date:today(),opponent:'',step:'match',status:{},arrived:{},left:{},goals:[]},g);}
 function defaults(){return{v:2,lang:detectLang(),team:{name:'',players:[],settings:{periods:4,periodMin:20,onField:8}},game:null,history:[]};}
@@ -505,7 +557,7 @@ function load(){
   try{const r=localStorage.getItem(KEY);if(r){const s=JSON.parse(r),d=defaults(),tm=s.team||{};
     d.lang=L[s.lang]?s.lang:d.lang;
     d.team={name:tm.name||'',players:tm.players||[],settings:Object.assign(d.team.settings,tm.settings||{})};
-    d.game=s.game?fixGame(s.game):null;d.history=s.history||[];d.lastBackup=s.lastBackup||null;return d;}}catch(e){}
+    d.game=s.game?fixGame(s.game):null;d.history=s.history||[];d.lastBackup=s.lastBackup||null;d.view=s.view==='list'?'list':'pitch';return d;}}catch(e){}
   // migrate from version 1 (one squad + one match); the old data is left in place as a backup
   try{const r=localStorage.getItem(OLDKEY);if(r){const o=JSON.parse(r),d=defaults();
     d.team.settings=Object.assign(d.team.settings,o.settings||{});
@@ -526,6 +578,7 @@ function save(){
 
 let S=load();
 let tab=S.team.players.length?'game':'team';
+let chain=null, chainT=null;                                       // player who just came on: one more tap moves them
 let sel=null, undoStack=[], wl=null, histSel=null, sheetItems=[];
 const G=()=>S.game;
 const setOf=m=>(m&&m.settings)||S.team.settings;
@@ -579,18 +632,74 @@ function logE(k,a){const m=G();m.log.push({p:m.period,pt:pe(m),k,a:a||{}});}
 function logText(e){
   if(!e.k)return e.txt||'';
   if(e.k==='start')return t('log_start',e.a)+(e.a.l&&e.a.l.length?t('log_startLate',e.a):'');
+  if(e.k==='moved')return t('log_moved',{x:e.a.x,r:t('r_'+e.a.r)});
   return t('log_'+e.k,e.a);
 }
 const logRow=e=>`<li><time>P${e.p} ${fmt(e.pt)}</time><span>${esc(logText(e))}</span></li>`;
 
 /* ---------- actions on the current game ---------- */
-function snap(){const m=G();undoStack.push(JSON.stringify({onPitch:m.onPitch,stints:m.stints,log:m.log,goals:m.goals,status:m.status,arrived:m.arrived,left:m.left}));if(undoStack.length>40)undoStack.shift();}
-function undo(){const s=undoStack.pop();if(!s||!G())return;Object.assign(G(),JSON.parse(s));sel=null;save();render();toast(t('undone'));}
-function _on(id){const m=G();if(m.onPitch.includes(id))return;m.onPitch.push(id);m.stints.push({pid:id,period:m.period,s:gn(m),e:null});}
-function _off(id){const m=G(),g=gn(m);m.stints.forEach(st=>{if(st.pid===id&&st.e==null)st.e=g;});m.stints=m.stints.filter(st=>!(st.e!=null&&st.e<=st.s));m.onPitch=m.onPitch.filter(x=>x!==id);}
-function putOn(id){snap();_on(id);if(G().started)logE('in',{x:nameOf(id)});sel=null;save();render();}
+function snap(){const m=G();undoStack.push(JSON.stringify({pos:m.pos,formation:m.formation,onPitch:m.onPitch,stints:m.stints,log:m.log,goals:m.goals,status:m.status,arrived:m.arrived,left:m.left}));if(undoStack.length>40)undoStack.shift();}
+function undo(){const s=undoStack.pop();if(!s||!G())return;Object.assign(G(),JSON.parse(s));sel=null;chain=null;save();render();toast(t('undone'));}
+/* ---------- formations and positions ----------
+   A formation lists the outfield lines from defence to attack ("3-3-1"); the keeper is always added.
+   m.pos maps each player on the pitch to a slot id ('G' or 'line.index'); every stint records
+   its slot (pos) and role (r: GK / DEF / MID / ATT) so reports can show who played where. */
+const FORMS={5:['2-2','1-2-1','3-1'],8:['3-3-1','3-2-2','2-3-2','2-4-1'],11:['4-4-2','4-3-3','4-2-3-1','3-5-2','3-4-3']};
+const GTYPES=[5,8,11],ROLES=['GK','DEF','MID','ATT'];
+function formsFor(N){if(FORMS[N])return FORMS[N];const k=N-1;if(k<=0)return[''];if(k<=2)return[String(k)];const d=Math.ceil(k/3),a=Math.floor(k/3);return[[d,k-d-a,a].join('-')];}
+function formOf(m){const N=Nof(m),f=(m&&m.formation)||S.team.settings.formation,l=String(f||'').split('-').map(Number);return f&&l.every(x=>x>0)&&l.reduce((s,x)=>s+x,0)===N-1?f:formsFor(N)[0];}
+function slotsOf(m){
+  const out=[];if(Nof(m)<1)return out;
+  out.push({id:'G',line:0,i:0,n:1,r:'GK'});
+  const f=formOf(m),l=f?f.split('-').map(Number):[];
+  l.forEach((n,li)=>{const r=l.length===1?'MID':li===0?'DEF':li===l.length-1?'ATT':'MID';for(let i=0;i<n;i++)out.push({id:(li+1)+'.'+i,line:li+1,i,n,r});});
+  return out;
+}
+const roleOf=(m,slot)=>{const s=slotsOf(m).find(x=>x.id===slot);return s?s.r:null;};
+function freeSlots(m){const used=new Set(m.onPitch.map(id=>m.pos[id]));return slotsOf(m).filter(s=>!used.has(s.id));}
+function setPos(id,slot){
+  const m=G(),g=gn(m);m.pos[id]=slot;const st=openStint(m,id);if(!st)return;
+  const r=roleOf(m,slot);if(st.pos===slot&&st.r===r)return;
+  if(!m.started||g-st.s<1000){st.pos=slot;st.r=r;return;}
+  st.e=g;m.stints.push({pid:id,period:m.period,s:g,e:null,pos:slot,r});
+}
+function ensurePos(m){
+  if(!m.pos)m.pos={};
+  while(m.onPitch.length>Nof(m))_off(m.onPitch[m.onPitch.length-1]);
+  const ids=new Set(slotsOf(m).map(s=>s.id)),seen=new Set();
+  Object.keys(m.pos).forEach(id=>{if(!m.onPitch.includes(id))delete m.pos[id];});
+  m.onPitch.forEach(id=>{const s=m.pos[id];if(!ids.has(s)||seen.has(s))delete m.pos[id];else seen.add(s);});
+  m.onPitch.forEach(id=>{if(!m.pos[id]){const f=freeSlots(m)[0];if(f)setPos(id,f.id);}});
+}
+function prefSlot(m,id,fs){const ms={},g=gn(m);m.stints.forEach(st=>{if(st.pid===id&&st.pos)ms[st.pos]=(ms[st.pos]||0)+((st.e==null?g:st.e)-st.s);});return fs.filter(s=>ms[s.id]).sort((a,b)=>ms[b.id]-ms[a.id])[0];}
+function roleMs(m,id){const g=gn(m),o={};m.stints.forEach(st=>{if(st.pid===id&&st.r)o[st.r]=(o[st.r]||0)+((st.e==null?g:st.e)-st.s);});return o;}
+function setFormation(f){
+  const m=G();if(!m||m.finished||m.runStart||f===formOf(m))return;
+  snap();m.formation=f;S.team.settings.formation=f;
+  const ns=new Set(slotsOf(m).map(s=>s.id)),taken=new Set(),need=[];
+  m.onPitch.forEach(id=>{const s=m.pos[id];if(ns.has(s)&&!taken.has(s))taken.add(s);else{need.push(id);delete m.pos[id];}});
+  m.onPitch.forEach(id=>{if(m.pos[id])setPos(id,m.pos[id]);});
+  need.forEach(id=>{const fr=freeSlots(m)[0];if(fr)setPos(id,fr.id);});
+  sel=null;save();render();
+}
+function _on(id,slot){
+  const m=G();if(m.onPitch.includes(id))return;
+  if(!slot||m.onPitch.some(x=>m.pos[x]===slot)){const f=freeSlots(m)[0];slot=f&&f.id;}
+  m.onPitch.push(id);if(slot)m.pos[id]=slot;
+  m.stints.push({pid:id,period:m.period,s:gn(m),e:null,pos:slot||null,r:slot?roleOf(m,slot):null});
+}
+function _off(id){const m=G(),g=gn(m);m.stints.forEach(st=>{if(st.pid===id&&st.e==null)st.e=g;});m.stints=m.stints.filter(st=>!(st.e!=null&&st.e<=st.s));m.onPitch=m.onPitch.filter(x=>x!==id);if(m.pos)delete m.pos[id];}
+function putOn(id,slot){snap();_on(id,slot);if(G().started)logE('in',{x:nameOf(id)});sel=null;save();render();}
 function benchIt(id){snap();_off(id);if(G().started)logE('out',{x:nameOf(id)});sel=null;save();render();}
-function swap(out,inn){snap();_off(out);_on(inn);if(G().started)logE('swap',{a:nameOf(inn),b:nameOf(out)});sel=null;save();render();}
+function swap(out,inn){const m=G(),slot=m.pos[out];snap();_off(out);_on(inn,slot);if(m.started)logE('swap',{a:nameOf(inn),b:nameOf(out)});sel=null;setChain(inn);save();render();}
+function setChain(id){chain=id;clearTimeout(chainT);if(id)chainT=setTimeout(()=>{chain=null;render();},20000);}
+function moveTo(id,slot){
+  const m=G(),from=m.pos[id];if(from===slot){sel=null;render();return;}
+  snap();const other=m.onPitch.find(x=>x!==id&&m.pos[x]===slot);
+  setPos(id,slot);if(other&&from)setPos(other,from);
+  if(m.started){if(other)logE('posSwap',{a:nameOf(id),b:nameOf(other)});else logE('moved',{x:nameOf(id),r:roleOf(m,slot)});}
+  sel=null;save();render();
+}
 function arrive(id){
   const m=G();const was=stOf(m,id);if(was==='play')return;
   snap();delete m.status[id];delete m.left[id];
@@ -645,7 +754,7 @@ function endPeriod(){
   logE('end',{p:m.period});
   undoStack=[];sel=null;m.periodOver=false;
   if(m.period>=setOf(m).periods){m.finished=true;m.base=end;m.accum=0;m.settings=clone(S.team.settings);m.teamName=S.team.name.trim();}
-  else{m.period++;m.base=end;m.accum=0;m.periodStarts.push(end);m.onPitch.forEach(id=>m.stints.push({pid:id,period:m.period,s:end,e:null}));}
+  else{m.period++;m.base=end;m.accum=0;m.periodStarts.push(end);m.onPitch.forEach(id=>m.stints.push({pid:id,period:m.period,s:end,e:null,pos:m.pos[id]||null,r:m.pos[id]?roleOf(m,m.pos[id]):null}));}
   if(m.finished){tab='stats';histSel=null;}
   save();render();
 }
@@ -653,26 +762,37 @@ function autoLineup(){
   const m=G();if(!m||m.runStart||m.finished)return;
   const avail=S.team.players.filter(p=>plays(m,p.id));
   const pinned=avail.filter(p=>p.pin).sort(byNum);
-  const pool=avail.filter(p=>!p.pin).sort((a,b)=>(played(m,a.id)-played(m,b.id))||((m.onPitch.includes(a.id)?1:0)-(m.onPitch.includes(b.id)?1:0))||byNum(a,b));
+  const pool=avail.filter(p=>!p.pin).sort((a,b)=>(played(m,a.id)-played(m,b.id))||((m.onPitch.includes(a.id)?1:0)-(m.onPitch.includes(b.id)?1:0))*(m.started?1:-1)||byNum(a,b));
   const pick=[...pinned,...pool].slice(0,Nof(m)).map(p=>p.id);
-  snap();
+  snap();ensurePos(m);
   m.onPitch.slice().forEach(id=>{if(!pick.includes(id))_off(id);});
-  pick.forEach(id=>_on(id));
+  pick.filter(id=>!m.onPitch.includes(id)).sort((a,b)=>(P(b).pin?1:0)-(P(a).pin?1:0)).forEach(id=>{
+    const fs=freeSlots(m),s=(P(id).pin&&fs.find(x=>x.id==='G'))||prefSlot(m,id,fs)||fs.find(x=>x.id!=='G')||fs[0];_on(id,s&&s.id);
+  });
   if(m.started)logE('lineup',{p:m.period,b:avail.filter(p=>!pick.includes(p.id)).sort(byNum).map(p=>nameOf(p.id))});
   sel=null;save();render();toast(t('lineupPicked'));
 }
 function tapPlayer(id){
   const m=G();if(!m||m.finished)return;
+  if(chain){const c=chain;setChain(null);
+    if(c===id){render();return;}
+    if(m.onPitch.includes(c)&&m.onPitch.includes(id)){moveTo(c,m.pos[id]);return;}}
   if(!plays(m,id)){sel=sel===id?null:id;render();return;}         // late / not playing: show their actions
   const onP=m.onPitch.includes(id);
-  if(sel===null||!plays(m,sel)){
-    if(!onP&&m.onPitch.length<Nof(m)){putOn(id);return;}
-    sel=id;render();return;
-  }
+  if(isSlotSel()){const s=sel.slice(5);if(onP)moveTo(id,s);else putOn(id,s);return;}
+  if(sel===null||!plays(m,sel)){sel=id;render();return;}
   if(sel===id){sel=null;render();return;}
   const selOn=m.onPitch.includes(sel);
+  if(selOn&&onP){moveTo(sel,m.pos[id]);return;}
   if(selOn!==onP){swap(selOn?sel:id,selOn?id:sel);return;}
   sel=id;render();
+}
+const isSlotSel=()=>typeof sel==='string'&&sel.startsWith('slot:');
+function tapSlot(s){                                               // an empty spot on the pitch
+  const m=G();if(!m||m.finished)return;
+  if(chain){const c=chain;setChain(null);if(m.onPitch.includes(c)){moveTo(c,s);return;}}
+  if(sel&&!isSlotSel()&&P(sel)&&plays(m,sel)){if(m.onPitch.includes(sel))moveTo(sel,s);else putOn(sel,s);return;}
+  sel=sel==='slot:'+s?null:'slot:'+s;render();
 }
 
 /* ---------- helpers ---------- */
@@ -758,7 +878,7 @@ function renderTeam(){
     <label class="lbl" for="inTeam">${t('teamName')}</label>
     <input type="text" id="inTeam" value="${esc(tm.name)}" placeholder="${esc(t('teamPh'))}" maxlength="40"></div>
   <div class="panel"><h2>${t('format')}</h2>
-    <div class="fmt">${stepper('periods',t('periods'),st.periods)}${stepper('periodMin',t('minutesEach'),st.periodMin)}${stepper('onField',t('onPitchN'),st.onField)}</div>
+    <div class="fmt">${stepper('periods',t('periods'),st.periods)}${stepper('periodMin',t('minutesEach'),st.periodMin)}<div class="step gtw"><span>${t('gameType')}</span><div class="seg gt">${(GTYPES.includes(st.onField)?GTYPES:GTYPES.concat(st.onField).sort((a,b)=>a-b)).map(n=>`<button class="${st.onField===n?'act':''}" data-gt="${n}" aria-pressed="${st.onField===n}">${n}v${n}</button>`).join('')}</div></div></div>
     <p class="hint">${t('formatHint',{p:st.periods,m:st.periodMin,t:fmt(total(null)),n:st.onField})}</p></div>
   <div class="panel"><h2>${t('addPlayers')}</h2>
     <div class="addrow"><input type="text" id="inNum" inputmode="numeric" placeholder="#" maxlength="3" aria-label="${t('shirt')}"><input type="text" id="inName" placeholder="${t('playerName')}" aria-label="${t('playerName')}" enterkeyhint="done"><button class="btn primary" data-act="add">${t('add')}</button></div>
@@ -817,8 +937,9 @@ function renderSelect(el,m){
 }
 function card(m,p,onP,f){
   const a=m.arrived&&m.arrived[p.id];
-  return `<button class="pc ${onP?'on':'bn'}${sel===p.id?' sel':''}" data-pid="${p.id}">
-    <span class="pc-top"><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}</span>${p.pin?'<span>📌</span>':''}${a?`<span class="lt" title="${esc(statusText(m,p.id))}">⏱</span>`:''}</span>
+  const r=onP&&m.pos&&m.pos[p.id]?roleOf(m,m.pos[p.id]):null;
+  return `<button class="pc ${onP?'on':'bn'}${sel===p.id||chain===p.id?' sel':''}" data-pid="${p.id}">
+    <span class="pc-top"><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}</span>${r?`<span class="rtag r-${r}">${t('rs_'+r)}</span>`:''}${p.pin?'<span>📌</span>':''}${a?`<span class="lt" title="${esc(statusText(m,p.id))}">⏱</span>`:''}</span>
     <span class="pc-mid"><span class="big" data-t="played" data-id="${p.id}"></span><span class="tgt">${t('ofT',{t:fmt(targetOf(m,p,f))})}</span></span>
     <span class="bar"><i data-t="bar" data-id="${p.id}"></i></span>
     <span class="pc-bot"><span data-t="stint" data-id="${p.id}"></span><span data-t="need" data-id="${p.id}"></span></span>
@@ -831,10 +952,21 @@ function lateCard(p){
     <span class="pc-bot"><span>${t('tapWhenArrive')}</span></span>
   </button>`;
 }
+function pitchHTML(m){
+  const by={},lines=[];m.onPitch.forEach(id=>{by[m.pos[id]]=id;});
+  slotsOf(m).forEach(s=>{(lines[s.line]=lines[s.line]||[]).push(s);});
+  const cell=s=>{const id=by[s.id],p=id&&P(id);
+    if(!p)return `<button class="ps empty${sel==='slot:'+s.id?' sel':''}" data-slot="${s.id}" ${m.finished?'disabled':''}><span class="pn">+</span><span class="pr">${t('rs_'+s.r)}</span></button>`;
+    return `<button class="ps${sel===id||chain===id?' sel':''}" data-pid="${id}"><span class="pn">${esc(p.num||'·')}</span><span class="nm">${esc(p.name)}${p.pin?' 📌':''}</span><span class="pt" data-t="played" data-id="${id}"></span><span class="bar"><i data-t="bar" data-id="${id}"></i></span></button>`;};
+  return `<div class="pitch"><div class="mid"></div>${lines.slice().reverse().map(l=>`<div class="pl">${l.map(cell).join('')}</div>`).join('')}</div>`;
+}
+function benchCard(p){return `<button class="bc${sel===p.id?' sel':''}" data-pid="${p.id}"><span class="num">${esc(p.num||'–')}</span><span class="bx"><span class="nm">${esc(p.name)}${p.pin?' 📌':''}</span><span class="bt"><span data-t="played" data-id="${p.id}"></span> · <small data-t="need" data-id="${p.id}"></small></span></span></button>`;}
+function lateBench(p){return `<button class="bc late${sel===p.id?' sel':''}" data-pid="${p.id}"><span class="num">${esc(p.num||'–')}</span><span class="bx"><span class="nm">${esc(p.name)}</span><span class="bt"><small>⏱ ${t('notHereYet')}</small></span></span></button>`;}
 function renderMatch(el,m){
+  if(!m.finished){const before=JSON.stringify(m.pos);ensurePos(m);if(JSON.stringify(m.pos)!==before)save();}
   const ps=S.team.players,f=fair(m,ps),N=Nof(m),g=gn(m);
   const onP=m.onPitch.map(P).filter(Boolean).sort((a,b)=>played(m,b.id)-played(m,a.id));
-  const bench=ps.filter(p=>plays(m,p.id)&&!m.onPitch.includes(p.id)).sort((a,b)=>(behindOf(m,b.id,g,f.ratio)-behindOf(m,a.id,g,f.ratio))||byNum(a,b));
+  const bench=ps.filter(p=>plays(m,p.id)&&!m.onPitch.includes(p.id)).sort(byNum);
   const late=ps.filter(p=>isLate(m,p.id)).sort(byNum);
   const out=ps.filter(p=>stOf(m,p.id)==='out').sort(byNum);
   let h=`<div class="gamehd"><span>${t('vs')} <b>${esc(oppName(m))}</b> · ${esc(fmtDate(m.date))}</span>${!m.started?`<button class="btn sm" data-act="toselect">${t('changeWho')}</button>`:''}</div>`;
@@ -846,7 +978,7 @@ function renderMatch(el,m){
   }
   if(m.started&&!m.finished&&onP.length===N){
     const behind=p=>behindOf(m,p.id,g,f.ratio);
-    const bc=bench.filter(p=>!p.pin),pc=onP.filter(p=>!p.pin);
+    const bc=bench.filter(p=>!p.pin),pc=onP.filter(p=>!p.pin&&m.pos[p.id]!=='G');
     if(bc.length&&pc.length){
       const bi=bc.reduce((a,b)=>behind(b)>behind(a)?b:a),po=pc.reduce((a,b)=>behind(b)<behind(a)?b:a);
       const gap=behind(bi)-behind(po);
@@ -855,8 +987,18 @@ function renderMatch(el,m){
   }
   if(!m.runStart&&!m.finished&&ps.some(p=>plays(m,p.id)))
     h+=`<button class="btn" data-act="auto" style="width:100%;margin-top:4px">${m.started?t('autoP',{p:m.period}):t('autoStart')}</button>`;
-  h+=`<h3>${t('onPitchH')} <span>${onP.length} / ${N}</span></h3><div class="grid">${onP.map(p=>card(m,p,true,f)).join('')||`<p class="hint">${t('nobodyYet')}</p>`}</div>`;
-  if(!m.finished||bench.length)h+=`<h3>${t('benchH')} <span>${t('benchSub')}</span></h3><div class="grid">${(m.finished?'':late.map(lateCard).join(''))+bench.map(p=>card(m,p,false,f)).join('')||`<p class="hint">${t('benchEmpty')}</p>`}</div>`;
+  const fo=formOf(m),fl=formsFor(N);
+  const list=S.view==='list',byName=(a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'});
+  h+=`<div class="viewsw" role="group"><button class="${list?'':'act'}" data-view="pitch" aria-pressed="${!list}">${t('viewPitch')}</button><button class="${list?'act':''}" data-view="list" aria-pressed="${list}">${t('viewList')}</button></div>`;
+  h+=`<h3>${t('onPitchH')} <span>${onP.length} / ${N}${fo?' · '+fo:''}</span></h3>`;
+  if(!m.finished&&!m.runStart&&fl.length>1)h+=`<div class="forms" role="group">${fl.map(x=>`<button class="${x===fo?'act':''}" data-form="${x}" aria-pressed="${x===fo}">${x}</button>`).join('')}</div>`;
+  if(list){
+    h+=`<div class="grid">${onP.slice().sort(byName).map(p=>card(m,p,true,f)).join('')||`<p class="hint">${t('nobodyYet')}</p>`}</div>`;
+    if(!m.finished||bench.length)h+=`<h3>${t('benchH')} <span>A–Z</span></h3><div class="grid">${(m.finished?'':late.slice().sort(byName).map(lateCard).join(''))+bench.slice().sort(byName).map(p=>card(m,p,false,f)).join('')||`<p class="hint">${t('benchEmpty')}</p>`}</div>`;
+  }else{
+  h+=pitchHTML(m);
+  if(!m.finished||bench.length)h+=`<h3>${t('benchH')} <span>${t('benchSub')}</span></h3><div class="bench">${(m.finished?'':late.map(lateBench).join(''))+bench.map(benchCard).join('')||`<p class="hint">${t('benchEmpty')}</p>`}</div>`;
+  }
   if(out.length)h+=`<p class="absent">${t('notPlaying')}: ${out.map(p=>m.finished?esc(p.name):`<button class="linkbtn" data-pid="${p.id}">${esc(p.name)}</button>`).join(', ')}</p>`;
   if(m.log.length)h+=`<h3>${t('latestEvents')}</h3><div class="panel"><ul class="log">${m.log.slice(-6).reverse().map(logRow).join('')}</ul></div>`;
   if(!m.finished)h+=`<button class="btn danger" data-act="delgame" style="width:100%;margin-top:14px">${t('deleteGame')}</button>`;
@@ -864,13 +1006,15 @@ function renderMatch(el,m){
 }
 function renderSelbar(){
   const bar=$('#selbar'),m=G();
+  if(chain&&tab==='game'&&m&&!m.finished&&m.onPitch.includes(chain)){$('#selText').innerHTML=t('chainTxt',{x:'<b>'+esc(nameOf(chain))+'</b>',r:t('r_'+roleOf(m,m.pos[chain]))});$('#selBtns').innerHTML=`<button class="btn primary" data-act="cancelsel">${t('doneBtn')}</button>`;bar.hidden=false;return;}
+  if(isSlotSel()&&tab==='game'&&m&&!m.finished){$('#selText').innerHTML=t('selSlot',{r:'<b>'+t('r_'+roleOf(m,sel.slice(5)))+'</b>'});$('#selBtns').innerHTML=`<button class="btn" data-act="cancelsel">${t('cancel')}</button>`;bar.hidden=false;return;}
   if(sel===null||tab!=='game'||!m||m.finished||!P(sel)){bar.hidden=true;return;}
   const p=P(sel),s=stOf(m,sel),nm=`<b>${esc(p.name)}</b>`;let txt,btns;
   if(s==='late'){txt=t('selNotHere',{x:nm});btns=`<button class="btn primary" data-act="arrive">${t('arrived')}</button> <button class="btn" data-act="leave">${t('notComing')}</button> `;}
   else if(s==='out'){txt=t(m.started?'selNotPlaying':'selNotPlayingToday',{x:nm});btns=`<button class="btn primary" data-act="arrive">${t(m.started?'joinsNow':'playsToday')}</button> `;}
   else{
     const onP=m.onPitch.includes(sel);
-    txt=t('selected',{x:nm})+' '+t(onP?'tapBenchSwap':'tapPitchSwap');
+    txt=t('selected',{x:nm})+' '+t(onP?'tapMove':freeSlots(m).length?'tapSpot':'tapPitchSwap');
     btns=(onP?`<button class="btn" data-act="tobench">${t('toBench')}</button> `:'')+`<button class="btn" data-act="leave">${t(m.started?'leavesGame':'notPlaying')}</button> `;
   }
   $('#selText').innerHTML=txt;$('#selBtns').innerHTML=btns+`<button class="btn" data-act="cancelsel">${t('cancel')}</button>`;
@@ -902,10 +1046,13 @@ function gameStatsHTML(m,players,live){
     let away='';
     if(m.started&&s==='late')away+=seg('awayseg',0,g);else if(a)away+=seg('awayseg',0,a.g);
     if(lf)away+=seg('awayseg',lf.g,g);
-    const segs=m.stints.filter(st=>st.pid===p.id).map(st=>seg('seg',st.s,st.e==null?g:st.e)).join('');
+    const segs=m.stints.filter(st=>st.pid===p.id).map(st=>seg('seg'+(st.r?' r-'+st.r:''),st.s,st.e==null?g:st.e)).join('');
     const now=live&&m.started&&!m.finished?`<span class="now" style="left:${g/scale*100}%"></span>`:'';
     return `<span class="who">${esc(p.num?p.num+' ':'')}${esc(p.name)}</span><div class="track">${away}${segs}${divs}${now}</div>`;
   }).join('');
+  const usedR=ROLES.filter(r=>m.stints.some(st=>st.r===r));
+  const posRows=usedR.length?rows.filter(p=>m.stints.some(st=>st.pid===p.id)).map(p=>{const rm=roleMs(m,p.id);return `<tr><td>${esc(p.num||'')}</td><td>${esc(p.name)}</td>${usedR.map(r=>`<td>${rm[r]?fmt(rm[r]):'–'}</td>`).join('')}</tr>`;}).join(''):'';
+  const lgOn=usedR.length?usedR.map(r=>`<span><i class="r-${r}"></i>${t('rs_'+r)}</span>`).join(''):`<span><i style="background:var(--on)"></i>${t('lg_on')}</span>`;
   return `
   <div class="panel result"><div class="sl"><span>${esc(tnameOf(m))}</span><b>${sc.us} – ${sc.them}</b><span>${esc(oppName(m))}</span></div>
     <p class="hint" style="text-align:center;margin-top:2px">${esc(fmtDate(m.date))} · ${m.finished?t('fulltime'):m.started?'P'+m.period+' '+fmt(pe(m)):t('notStarted')}</p>
@@ -914,9 +1061,10 @@ function gameStatsHTML(m,players,live){
     <div class="scroll"><table><thead><tr><th>#</th><th>${t('th_player')}</th><th>${t('th_played')}</th><th>${t('th_bench')}</th><th>${t('th_fair')}</th><th>⚽</th>${pc}</tr></thead><tbody>${tr}</tbody></table></div>
     ${notPlaying.length?`<p class="hint">${t('notPlaying')}: ${notPlaying.map(p=>esc(p.name)).join(', ')}</p>`:''}
     ${live&&!m.finished?`<p class="hint">${t('redHint')}</p>`:''}</div>
+  ${posRows?`<div class="panel"><h2>${t('positionsH')}${m.formation?` <small class="hint">${esc(m.formation)}</small>`:''}</h2><div class="scroll"><table><thead><tr><th>#</th><th>${t('th_player')}</th>${usedR.map(r=>`<th>${t('rs_'+r)}</th>`).join('')}</tr></thead><tbody>${posRows}</tbody></table></div></div>`:''}
   <div class="panel"><h2>${t('timelineH')}</h2>
     <div class="tl">${tl}<div class="axis">${axis}</div></div>
-    <div class="legend"><span><i style="background:var(--on)"></i>${t('lg_on')}</span><span><i style="background:var(--bench-soft);outline:1px solid var(--line)"></i>${t('lg_bench')}</span><span><i style="background:repeating-linear-gradient(135deg,var(--surface2) 0 3px,var(--line) 3px 6px)"></i>${t('lg_away')}</span></div></div>
+    <div class="legend">${lgOn}<span><i style="background:var(--bench-soft);outline:1px solid var(--line)"></i>${t('lg_bench')}</span><span><i style="background:repeating-linear-gradient(135deg,var(--surface2) 0 3px,var(--line) 3px 6px)"></i>${t('lg_away')}</span></div></div>
   ${m.log.length?`<div class="panel"><h2>${t('matchLog')}</h2><ul class="log">${m.log.map(logRow).join('')}</ul></div>`:''}`;
 }
 function renderStats(){
@@ -945,16 +1093,17 @@ function renderHistory(){
     (e.players||[]).forEach(p=>{
       const pl=played(e,p.id),gl=e.goals.filter(x=>x.side==='us'&&x.pid===p.id).length;
       if(!pl&&!gl)return;
-      const cur=P(p.id)||p,a=agg[p.id]||(agg[p.id]={num:cur.num,name:cur.name,games:0,ms:0,goals:0});
+      const cur=P(p.id)||p,a=agg[p.id]||(agg[p.id]={num:cur.num,name:cur.name,games:0,ms:0,goals:0,r:{}});
       if(pl){a.games++;a.ms+=pl;}a.goals+=gl;
+      const rm=roleMs(e,p.id);ROLES.forEach(r=>{if(rm[r])a.r[r]=(a.r[r]||0)+rm[r];});
     });
   });
   const ag=Object.values(agg).sort(byNum);
   el.innerHTML=`
   <div class="panel"><h2>${t('season')}</h2>
     <div class="season"><span><b>${H.length}</b>${t('s_games')}</span><span><b>${r.W}</b>${t('s_won')}</span><span><b>${r.D}</b>${t('s_drawn')}</span><span><b>${r.L}</b>${t('s_lost')}</span><span><b>${gf}–${ga}</b>${t('s_goals')}</span></div>
-    ${ag.length?`<div class="scroll"><table><thead><tr><th>#</th><th>${t('th_player')}</th><th>${t('th_games')}</th><th>${t('th_minutes')}</th><th>${t('th_perGame')}</th><th>⚽</th></tr></thead><tbody>
-      ${ag.map(a=>`<tr><td>${esc(a.num||'')}</td><td>${esc(a.name)}</td><td>${a.games}</td><td>${fmt(a.ms)}</td><td>${a.games?fmt(a.ms/a.games):'–'}</td><td>${a.goals||''}</td></tr>`).join('')}
+    ${ag.length?`<div class="scroll"><table><thead><tr><th>#</th><th>${t('th_player')}</th><th>${t('th_games')}</th><th>${t('th_minutes')}</th><th>${t('th_perGame')}</th><th>⚽</th><th>${t('th_pos')}</th></tr></thead><tbody>
+      ${ag.map(a=>`<tr><td>${esc(a.num||'')}</td><td>${esc(a.name)}</td><td>${a.games}</td><td>${fmt(a.ms)}</td><td>${a.games?fmt(a.ms/a.games):'–'}</td><td>${a.goals||''}</td><td>${ROLES.filter(r=>a.r[r]>=60000).map(r=>t('rs_'+r)+' '+Math.round(a.r[r]/60000)+"'").join(' · ')||'–'}</td></tr>`).join('')}
     </tbody></table></div>`:''}</div>
   <h3>${t('gamesH')} <span>${t('newestFirst')}</span></h3>
   ${H.map(e=>{const s=score(e),w=resultOf(e);return `<button class="hrow" data-hist="${e.id}"><span class="when">${esc(fmtDate(e.date))}</span><span class="vs">${t('vs')} ${esc(oppName(e))}</span><span class="res">${s.us}–${s.them}</span><span class="wdl ${w}">${t(w)}</span></button>`;}).join('')}`;
@@ -970,7 +1119,7 @@ function updateLive(){
     switch(el.dataset.t){
       case 'played':el.textContent=fmt(pl);break;
       case 'bar':el.style.width=Math.min(100,tg?pl/tg*100:0)+'%';break;
-      case 'need':{const n=tg-pl;if(n>500){el.textContent=t('toGo',{t:fmt(n)});el.className='';}else{el.textContent=t('fairDone');el.className='ok';}break;}
+      case 'need':{const n=tg-pl;if(n>500){el.textContent=t('toGo',{t:fmt(n)});el.className=m.started&&!m.finished&&!p.pin&&!m.onPitch.includes(id)&&behindOf(m,id,g,f.ratio)>120000?'lo':'';}else{el.textContent=t('fairDone');el.className='ok';}break;}
       case 'stint':{if(m.onPitch.includes(id)){const st=openStint(m,id);el.textContent=st&&m.started?t('onT',{t:fmt(g-st.s)}):'';}else el.textContent=m.started&&!m.finished?t('offT',{t:fmt(g-lastOff(m,id))}):'';break;}
     }
   });
@@ -989,7 +1138,8 @@ function summaryText(m,players){
   all.filter(rel).forEach(p=>{
     const per=[];for(let i=1;i<=setOf(m).periods;i++){const v=played(m,p.id,i);if(v)per.push('P'+i+' '+fmt(v));}
     const st=statusText(m,p.id);
-    out.push((p.num?'#'+p.num+' ':'')+p.name+': '+fmt(played(m,p.id))+(per.length?' ('+per.join(', ')+')':'')+(st?' – '+st:''));
+    const rm=roleMs(m,p.id),pos=ROLES.filter(r=>rm[r]>=30000).map(r=>t('rs_'+r)+' '+Math.round(rm[r]/60000)+"'");
+    out.push((p.num?'#'+p.num+' ':'')+p.name+': '+fmt(played(m,p.id))+(per.length?' ('+per.join(', ')+')':'')+(pos.length?' · '+pos.join(', '):'')+(st?' – '+st:''));
   });
   const np=all.filter(p=>!rel(p));
   if(np.length)out.push('',t('notPlayingLine')+np.map(p=>p.name).join(', '));
@@ -1007,10 +1157,20 @@ const CYCLE={play:'late',late:'out',out:'play'};
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const m=G();
-  if(b.dataset.tab){tab=b.dataset.tab;sel=null;render();window.scrollTo(0,0);return;}
+  if(b.dataset.view){S.view=b.dataset.view;sel=null;setChain(null);save();render();return;}
+  if(b.dataset.tab){tab=b.dataset.tab;sel=null;setChain(null);render();window.scrollTo(0,0);return;}
   if(b.dataset.lang){S.lang=b.dataset.lang;save();render();return;}
   if(b.dataset.sh!=null){const it=sheetItems[+b.dataset.sh];$('#sheet').hidden=true;sheetItems=[];it&&it.fn();return;}
   if(b.dataset.pid){tapPlayer(b.dataset.pid);return;}
+  if(b.dataset.slot){tapSlot(b.dataset.slot);return;}
+  if(b.dataset.form){setFormation(b.dataset.form);return;}
+  if(b.dataset.gt){
+    const n=+b.dataset.gt,st=S.team.settings;
+    if(m&&m.started&&!m.finished){toast(t('gtLocked'));return;}
+    st.onField=n;if(formsFor(n).indexOf(st.formation)<0)st.formation=formsFor(n)[0];
+    if(m&&!m.started){m.formation=null;sel=null;}
+    save();render();return;
+  }
   if(b.dataset.swap){const[o,i]=b.dataset.swap.split('|');swap(o,i);return;}
   if(b.dataset.cycle){const id=b.dataset.cycle,n=CYCLE[stOf(m,id)];if(n==='play')delete m.status[id];else m.status[id]=n;if(n!=='play'&&m.onPitch.includes(id))_off(id);save();render();return;}
   if(b.dataset.hist){histSel=b.dataset.hist;render();window.scrollTo(0,0);return;}
@@ -1031,7 +1191,7 @@ document.addEventListener('click',e=>{
     case 'tobench':if(sel)benchIt(sel);break;
     case 'leave':if(sel)leave(sel);break;
     case 'arrive':if(sel)arrive(sel);break;
-    case 'cancelsel':sel=null;render();break;
+    case 'cancelsel':sel=null;setChain(null);render();break;
     case 'nextgame':S.game=null;undoStack=[];sel=null;tab='game';save();render();window.scrollTo(0,0);break;
     case 'delgame':ask(m&&m.started?t('deleteGameQ'):t('cancelGameQ'),t('deleteBtn'),()=>{unwake();S.game=null;undoStack=[];sel=null;save();render();});break;
     case 'histback':histSel=null;render();break;
