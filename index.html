@@ -113,6 +113,10 @@ h3 span{font-family:"Barlow",sans-serif;font-size:14px;font-weight:500;color:var
 .selrow.pick.s-out .ck{background:none;border-color:var(--line)}
 .selrow .sz{margin-left:auto;font-size:13px;font-weight:600;color:var(--muted);background:var(--surface2);border-radius:6px;padding:3px 7px}
 .startp{margin-top:12px}
+.numpick{position:relative;flex:0 0 58px;margin-bottom:6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:grid;place-items:center;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:20px}
+.numpick.none{border-color:var(--danger);color:var(--danger)}
+.numpick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+.selrow .pill.ic{padding:5px 9px;font-size:16px}
 .shsel{flex:0 0 118px;width:118px;max-width:118px;margin-bottom:6px;font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 8px}
 .shsel.warn{border-color:var(--bench);color:var(--bench)}.shsel.none{border-color:var(--danger);color:var(--danger)}
 .szsel{font:inherit;font-size:14px;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:8px;min-height:36px;padding:0 4px}
@@ -348,6 +352,7 @@ en:{
   otherPaste:'Paste the other team’s selection',otherApply:'Apply',otherGot:'<b>{t}</b>: {n} players, shirts {s} blocked.',otherClear:'Clear',
   otherBad:'No players or shirt numbers found in that text.',otherUnknown:'Not in your squad: {x}',otherDefault:'other team',inOther:'with {t}',otherOk:'Other team’s selection applied',
   tardyBtn:'Late: starts on the bench',tardyTxt:'late – starts on the bench',tardyOff:'Not late after all',
+  reshuffle:'Hand out all shirts again',reshuffled:'Shirts handed out again',
   gkHint:'Tap 🧤 next to a player to select him as keeper: he gets a keeper shirt and starts in goal.',shirtGk:'Keeper shirt',gkName:'keeper',
   prepH:'Selection',prepHint:'Tap the players selected for this game. Each one gets a shirt in his size, with the same number as before when possible.',
   prepNoShirts:'Add the club shirts (number and size) in the Team tab and the app hands out the numbers for you.',selN:'<b>{n}</b> selected',shirtsN:'{n} shirts',noShirt:'no shirt',
@@ -430,6 +435,7 @@ nl:{
   otherPaste:'Selectie van de andere ploeg plakken',otherApply:'Toepassen',otherGot:'<b>{t}</b>: {n} spelers, truitjes {s} geblokkeerd.',otherClear:'Wissen',
   otherBad:'Geen spelers of rugnummers gevonden in die tekst.',otherUnknown:'Niet in jouw kern: {x}',otherDefault:'andere ploeg',inOther:'bij {t}',otherOk:'Selectie andere ploeg toegepast',
   tardyBtn:'Te laat: start op de bank',tardyTxt:'te laat – start op de bank',tardyOff:'Toch niet te laat',
+  reshuffle:'Alle truitjes opnieuw verdelen',reshuffled:'Truitjes opnieuw verdeeld',
   gkHint:'Tik op 🧤 naast een speler om hem als keeper te selecteren: hij krijgt een keepertruitje en start in doel.',shirtGk:'Keepertruitje',gkName:'keeper',
   prepH:'Selectie',prepHint:'Tik op de spelers die geselecteerd zijn voor deze wedstrijd. Elke speler krijgt een truitje in zijn maat, met hetzelfde nummer als vorige keer als dat kan.',
   prepNoShirts:'Voeg de clubtruitjes (nummer en maat) toe in het tabblad Team, dan deelt de app de nummers voor je uit.',selN:'<b>{n}</b> geselecteerd',shirtsN:'{n} truitjes',noShirt:'geen truitje',
@@ -512,6 +518,7 @@ fr:{
   otherPaste:'Coller la sélection de l’autre équipe',otherApply:'Appliquer',otherGot:'<b>{t}</b> : {n} joueurs, maillots {s} bloqués.',otherClear:'Effacer',
   otherBad:'Aucun joueur ni numéro trouvé dans ce texte.',otherUnknown:'Pas dans votre noyau : {x}',otherDefault:'autre équipe',inOther:'chez {t}',otherOk:'Sélection de l’autre équipe appliquée',
   tardyBtn:'En retard : commence sur le banc',tardyTxt:'en retard – commence sur le banc',tardyOff:'Finalement pas en retard',
+  reshuffle:'Redistribuer tous les maillots',reshuffled:'Maillots redistribués',
   gkHint:'Touchez 🧤 à côté d’un joueur pour le sélectionner comme gardien : il reçoit un maillot de gardien et commence dans le but.',shirtGk:'Maillot de gardien',gkName:'gardien',
   prepH:'Sélection',prepHint:'Touchez les joueurs sélectionnés pour ce match. Chacun reçoit un maillot à sa taille, avec le même numéro que la dernière fois si possible.',
   prepNoShirts:'Ajoutez les maillots du club (numéro et taille) dans l’onglet Équipe et l’app distribue les numéros pour vous.',selN:'<b>{n}</b> sélectionnés',shirtsN:'{n} maillots',noShirt:'pas de maillot',
@@ -759,9 +766,10 @@ function assignShirts(m){
   const gkS=all.filter(s=>s.gk),fieldS=all.filter(s=>!s.gk);
   const poolOf=p=>isGk(m,p.id)?(gkS.length?gkS:fieldS):(fieldS.length?fieldS:all);
   const list=all;
-  const old=m.shirt||{},lock=m.shirtLock||{},w=woreCounts(),res={},used=new Set(m.other?m.other.shirts:[]),wore=(id,n)=>(w[id]||{})[n]||0;
+  const old=m.shirt||{},lock=m.shirtLock||{},w=woreCounts(),res={},used=new Set(),wore=(id,n)=>(w[id]||{})[n]||0;
   const sel=m.sel.map(P).filter(Boolean),rest=()=>sel.filter(p=>!(p.id in res));
   sel.forEach(p=>{const n=old[p.id];if(lock[p.id]&&n&&list.some(s=>s.num===n)&&!used.has(n)){res[p.id]=n;used.add(n);}});
+  (m.other?m.other.shirts:[]).forEach(n=>used.add(n));
   rest().sort((a,b)=>wore(b.id,b.num)-wore(a.id,a.num)).forEach(p=>{const s=poolOf(p).find(s=>s.num===p.num);if(s&&!used.has(s.num)&&fitScore(p.size,s.size)===0){res[p.id]=s.num;used.add(s.num);}});
   rest().sort((a,b)=>((b.size?1:0)-(a.size?1:0))||byNum(a,b)).forEach(p=>{
     const free=poolOf(p).filter(s=>!used.has(s.num));if(!free.length){res[p.id]=null;return;}
@@ -1090,12 +1098,17 @@ function renderNewGame(el){
   </div>
   ${last?`<p class="hint">${t('lastGame',{d:esc(fmtDate(last.date)),r:esc(scoreLine(last)),h:`<button class="linkbtn" data-tab="history">${t('tab_history')}</button>`})}</p>`:''}`;
 }
+function shirtOpts(m,p){
+  const taken={},oSh=m.other?m.other.shirts:[],n=m.shirt[p.id];m.sel.forEach(id=>{if(m.shirt[id])taken[m.shirt[id]]=id;});
+  return `<option value="">${t('noShirt')}</option>`+shirts().map(x=>{const o=taken[x.num]&&taken[x.num]!==p.id?P(taken[x.num]):null,bl=oSh.includes(x.num);
+    return `<option value="${esc(x.num)}" ${x.num===n?'selected':''}>${bl?'⛔ ':''}${x.gk?'🧤':''}#${esc(x.num)}${x.size?' · '+esc(x.size):''}${o?' ⇄ '+esc(o.name):''}</option>`;}).join('');
+}
 function renderPrep(el,m){
   const before=JSON.stringify(m.shirt);assignShirts(m);if(JSON.stringify(m.shirt)!==before)save();
   const ps=S.team.players.slice().sort(byName),has=shirts().length,taken={},oIds=otherIds(m),oSh=m.other?m.other.shirts:[];
   m.sel.forEach(id=>{if(m.shirt[id])taken[m.shirt[id]]=id;});
   const row=p=>{const on=m.sel.includes(p.id),n=on?m.shirt[p.id]:null,s=n&&shirts().find(x=>x.num===n);
-    const opts=`<option value="">${t('noShirt')}</option>`+shirts().map(x=>{const o=taken[x.num]&&taken[x.num]!==p.id?P(taken[x.num]):null,bl=oSh.includes(x.num);return `<option value="${esc(x.num)}" ${x.num===n?'selected':''} ${bl?'disabled':''}>${bl?'⛔ ':''}${x.gk?'🧤':''}#${esc(x.num)}${x.size?' · '+esc(x.size):''}${o?' ⇄ '+esc(o.name):''}</option>`;}).join('');
+    const opts=shirtOpts(m,p);
     return `<div class="selwrap"><button class="selrow pick${on?'':' s-out'}" data-pick="${p.id}" aria-pressed="${on}"><span class="ck">${on?'✓':''}</span><span class="nm">${esc(p.name)}${p.pin?' 📌':''}</span>${oIds.includes(p.id)?`<small class="otag">${t('inOther',{t:esc(m.other.name)})}</small>`:''}${p.size?`<span class="sz">${esc(p.size)}</span>`:''}</button>${on?`<button class="kitbtn gkbtn${isGk(m,p.id)?' on':''}" data-gk="${p.id}" aria-pressed="${isGk(m,p.id)}" aria-label="${esc(t('gkName'))}: ${esc(p.name)}">🧤</button>`:''}${on&&has?`<select class="shsel${n?(s&&fitScore(p.size,s.size)?' warn':''):' none'}" data-shirt="${p.id}" aria-label="${esc(t('shirt'))}: ${esc(p.name)}">${opts}</select>`:''}</div>`;};
   el.innerHTML=`
   <div class="panel">
@@ -1106,7 +1119,7 @@ function renderPrep(el,m){
   </div>
   <h2>${t('prepH')}</h2>
   <p class="hint" style="margin:-4px 0 10px">${has?t('prepHint'):t('prepNoShirts')} ${t('gkHint')}</p>
-  <div class="counts"><span>${t('selN',{n:m.sel.length})}</span>${has?`<span>${t('shirtsN',{n:has})}</span>`:''}</div>
+  <div class="counts"><span>${t('selN',{n:m.sel.length})}</span>${has?`<span>${t('shirtsN',{n:has})}</span>`:''}${has&&Object.keys(m.shirtLock).length?`<button class="linkbtn" data-act="reshuffle">${t('reshuffle')}</button>`:''}</div>
   ${ps.map(row).join('')}
   <div class="panel" style="margin-top:12px"><h2>${t('otherH')}</h2>
     ${m.other?`<p style="margin:0 0 6px">${t('otherGot',{t:esc(m.other.name),n:m.other.players.length,s:m.other.shirts.join(', ')||'–'})} <button class="linkbtn" data-act="otherclear">${t('otherClear')}</button></p>${(()=>{const known=new Set(S.team.players.map(p=>normName(p.name))),u=m.other.players.filter(n=>!known.has(n));return u.length?`<p class="hint">${t('otherUnknown',{x:u.map(esc)})}</p>`:'';})()}`:''}
@@ -1134,7 +1147,7 @@ function renderSelect(el,m){
   <h2>${t('dayH')}</h2>
   <p class="hint" style="margin:-4px 0 10px">${t('dayHint')}</p>
   <div class="counts"><span><b>${c.play}</b>${t('cnt_play')}</span><span><b>${c.late}</b>${t('cnt_late')}</span><span><b>${c.out}</b>${t('cnt_abs')}</span>${ps.some(p=>stOf(m,p.id)==='play'&&isTardy(m,p.id))?`<span><b>${ps.filter(p=>stOf(m,p.id)==='play'&&isTardy(m,p.id)).length}</b>⏰ ${t('tardyTxt').split(' – ')[0]}</span>`:''}${ps.some(p=>stOf(m,p.id)!=='out'&&kitOf(m,p.id))?`<span><b>${ps.filter(p=>stOf(m,p.id)!=='out'&&kitOf(m,p.id)).length}</b>👟 ${t('kitNot').toLowerCase()}</span>`:''}</div>
-  ${ps.map(p=>{const s=stOf(m,p.id),k=s!=='out'&&kitOf(m,p.id);return `<div class="selwrap"><button class="selrow s-${s}" data-cycle="${p.id}"><span class="num">${esc(p.num||'–')}</span><span class="nm">${esc(p.name)}${p.pin?' 📌':''}${gkMark(m,p.id)}${isTardy(m,p.id)?' ⏰':''}</span><span class="pill">${t(s==='out'?'pill_abs':'pill_'+s)}</span></button>${s==='play'?`<button class="kitbtn tdbtn${isTardy(m,p.id)?' on':''}" data-tardy="${p.id}" aria-pressed="${isTardy(m,p.id)}" aria-label="${esc(t('tardyBtn'))}: ${esc(p.name)}">⏰</button>`:''}${s!=='out'?`<button class="kitbtn${k?' on':''}" data-kit="${p.id}" aria-pressed="${!!k}" aria-label="${esc(t('kitNot'))}: ${esc(p.name)}">👟</button>`:''}</div>
+  ${ps.map(p=>{const s=stOf(m,p.id),k=s!=='out'&&kitOf(m,p.id);const shm=shirts().length&&!m.started;return `<div class="selwrap">${shm?`<label class="numpick${m.shirt[p.id]?'':' none'}"><span>${m.shirt[p.id]?'#'+esc(m.shirt[p.id]):'?'}</span><select data-shirt="${p.id}" aria-label="${esc(t('shirt'))}: ${esc(p.name)}">${shirtOpts(m,p)}</select></label>`:''}<button class="selrow s-${s}" data-cycle="${p.id}">${shm?'':`<span class="num">${esc(p.num||'–')}</span>`}<span class="nm">${esc(p.name)}${p.pin?' 📌':''}${gkMark(m,p.id)}${isTardy(m,p.id)?' ⏰':''}</span><span class="pill${shm?' ic':''}" title="${esc(t(s==='out'?'pill_abs':'pill_'+s))}">${shm?{play:'✓',late:'⏱',out:'–'}[s]:t(s==='out'?'pill_abs':'pill_'+s)}</span></button>${s==='play'?`<button class="kitbtn tdbtn${isTardy(m,p.id)?' on':''}" data-tardy="${p.id}" aria-pressed="${isTardy(m,p.id)}" aria-label="${esc(t('tardyBtn'))}: ${esc(p.name)}">⏰</button>`:''}${s!=='out'?`<button class="kitbtn${k?' on':''}" data-kit="${p.id}" aria-pressed="${!!k}" aria-label="${esc(t('kitNot'))}: ${esc(p.name)}">👟</button>`:''}</div>
     ${k?`<div class="kitmiss"><b>${t('kitNot')}:</b>${KIT.map(c=>`<button class="chip${k.miss.includes(c)?' on':''}" data-miss="${p.id}:${c}" aria-pressed="${k.miss.includes(c)}">${t('kit_'+c)}</button>`).join('')}</div>`:''}`;}).join('')}
   <p class="hint">${t('kitHint')}</p>
   <p class="hint">${fairTxt}${c.late?t('lateJoinHint'):''}</p>
@@ -1406,6 +1419,7 @@ document.addEventListener('click',e=>{
     case 'today':applyShirts(m);m.step='day';sel=null;save();render();window.scrollTo(0,0);break;
     case 'toprep':m.step='prep';sel=null;save();render();window.scrollTo(0,0);break;
     case 'otherapply':{const o=parseOther($('#inOther').value);if(!o.players.length&&!o.shirts.length){toast(t('otherBad'));break;}applyOther(m,o);save();render();toast(t('otherOk'));break;}
+    case 'reshuffle':m.shirtLock={};if(m.step!=='prep'&&!m.started)applyShirts(m);save();render();toast(t('reshuffled'));break;
     case 'otherclear':m.other=null;save();render();break;
     case 'sharesel':assignShirts(m);shareText(selShareText(m));break;
     case 'addshirt':{if(addShirt($('#inShNum').value,$('#inShSize').value,$('#inShGk').checked)){save();render();const n=$('#inShNum');n&&n.focus();}break;}
@@ -1434,8 +1448,8 @@ document.addEventListener('change',e=>{
   if(x.id==='inTeam'){S.team.name=x.value.trim();save();renderHeader();return;}
   if(x.dataset.gf&&G()){G()[x.dataset.gf]=x.value.trim();save();renderHeader();return;}
   if(x.dataset.pin){const p=P(x.dataset.pin);if(p){p.pin=x.checked;save();render();}}
-  if(x.dataset.size){const p=P(x.dataset.size);if(p){p.size=x.value;save();render();}}
-  if(x.dataset.shirt&&G()){const m=G(),id=x.dataset.shirt;if(x.value){const prev=m.shirt[id];Object.keys(m.shirt).forEach(k=>{if(k!==id&&m.shirt[k]===x.value){m.shirt[k]=prev||null;if(prev)m.shirtLock[k]=true;else delete m.shirtLock[k];}});m.shirt[id]=x.value;m.shirtLock[id]=true;}else delete m.shirtLock[id];save();render();}
+  if(x.dataset.size){const p=P(x.dataset.size),m=G();if(p){p.size=x.value;if(m&&!m.started&&m.sel&&m.sel.includes(p.id)){delete m.shirtLock[p.id];assignShirts(m);if(m.step!=='prep')applyShirts(m);}save();render();}}
+  if(x.dataset.shirt&&G()){const m=G(),id=x.dataset.shirt;if(x.value){Object.keys(m.shirt).forEach(k=>{if(k!==id&&m.shirt[k]===x.value){delete m.shirt[k];delete m.shirtLock[k];}});m.shirt[id]=x.value;m.shirtLock[id]=true;}else delete m.shirtLock[id];if(m.step!=='prep'&&!m.started)applyShirts(m);save();render();}
 });
 $('#bStart').onclick=start;
 $('#bNext').onclick=()=>{
