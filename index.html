@@ -404,6 +404,9 @@ en:{
   importTeamBad:'No team found in this text.',importTeamNew:'Team “{x}” added ({n} players).',importTeamUpd:'Team “{x}” updated.',
   importTeamUpdQ:'You already have “{x}”. Update players, shirts and format with the shared version? Your games and history stay.',updateBtn:'Update',
   shareTeamHint:'More delegates for one team? Share the team (players, sizes, positions, shirts, format) by WhatsApp. Each phone keeps its own games.',
+  rpSquad:'Squad ({n})',rpStart:'Starting',rpBench:'Bench',rpSubs:'Substitutions',rpNoSubs:'No substitutions',rpPeriod:'Start of P{p}',rpGoals:'Goals',rpNotes:'Notes',vsN:'{n} v {n}',
+  rpSub:'{m} ⬆ {in} on for ⬇ {out}',rpIn:'{m} ⬆ {in} on',rpOut:'{m} ⬇ {out} off',rpMove:'{m} ↔ {x} now plays {pos}',rpLate:'arrived late',rpLeft:'left the game',rpFrom:'from {m}',
+  lb_GK:'goalkeeper',lb_DEF_L:'left back',lb_DEF_C:'centre back',lb_DEF_R:'right back',lb_MID_L:'left midfielder',lb_MID_C:'central midfielder',lb_MID_R:'right midfielder',lb_ATT_L:'left winger',lb_ATT_C:'striker',lb_ATT_R:'right winger',
   gkHint:'Tap 🧤 next to a player to select him as keeper: he gets a keeper shirt and starts in goal.',shirtGk:'Keeper shirt',gkName:'keeper',
   prepH:'Selection',prepHint:'Tap the players selected for this game. Each one gets a shirt in his size, with the same number as before when possible.',
   prepNoShirts:'Add the club shirts (number and size) in the Team tab and the app hands out the numbers for you.',selN:'<b>{n}</b> selected',shirtsN:'{n} shirts',noShirt:'no shirt',
@@ -508,6 +511,9 @@ nl:{
   importTeamBad:'Geen team gevonden in deze tekst.',importTeamNew:'Team “{x}” toegevoegd ({n} spelers).',importTeamUpd:'Team “{x}” bijgewerkt.',
   importTeamUpdQ:'Je hebt “{x}” al. Spelers, truitjes en formaat bijwerken met de gedeelde versie? Je wedstrijden en historiek blijven.',updateBtn:'Bijwerken',
   shareTeamHint:'Meerdere afgevaardigden voor één team? Deel het team (spelers, maten, posities, truitjes, formaat) via WhatsApp. Elke telefoon houdt zijn eigen wedstrijden.',
+  rpSquad:'Selectie ({n})',rpStart:'Basis',rpBench:'Bank',rpSubs:'Wissels',rpNoSubs:'Geen wissels',rpPeriod:'Begin P{p}',rpGoals:'Doelpunten',rpNotes:'Opmerkingen',vsN:'{n} tegen {n}',
+  rpSub:'{m} ⬆ {in} erin voor ⬇ {out}',rpIn:'{m} ⬆ {in} erin',rpOut:'{m} ⬇ {out} eruit',rpMove:'{m} ↔ {x} speelt nu {pos}',rpLate:'later aangekomen',rpLeft:'verliet de wedstrijd',rpFrom:'vanaf {m}',
+  lb_GK:'doelman',lb_DEF_L:'linksachter',lb_DEF_C:'centrale verdediger',lb_DEF_R:'rechtsachter',lb_MID_L:'linkermiddenvelder',lb_MID_C:'centrale middenvelder',lb_MID_R:'rechtermiddenvelder',lb_ATT_L:'linksbuiten',lb_ATT_C:'spits',lb_ATT_R:'rechtsbuiten',
   gkHint:'Tik op 🧤 naast een speler om hem als keeper te selecteren: hij krijgt een keepertruitje en start in doel.',shirtGk:'Keepertruitje',gkName:'keeper',
   prepH:'Selectie',prepHint:'Tik op de spelers die geselecteerd zijn voor deze wedstrijd. Elke speler krijgt een truitje in zijn maat, met hetzelfde nummer als vorige keer als dat kan.',
   prepNoShirts:'Voeg de clubtruitjes (nummer en maat) toe in het tabblad Team, dan deelt de app de nummers voor je uit.',selN:'<b>{n}</b> geselecteerd',shirtsN:'{n} truitjes',noShirt:'geen truitje',
@@ -612,6 +618,9 @@ fr:{
   importTeamBad:'Aucune équipe trouvée dans ce texte.',importTeamNew:'Équipe « {x} » ajoutée ({n} joueurs).',importTeamUpd:'Équipe « {x} » mise à jour.',
   importTeamUpdQ:'Vous avez déjà « {x} ». Mettre à jour joueurs, maillots et format avec la version partagée ? Vos matchs et l’historique restent.',updateBtn:'Mettre à jour',
   shareTeamHint:'Plusieurs délégués pour une équipe ? Partagez l’équipe (joueurs, tailles, postes, maillots, format) par WhatsApp. Chaque téléphone garde ses propres matchs.',
+  rpSquad:'Sélection ({n})',rpStart:'Titulaires',rpBench:'Banc',rpSubs:'Changements',rpNoSubs:'Aucun changement',rpPeriod:'Début P{p}',rpGoals:'Buts',rpNotes:'Remarques',vsN:'{n} contre {n}',
+  rpSub:'{m} ⬆ {in} entre pour ⬇ {out}',rpIn:'{m} ⬆ {in} entre',rpOut:'{m} ⬇ {out} sort',rpMove:'{m} ↔ {x} joue maintenant {pos}',rpLate:'arrivé plus tard',rpLeft:'a quitté le match',rpFrom:'dès {m}',
+  lb_GK:'gardien',lb_DEF_L:'latéral gauche',lb_DEF_C:'défenseur central',lb_DEF_R:'latéral droit',lb_MID_L:'milieu gauche',lb_MID_C:'milieu central',lb_MID_R:'milieu droit',lb_ATT_L:'ailier gauche',lb_ATT_C:'attaquant',lb_ATT_R:'ailier droit',
   gkHint:'Touchez 🧤 à côté d’un joueur pour le sélectionner comme gardien : il reçoit un maillot de gardien et commence dans le but.',shirtGk:'Maillot de gardien',gkName:'gardien',
   prepH:'Sélection',prepHint:'Touchez les joueurs sélectionnés pour ce match. Chacun reçoit un maillot à sa taille, avec le même numéro que la dernière fois si possible.',
   prepNoShirts:'Ajoutez les maillots du club (numéro et taille) dans l’onglet Équipe et l’app distribue les numéros pour vous.',selN:'<b>{n}</b> sélectionnés',shirtsN:'{n} maillots',noShirt:'pas de maillot',
@@ -1592,25 +1601,78 @@ function updateLive(){
 }
 
 /* ---------- share ---------- */
+/* ---------- match report (WhatsApp) ----------
+   Written for the coach: score and goals, the squad (starting / bench) with clear positions,
+   substitutions in time order, playing time per player and the notes (gear, late, cards, injuries). */
+const slotSide=s=>s.n<=1?'C':s.i===0?'L':s.i===s.n-1?'R':'C';
+function slotLabel(m,slot,r){if(slot==='G')return t('lb_GK');const s=slot&&slotsOf(m).find(x=>x.id===slot);if(!s)return r?t('r_'+r):'';return t('lb_'+s.r+'_'+slotSide(s));}
+function posTimes(m,id){const o={},g=gn(m);m.stints.forEach(st=>{if(st.pid!==id)return;const lb=slotLabel(m,st.pos,st.r);if(!lb)return;o[lb]=(o[lb]||0)+((st.e==null?g:st.e)-st.s);});return Object.entries(o).filter(x=>x[1]>=1000).sort((a,b)=>b[1]-a[1]);}
+function subEvents(m){
+  const g=gn(m),starts={},ends={},ps=m.periodStarts||[0];
+  m.stints.forEach(st=>{(starts[st.s]=starts[st.s]||[]).push(st);if(st.e!=null&&st.e<g)(ends[st.e]=ends[st.e]||[]).push(st);});
+  const raw=[...new Set([...Object.keys(starts),...Object.keys(ends)].map(Number))].filter(x=>x>0).sort((a,b)=>a-b);
+  // taps a few seconds apart (an injury and its replacement) belong to one change; never merge across a period start
+  const groups=[];raw.forEach(x=>{const gr=groups[groups.length-1];if(gr&&x-gr[0]<=5000&&!ps.some(v=>v>gr[0]&&v<=x))gr.push(x);else groups.push([x]);});
+  return groups.map(gr=>{
+    const x=ps.find(v=>gr.includes(v))!=null?ps.find(v=>gr.includes(v)):gr[0];
+    const S=[].concat(...gr.map(v=>starts[v]||[])),E=[].concat(...gr.map(v=>ends[v]||[])),sI=new Set(S.map(s=>s.pid)),eI=new Set(E.map(s=>s.pid));
+    const ins=S.filter(s=>!eI.has(s.pid)),outs=E.filter(s=>!sI.has(s.pid));
+    const moved=S.filter(s=>{const o=E.find(e=>e.pid===s.pid);return o&&o.pos&&s.pos&&o.pos!==s.pos;});
+    const left=outs.slice(),pairs=[];
+    ins.forEach(i=>{let k=left.findIndex(o=>o.pos&&o.pos===i.pos);if(k<0&&left.length&&ins.length===1)k=0;pairs.push([i,k>=0?left.splice(k,1)[0]:null]);});
+    left.forEach(o=>pairs.push([null,o]));
+    let per=1;ps.forEach((v,i)=>{if(v<=x)per=i+1;});
+    return{g:x,boundary:ps.includes(x),per,pairs,moved:moved.filter(s=>!ins.includes(s))};
+  }).filter(ev=>ev.pairs.length||ev.moved.length);
+}
 function summaryText(m,players){
-  const all=players.slice().sort(byName);
-  const rel=p=>stOf(m,p.id)!=='out'||played(m,p.id)>0||(m.left&&m.left[p.id]);
-  const out=[];
-  out.push(scoreLine(m)+(m.date?' ('+fmtDate(m.date)+')':''));
+  const nm=id=>shortIn(players,id),pl=id=>players.find(x=>x.id===id);
+  const tag=id=>{const p=pl(id);return(p&&p.num?'#'+p.num+' ':'')+nm(id);};
+  const st=setOf(m),N=Nof(m),fo=formOf(m),out=[];
+  out.push('*'+scoreLine(m)+'*');
+  out.push([m.date?fmtDate(m.date):'',st.periods+' × '+st.periodMin+' min',t('vsN',{n:N}),fo].filter(Boolean).join(' · '));
   const us=m.goals.filter(x=>x.side==='us').sort((a,b)=>a.g-b.g);
-  if(us.length)out.push(t('goalsLine')+us.map(x=>(x.pid?shortIn(players,x.pid):'?')+' '+minute(x.g)+(x.a?' ('+t('assistTxt',{x:shortIn(players,x.a)})+')':'')).join(', '));
-  const cs=(m.cards||[]).filter(c=>!c.second).sort((a,b)=>a.g-b.g);if(cs.length)out.push(t('cardsLine')+cs.map(c=>(c.c==='Y'?'🟨 ':'🟥 ')+shortIn(players,c.pid)+' '+minute(c.g)).join(', '));
-  if(m.captain&&Nof(m)>=11)out.push(t('capLine')+shortIn(players,m.captain));
-  out.push('');
-  out.push(m.finished?t('ptFull',{t:fmt(gn(m))}):t('ptAfter',{p:m.period,t:fmt(pe(m))}));
-  all.filter(rel).forEach(p=>{
-    const per=[];for(let i=1;i<=setOf(m).periods;i++){const v=played(m,p.id,i);if(v)per.push('P'+i+' '+fmt(v));}
-    const st=statusText(m,p.id);
-    const rm=roleMs(m,p.id),pos=ROLES.filter(r=>rm[r]>=30000).map(r=>t('rs_'+r)+' '+Math.round(rm[r]/60000)+"'");
-    out.push((p.num?'#'+p.num+' ':'')+p.name+': '+fmt(played(m,p.id))+(per.length?' ('+per.join(', ')+')':'')+(pos.length?' · '+pos.join(', '):'')+(st?' – '+st:''));
+  if(us.length){out.push('','*'+t('rpGoals')+'*');us.forEach(x=>out.push(minute(x.g)+' '+(x.pid?nm(x.pid):'?')+(x.a?' ('+t('assistTxt',{x:nm(x.a)})+')':'')));}
+  // squad: who started, who began on the bench
+  const order=slotsOf(m).map(s=>s.id);
+  const startSt=m.started?m.stints.filter(s=>s.s===0):m.onPitch.map(id=>({pid:id,pos:m.pos[id],r:roleOf(m,m.pos[id])}));
+  const starters=startSt.slice().sort((a,b)=>order.indexOf(a.pos)-order.indexOf(b.pos));
+  const sIds=starters.map(s=>s.pid);
+  const squad=players.filter(p=>stOf(m,p.id)!=='out'||m.stints.some(s=>s.pid===p.id)||(m.left&&m.left[p.id]));
+  const bench=squad.filter(p=>!sIds.includes(p.id)).sort(byName);
+  out.push('','*'+t('rpSquad',{n:squad.length})+'*',t('rpStart')+':');
+  starters.forEach(s=>{const lb=slotLabel(m,s.pos,s.r);out.push('• '+tag(s.pid)+(lb?' – '+lb:'')+(m.captain===s.pid&&N>=11?' ©':''));});
+  if(bench.length){out.push(t('rpBench')+':');bench.forEach(p=>out.push('• '+tag(p.id)+(m.captain===p.id&&N>=11?' ©':'')));}
+  // substitutions
+  if(m.started){
+    const evs=subEvents(m);out.push('','*'+t('rpSubs')+'*');
+    if(!evs.length)out.push(t('rpNoSubs'));
+    let lastP=0;
+    const why=(id,x)=>{const o=(m.offLog||[]).find(e=>e.pid===id&&Math.abs(e.g-x)<=5000);if(o)return o.why==='inj'?' – 🤕 '+t('injShort'):' – 🚫 '+t('punShort');
+      if((m.cards||[]).some(c=>c.pid===id&&c.c==='R'&&Math.abs(c.g-x)<=5000))return ' – 🟥';const l=m.left&&m.left[id];if(l&&Math.abs(l.g-x)<=5000)return ' – '+t('rpLeft');return '';};
+    evs.forEach(ev=>{
+      if(ev.boundary&&ev.per!==lastP){out.push(t('rpPeriod',{p:ev.per})+':');lastP=ev.per;}
+      const mm=ev.boundary?'':minute(ev.g);
+      ev.pairs.forEach(([i,o])=>{const pos=i?slotLabel(m,i.pos,i.r):'';
+        const line=i&&o?t('rpSub',{m:mm,in:nm(i.pid),out:nm(o.pid)}):i?t('rpIn',{m:mm,in:nm(i.pid)}):t('rpOut',{m:mm,out:nm(o.pid)});
+        out.push((ev.boundary?'• ':'')+line.trim()+(pos?' ('+pos+')':'')+(o?why(o.pid,ev.g):''));});
+      ev.moved.forEach(s=>out.push((ev.boundary?'• ':'')+t('rpMove',{m:mm,x:nm(s.pid),pos:slotLabel(m,s.pos,s.r)}).trim()));
+    });
+  }
+  // playing time
+  out.push('','*'+(m.finished?t('ptFull',{t:fmt(gn(m))}):t('ptAfter',{p:m.period,t:fmt(pe(m))}))+'*');
+  squad.slice().sort(byName).forEach(p=>{
+    const pt=posTimes(m,p.id),tot=played(m,p.id);
+    out.push(tag(p.id)+' – '+fmt(tot)+(pt.length===1?' · '+pt[0][0]:pt.length?' · '+pt.map(([k,v])=>k+' '+fmt(v)).join(', '):''));
   });
-  const np=all.filter(p=>!rel(p));
-  if(np.length)out.push('',t('notPlayingLine')+np.map(p=>p.name).join(', '));
+  // notes
+  const notes=[];
+  const kit=squad.filter(p=>kitOf(m,p.id));if(kit.length)notes.push('👟 '+t('kitNot')+': '+kit.map(p=>{const k=kitOf(m,p.id);return nm(p.id)+(k.miss.length?' ('+k.miss.map(c=>t('kit_'+c)).join(', ')+')':'')+(k.fixed?' – '+t('kitFixed',{p:k.fixed.p,t:fmt(k.fixed.pt)}):'');}).join(', '));
+  const td=squad.filter(p=>isTardy(m,p.id)&&!(m.arrived&&m.arrived[p.id]));if(td.length)notes.push('⏰ '+t('tardyTxt')+': '+td.map(p=>nm(p.id)).join(', '));
+  const la=squad.filter(p=>m.arrived&&m.arrived[p.id]);if(la.length)notes.push('⏱ '+t('rpLate')+': '+la.map(p=>{const a=m.arrived[p.id];return nm(p.id)+(a&&a.g!=null?' ('+t('rpFrom',{m:minute(a.g)})+')':'');}).join(', '));
+  const cs=(m.cards||[]).filter(c=>!c.second).sort((a,b)=>a.g-b.g);if(cs.length)notes.push(cs.map(c=>(c.c==='Y'?'🟨 ':'🟥 ')+nm(c.pid)+' '+minute(c.g)).join(', '));
+  if(m.captain&&N>=11)notes.push('© '+t('capLine')+nm(m.captain));
+  if(notes.length){out.push('','*'+t('rpNotes')+'*');notes.forEach(n=>out.push(n));}
   return out.join('\n');
 }
 /* ---------- share a team setup with another delegate (copy/paste through WhatsApp) ----------

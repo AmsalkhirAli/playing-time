@@ -1,5 +1,5 @@
 // Bump this version whenever you change index.html, so phones pick up the update.
-const CACHE = 'playing-time-v23';
+const CACHE = 'playing-time-v24';
 const FONTS = 'playing-time-fonts';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icon-maskable-512.png'];
 
