@@ -1,16 +1,29 @@
 {
-  "name": "Playing Time",
-  "short_name": "Playing Time",
-  "description": "Track and fairly share playing time in youth soccer matches.",
+  "name": "Team Delegate",
+  "short_name": "Team Delegate",
+  "description": "The youth football delegate's app: selection, shirts, game day, fair playing time and stats.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f4d32",
-  "theme_color": "#0f4d32",
+  "background_color": "#13294b",
+  "theme_color": "#13294b",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

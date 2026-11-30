@@ -1,4 +1,4 @@
-# Playing Time
+# Team Delegate (formerly Playing Time)
 
 A small offline web app (PWA) to track and fairly share playing time during youth soccer matches.
 

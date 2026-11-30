@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Team Delegate: a delegate's clipboard with a pitch on it and a check mark -->
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#1d3a66"/>
+      <stop offset="1" stop-color="#13294b"/>
+    </radialGradient>
+    <clipPath id="pitch"><rect x="150" y="150" width="212" height="258" rx="14"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <g id="mark">
+    <!-- board -->
+    <rect x="126" y="104" width="260" height="330" rx="32" fill="#f5f7fb"/>
+    <!-- pitch with mowing stripes -->
+    <g clip-path="url(#pitch)">
+      <rect x="150" y="150" width="212" height="258" fill="#1f7148"/>
+      <rect x="150" y="150" width="212" height="32" fill="#1b6641"/>
+      <rect x="150" y="214" width="212" height="32" fill="#1b6641"/>
+      <rect x="150" y="278" width="212" height="32" fill="#1b6641"/>
+      <rect x="150" y="342" width="212" height="32" fill="#1b6641"/>
+    </g>
+    <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" opacity=".95">
+      <rect x="166" y="166" width="180" height="226" rx="3"/>
+      <line x1="166" y1="279" x2="346" y2="279"/>
+      <circle cx="256" cy="279" r="30"/>
+      <rect x="216" y="166" width="80" height="34"/>
+      <rect x="216" y="358" width="80" height="34"/>
+    </g>
+    <circle cx="256" cy="279" r="5" fill="#ffffff"/>
+    <!-- clip -->
+    <rect x="194" y="80" width="124" height="52" rx="16" fill="#f5b400"/>
+    <circle cx="256" cy="97" r="9" fill="#13294b"/>
+    <!-- check badge -->
+    <circle cx="364" cy="394" r="50" fill="#f5b400" stroke="#13294b" stroke-width="10"/>
+    <path d="M340 395 l17 17 l31 -34" fill="none" stroke="#13294b" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

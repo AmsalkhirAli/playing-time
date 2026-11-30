@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Playing Time</title>
-<meta name="theme-color" content="#0f4d32">
+<title>Team Delegate</title>
+<meta name="theme-color" content="#13294b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Playing Time">
+<meta name="apple-mobile-web-app-title" content="Team Delegate">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -17,10 +17,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#eef2ee; --surface:#ffffff; --surface2:#e3e9e3; --ink:#152019; --muted:#5e6b62; --line:#d3dbd4;
-  --turf:#0f4d32; --turf2:#0b3b26; --chalk:#f4f7f3; --amber:#f2b632;
-  --on:#25865a; --on-soft:#dcefe4; --bench:#a8741c; --bench-soft:#f6ead2;
-  --sel:#2563eb; --danger:#b23a2b; --ok:#25865a;
+  --bg:#f3f5f9; --surface:#ffffff; --surface2:#e8ecf3; --ink:#0f1a2b; --muted:#56627a; --line:#d4dbe6;
+  --brand:#13294b; --brand2:#0c1d38; --pitch:#1f7148; --pitch2:#1b6641; --turf:#1f7148; --turf2:#1b6641; --chalk:#f5f7fb; --amber:#f5b400;
+  --on:#1f8a5b; --on-soft:#dff2e8; --bench:#b7791f; --bench-soft:#f8ecd6;
+  --sel:#2b6cdf; --danger:#c0392b; --ok:#1f8a5b;
   color-scheme:light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -28,31 +28,31 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0e1511; --surface:#17211b; --surface2:#1f2b24; --ink:#e7eee9; --muted:#97a69c; --line:#2b3a31;
-    --turf:#0a3322; --turf2:#072618; --chalk:#eef3ef; --amber:#f5c04a;
-    --on:#46b37f; --on-soft:#173426; --bench:#e0a43c; --bench-soft:#33281a;
-    --sel:#6b9bff; --danger:#ef7564; --ok:#46b37f;
+    --bg:#0a1120; --surface:#121b2d; --surface2:#1a2538; --ink:#e9eef6; --muted:#9ba8bd; --line:#26334a;
+    --brand:#0d1a33; --brand2:#08132a; --pitch:#1a603d; --pitch2:#175637; --turf:#1a603d; --turf2:#175637; --chalk:#eef2f8; --amber:#f7c235;
+    --on:#4cc08a; --on-soft:#143327; --bench:#e5ab47; --bench-soft:#2f2617;
+    --sel:#79a6ff; --danger:#f0806f; --ok:#4cc08a;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0e1511; --surface:#17211b; --surface2:#1f2b24; --ink:#e7eee9; --muted:#97a69c; --line:#2b3a31;
-  --turf:#0a3322; --turf2:#072618; --chalk:#eef3ef; --amber:#f5c04a;
-  --on:#46b37f; --on-soft:#173426; --bench:#e0a43c; --bench-soft:#33281a;
-  --sel:#6b9bff; --danger:#ef7564; --ok:#46b37f;
+  --bg:#0a1120; --surface:#121b2d; --surface2:#1a2538; --ink:#e9eef6; --muted:#9ba8bd; --line:#26334a;
+  --brand:#0d1a33; --brand2:#08132a; --pitch:#1a603d; --pitch2:#175637; --turf:#1a603d; --turf2:#175637; --chalk:#eef2f8; --amber:#f7c235;
+  --on:#4cc08a; --on-soft:#143327; --bench:#e5ab47; --bench-soft:#2f2617;
+  --sel:#79a6ff; --danger:#f0806f; --ok:#4cc08a;
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--turf)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--brand)}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
 .cond{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif}
 
 /* Scoreboard header */
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--turf);color:var(--chalk);
-  background-image:repeating-linear-gradient(90deg,transparent 0 48px,rgba(255,255,255,.035) 48px 96px)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--brand);color:var(--chalk);
+  background-image:linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,.08))}
 .hd{max-width:960px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:10px 16px 4px}
 .per{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:30px;font-weight:700;line-height:1}
 .per small{font-size:17px;font-weight:500;opacity:.7;margin-left:3px}
@@ -72,7 +72,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 .btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:11px 14px;font-weight:600;min-height:46px}
 header .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:var(--chalk)}
 header .btn.primary{background:var(--amber);border-color:var(--amber);color:#1d1606}
-.btn.primary{background:var(--turf);border-color:var(--turf);color:#fff}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
 .btn.danger{color:var(--danger)}
 .btn:disabled{opacity:.4;cursor:default}
 
@@ -84,15 +84,15 @@ h3 span{font-family:"Barlow",sans-serif;font-size:14px;font-weight:500;color:var
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
 .hint{color:var(--muted);font-size:14px;margin:8px 0 0}
 .row2{display:flex;gap:8px;flex-wrap:wrap}
-.pitch{position:relative;background:var(--turf);border:2px solid rgba(255,255,255,.3);border-radius:14px;padding:12px 6px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.pitch{position:relative;background:var(--pitch);background-image:repeating-linear-gradient(180deg,transparent 0 34px,rgba(0,0,0,.07) 34px 68px);border:2px solid rgba(255,255,255,.3);border-radius:14px;padding:12px 6px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
 .pitch .mid{position:absolute;left:0;right:0;top:50%;border-top:2px solid rgba(255,255,255,.18);pointer-events:none}
 .pitch .mid::after{content:"";position:absolute;left:50%;top:-38px;width:72px;height:72px;margin-left:-36px;border:2px solid rgba(255,255,255,.18);border-radius:50%}
 .pitch .pl{position:relative;display:flex;justify-content:space-around;gap:4px}
-.ps{flex:1 1 0;max-width:92px;min-width:0;min-height:78px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 3px;border-radius:12px;border:2px solid transparent;background:rgba(255,255,255,.95);color:#14231b;font:inherit}
-.ps .pn{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:17px;width:28px;height:28px;border-radius:50%;background:var(--turf);color:#fff;display:grid;place-items:center}
+.ps{flex:1 1 0;max-width:92px;min-width:0;min-height:78px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 3px;border-radius:12px;border:2px solid transparent;background:rgba(255,255,255,.96);color:#0f1a2b;font:inherit}
+.ps .pn{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:17px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center}
 .ps .nm{flex:none;max-width:100%;font-size:13px;font-weight:600;line-height:1.15}
-.ps .pt{font-size:12px;font-variant-numeric:tabular-nums;color:#4b5a51}
-.ps .bar{width:82%;height:4px;background:#dfe7e2}
+.ps .pt{font-size:12px;font-variant-numeric:tabular-nums;color:#4a5568}
+.ps .bar{width:82%;height:4px;background:#e2e8f0}
 .ps.sel{border-color:var(--amber);box-shadow:0 0 0 3px var(--sel)}
 .ps.empty{background:rgba(255,255,255,.06);border:2px dashed rgba(255,255,255,.55);color:#fff;justify-content:center}
 .ps.empty .pn{background:none;font-size:26px}
@@ -100,7 +100,7 @@ h3 span{font-family:"Barlow",sans-serif;font-size:14px;font-weight:500;color:var
 .ps .pr{font-size:12px;opacity:.85}
 .forms{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
 .forms button{font:inherit;font-weight:600;padding:7px 12px;min-height:38px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
-.forms button.act{background:var(--turf);border-color:var(--turf);color:#fff}
+.forms button.act{background:var(--brand);border-color:var(--brand);color:#fff}
 .bench{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
 .bc{display:flex;align-items:center;gap:8px;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--bench);border-radius:10px;padding:7px 9px;min-height:52px;min-width:0}
 .bc .bx{display:flex;flex-direction:column;min-width:0;flex:1}.bc .bx .nm{flex:none}
@@ -150,6 +150,11 @@ h3 span{font-family:"Barlow",sans-serif;font-size:14px;font-weight:500;color:var
 .r-GK{background:#d39b14!important}.r-DEF{background:#2f6fca!important}.r-MID{background:var(--on)!important}.r-ATT{background:#d0573a!important}.row2 .btn{flex:1 1 140px}
 .empty{text-align:center;color:var(--muted);padding:40px 16px}
 
+:root[data-theme="dark"] .btn.primary,:root[data-theme="dark"] .seg button.act,:root[data-theme="dark"] .forms button.act,:root[data-theme="dark"] .poschips .chip.on{background:#2b4f86;border-color:#2b4f86}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary,:root:not([data-theme="light"]) .seg button.act,:root:not([data-theme="light"]) .forms button.act,:root:not([data-theme="light"]) .poschips .chip.on{background:#2b4f86;border-color:#2b4f86}}
+header .btn.primary{background:var(--amber)!important;border-color:var(--amber)!important;color:#1d1606!important}
+.brandhd{display:flex;align-items:center;gap:14px;margin:4px 0 14px}.brandhd img{width:56px;height:56px;border-radius:14px}
+.brandhd b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:26px;line-height:1}.brandhd small{color:var(--muted)}
 .tabs .tabset{flex:0 0 52px;font-size:20px}
 .roster2{list-style:none;margin:0;padding:0}
 .roster2 .pl{border-bottom:1px solid var(--line)}
@@ -161,7 +166,7 @@ h3 span{font-family:"Barlow",sans-serif;font-size:14px;font-weight:500;color:var
 .pgrid{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
 .poschips{display:flex;flex-wrap:wrap;gap:6px}
 .poschips .chip{border:1px solid var(--line);font:inherit;font-size:13px;color:var(--ink);padding:6px 10px}
-.poschips .chip.on{background:var(--turf);border-color:var(--turf);color:#fff}
+.poschips .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .pled .btn.danger{align-self:flex-start;margin-top:6px}
 .fold>summary{list-style:none;cursor:pointer}.fold>summary::-webkit-details-marker{display:none}
 .fold>summary h2{display:flex;align-items:baseline;gap:8px;margin:0}.fold>summary h2::after{content:'›';margin-left:auto;color:var(--muted)}
@@ -234,7 +239,7 @@ details textarea{margin:8px 0}
 .roster li:last-child{border-bottom:0}
 .roster li.off .nm{opacity:.45;text-decoration:line-through}
 .chip{display:inline-flex;align-items:center;gap:5px;font-size:14px;padding:6px 9px;border-radius:999px;background:var(--surface2);white-space:nowrap;cursor:pointer}
-.chip input{margin:0;accent-color:var(--turf)}
+.chip input{margin:0;accent-color:var(--brand)}
 .x{border:0;background:none;color:var(--muted);font-size:22px;width:36px;height:36px;border-radius:8px}
 
 /* Stats */
@@ -318,7 +323,7 @@ label.lbl{display:block;font-size:14px;color:var(--muted);margin:0 0 4px}
 .tabs button{font-size:15px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--surface);border-radius:10px;font-weight:600;padding:8px 10px}
-.seg button.act{background:var(--turf);border-color:var(--turf);color:#fff}
+.seg button.act{background:var(--brand);border-color:var(--brand);color:#fff}
 .toast.upd{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px}
 .toast.upd[hidden]{display:none}
 </style>
@@ -394,6 +399,11 @@ en:{
   whoAssist:'Who gave the assist?',noAssist:'No assist / don’t know',assistTxt:'assist {x}',capBtn:'Captain',capOff:'Not captain',capLine:'Captain: ',log_cap:'© {x} is captain',capHint:'11v11: tap a player and choose © Captain.',
   offBtn:'Injury / punishment',offQ:'Why does {x} leave the pitch?',offInj:'🤕 Injured (can come back)',offPun:'🚫 Punishment (can come back)',log_offInj:'🤕 {x} off injured',log_offPun:'🚫 {x} off as a punishment',injShort:'injured',punShort:'punishment',
   whoIn:'Who comes on for {x}?',laterBtn:'Later',
+  shareTeam:'Share team',importTeam:'Import a shared team',importTeamPh:'Paste the WhatsApp message here',importTeamBtn:'Import',
+  shareTeamMsg:'Team Delegate – team “{x}” ({n} players, {s} shirts).\nOther delegate: copy this whole message, then in the app go to Team → “{imp}” and paste it.',
+  importTeamBad:'No team found in this text.',importTeamNew:'Team “{x}” added ({n} players).',importTeamUpd:'Team “{x}” updated.',
+  importTeamUpdQ:'You already have “{x}”. Update players, shirts and format with the shared version? Your games and history stay.',updateBtn:'Update',
+  shareTeamHint:'More delegates for one team? Share the team (players, sizes, positions, shirts, format) by WhatsApp. Each phone keeps its own games.',
   gkHint:'Tap 🧤 next to a player to select him as keeper: he gets a keeper shirt and starts in goal.',shirtGk:'Keeper shirt',gkName:'keeper',
   prepH:'Selection',prepHint:'Tap the players selected for this game. Each one gets a shirt in his size, with the same number as before when possible.',
   prepNoShirts:'Add the club shirts (number and size) in the Team tab and the app hands out the numbers for you.',selN:'<b>{n}</b> selected',shirtsN:'{n} shirts',noShirt:'no shirt',
@@ -414,7 +424,7 @@ en:{
   backup:'Backup',exportBtn:'Export backup',importBtn:'Import backup',lastBackup:'Last backup: {d}.',noBackup:'No backup yet.',
   backupHint:'All data stays on this phone. Export a backup now and then (save it to Files or Drive, or send it to another delegate). Import it on a new phone to get everything back.',
   storeSafe:'This phone keeps the data safe.',storeRisk:'Tip: add the app to your home screen so the phone doesn’t clear the data.',
-  exported:'Backup saved',importQ:'Replace all data on this phone with the backup from {d} ({n} players, {g} games)? This can’t be undone.',importOk:'Backup loaded',importBad:'This file isn’t a Playing Time backup.',replaceBtn:'Replace',
+  exported:'Backup saved',importQ:'Replace all data on this phone with the backup from {d} ({n} players, {g} games)? This can’t be undone.',importOk:'Backup loaded',importBad:'This file isn’t a Team Delegate backup.',replaceBtn:'Replace',
   kickoff:'Kick-off',startP:'Start P{p}',pause:'Pause',resume:'Resume',extra:'Play extra time',fulltime:'Full time',endP:'End P{p}',endMatch:'End match',
   undo:'↶ Undo',undoAria:'Undo last change',
   st_live:'Live',st_timeup:'Time up',st_break:'Break',st_paused:'Paused',st_ready:'Ready',st_selecting:'Selecting',st_nogame:'No game',
@@ -493,6 +503,11 @@ nl:{
   whoAssist:'Wie gaf de assist?',noAssist:'Geen assist / weet niet',assistTxt:'assist {x}',capBtn:'Kapitein',capOff:'Geen kapitein',capLine:'Kapitein: ',log_cap:'© {x} is kapitein',capHint:'11v11: tik op een speler en kies © Kapitein.',
   offBtn:'Blessure / straf',offQ:'Waarom gaat {x} van het veld?',offInj:'🤕 Geblesseerd (kan terugkomen)',offPun:'🚫 Straf (kan terugkomen)',log_offInj:'🤕 {x} geblesseerd naar de kant',log_offPun:'🚫 {x} naar de kant als straf',injShort:'geblesseerd',punShort:'straf',
   whoIn:'Wie komt erin voor {x}?',laterBtn:'Later',
+  shareTeam:'Team delen',importTeam:'Gedeeld team importeren',importTeamPh:'Plak hier het WhatsApp-bericht',importTeamBtn:'Importeren',
+  shareTeamMsg:'Team Delegate – team “{x}” ({n} spelers, {s} truitjes).\nAndere afgevaardigde: kopieer dit hele bericht en plak het in de app bij Team → “{imp}”.',
+  importTeamBad:'Geen team gevonden in deze tekst.',importTeamNew:'Team “{x}” toegevoegd ({n} spelers).',importTeamUpd:'Team “{x}” bijgewerkt.',
+  importTeamUpdQ:'Je hebt “{x}” al. Spelers, truitjes en formaat bijwerken met de gedeelde versie? Je wedstrijden en historiek blijven.',updateBtn:'Bijwerken',
+  shareTeamHint:'Meerdere afgevaardigden voor één team? Deel het team (spelers, maten, posities, truitjes, formaat) via WhatsApp. Elke telefoon houdt zijn eigen wedstrijden.',
   gkHint:'Tik op 🧤 naast een speler om hem als keeper te selecteren: hij krijgt een keepertruitje en start in doel.',shirtGk:'Keepertruitje',gkName:'keeper',
   prepH:'Selectie',prepHint:'Tik op de spelers die geselecteerd zijn voor deze wedstrijd. Elke speler krijgt een truitje in zijn maat, met hetzelfde nummer als vorige keer als dat kan.',
   prepNoShirts:'Voeg de clubtruitjes (nummer en maat) toe in het tabblad Team, dan deelt de app de nummers voor je uit.',selN:'<b>{n}</b> geselecteerd',shirtsN:'{n} truitjes',noShirt:'geen truitje',
@@ -513,7 +528,7 @@ nl:{
   backup:'Back-up',exportBtn:'Back-up exporteren',importBtn:'Back-up importeren',lastBackup:'Laatste back-up: {d}.',noBackup:'Nog geen back-up.',
   backupHint:'Alle gegevens blijven op deze telefoon. Maak af en toe een back-up (bewaar ze in Bestanden of Drive, of stuur ze naar een andere afgevaardigde). Importeer ze op een nieuwe telefoon om alles terug te krijgen.',
   storeSafe:'Deze telefoon bewaart de gegevens veilig.',storeRisk:'Tip: zet de app op je beginscherm, zodat de telefoon de gegevens niet wist.',
-  exported:'Back-up bewaard',importQ:'Alle gegevens op deze telefoon vervangen door de back-up van {d} ({n} spelers, {g} wedstrijden)? Dit kan niet ongedaan worden.',importOk:'Back-up geladen',importBad:'Dit bestand is geen Playing Time-back-up.',replaceBtn:'Vervangen',
+  exported:'Back-up bewaard',importQ:'Alle gegevens op deze telefoon vervangen door de back-up van {d} ({n} spelers, {g} wedstrijden)? Dit kan niet ongedaan worden.',importOk:'Back-up geladen',importBad:'Dit bestand is geen Team Delegate-back-up.',replaceBtn:'Vervangen',
   kickoff:'Aftrap',startP:'Start P{p}',pause:'Pauze',resume:'Hervatten',extra:'Verder spelen',fulltime:'Einde',endP:'Einde P{p}',endMatch:'Einde match',
   undo:'↶ Terug',undoAria:'Laatste wijziging ongedaan maken',
   st_live:'Bezig',st_timeup:'Tijd om',st_break:'Rust',st_paused:'Gepauzeerd',st_ready:'Klaar',st_selecting:'Selectie',st_nogame:'Geen match',
@@ -592,6 +607,11 @@ fr:{
   whoAssist:'Qui a fait la passe décisive ?',noAssist:'Pas de passe / je ne sais pas',assistTxt:'passe {x}',capBtn:'Capitaine',capOff:'Plus capitaine',capLine:'Capitaine : ',log_cap:'© {x} est capitaine',capHint:'11v11 : touchez un joueur et choisissez © Capitaine.',
   offBtn:'Blessure / sanction',offQ:'Pourquoi {x} quitte-t-il le terrain ?',offInj:'🤕 Blessé (peut revenir)',offPun:'🚫 Sanction (peut revenir)',log_offInj:'🤕 {x} sort blessé',log_offPun:'🚫 {x} sort pour sanction',injShort:'blessé',punShort:'sanction',
   whoIn:'Qui entre pour {x} ?',laterBtn:'Plus tard',
+  shareTeam:'Partager l’équipe',importTeam:'Importer une équipe partagée',importTeamPh:'Collez ici le message WhatsApp',importTeamBtn:'Importer',
+  shareTeamMsg:'Team Delegate – équipe « {x} » ({n} joueurs, {s} maillots).\nAutre délégué : copiez tout ce message, puis dans l’app allez dans Équipe → « {imp} » et collez-le.',
+  importTeamBad:'Aucune équipe trouvée dans ce texte.',importTeamNew:'Équipe « {x} » ajoutée ({n} joueurs).',importTeamUpd:'Équipe « {x} » mise à jour.',
+  importTeamUpdQ:'Vous avez déjà « {x} ». Mettre à jour joueurs, maillots et format avec la version partagée ? Vos matchs et l’historique restent.',updateBtn:'Mettre à jour',
+  shareTeamHint:'Plusieurs délégués pour une équipe ? Partagez l’équipe (joueurs, tailles, postes, maillots, format) par WhatsApp. Chaque téléphone garde ses propres matchs.',
   gkHint:'Touchez 🧤 à côté d’un joueur pour le sélectionner comme gardien : il reçoit un maillot de gardien et commence dans le but.',shirtGk:'Maillot de gardien',gkName:'gardien',
   prepH:'Sélection',prepHint:'Touchez les joueurs sélectionnés pour ce match. Chacun reçoit un maillot à sa taille, avec le même numéro que la dernière fois si possible.',
   prepNoShirts:'Ajoutez les maillots du club (numéro et taille) dans l’onglet Équipe et l’app distribue les numéros pour vous.',selN:'<b>{n}</b> sélectionnés',shirtsN:'{n} maillots',noShirt:'pas de maillot',
@@ -612,7 +632,7 @@ fr:{
   backup:'Sauvegarde',exportBtn:'Exporter la sauvegarde',importBtn:'Importer une sauvegarde',lastBackup:'Dernière sauvegarde : {d}.',noBackup:'Pas encore de sauvegarde.',
   backupHint:'Toutes les données restent sur ce téléphone. Exportez une sauvegarde de temps en temps (dans Fichiers ou Drive, ou envoyez-la à un autre délégué). Importez-la sur un nouveau téléphone pour tout récupérer.',
   storeSafe:'Ce téléphone conserve les données en sécurité.',storeRisk:'Astuce : ajoutez l’app à l’écran d’accueil pour que le téléphone n’efface pas les données.',
-  exported:'Sauvegarde enregistrée',importQ:'Remplacer toutes les données de ce téléphone par la sauvegarde du {d} ({n} joueurs, {g} matchs) ? C’est irréversible.',importOk:'Sauvegarde chargée',importBad:'Ce fichier n’est pas une sauvegarde Playing Time.',replaceBtn:'Remplacer',
+  exported:'Sauvegarde enregistrée',importQ:'Remplacer toutes les données de ce téléphone par la sauvegarde du {d} ({n} joueurs, {g} matchs) ? C’est irréversible.',importOk:'Sauvegarde chargée',importBad:'Ce fichier n’est pas une sauvegarde Team Delegate.',replaceBtn:'Remplacer',
   kickoff:'Coup d’envoi',startP:'Début P{p}',pause:'Pause',resume:'Reprendre',extra:'Prolonger',fulltime:'Fin du match',endP:'Fin P{p}',endMatch:'Fin du match',
   undo:'↶ Défaire',undoAria:'Annuler la dernière modification',
   st_live:'En cours',st_timeup:'Temps écoulé',st_break:'Pause',st_paused:'En pause',st_ready:'Prêt',st_selecting:'Sélection',st_nogame:'Pas de match',
@@ -1259,6 +1279,9 @@ function renderTeam(){
     <div class="row2">${all.length>1?`<select id="selTeam" class="szsel big teamsel" aria-label="${t('myTeams')}">${all.map(x=>`<option value="${x.id}" ${x.id===tm.id?'selected':''}>${esc(tName(x))}</option>`).join('')}</select>`:''}<button class="btn" data-act="newteam">+ ${t('newTeam')}</button></div>
     <label class="lbl" for="inTeam" style="margin-top:10px">${t('teamName')}</label>
     <input type="text" id="inTeam" value="${esc(tm.name)}" placeholder="${esc(t('teamPh'))}" maxlength="40">
+    <div class="row2" style="margin-top:12px">${n?`<button class="btn" data-act="shareteam">📤 ${t('shareTeam')}</button>`:''}</div>
+    <details ${n?'':'open'}><summary>📥 ${t('importTeam')}</summary><textarea id="inTeamCode" rows="4" placeholder="${esc(t('importTeamPh'))}"></textarea><button class="btn" data-act="importteam">${t('importTeamBtn')}</button></details>
+    <p class="hint">${t('shareTeamHint')}</p>
     ${S.teams.length?`<button class="linkbtn" data-act="delteam" style="color:var(--danger);margin-top:8px">${t('delTeam')}</button>`:''}</div>
   <div class="panel"><h2>${t('playersN',{n})}</h2>
     ${n?`<ul class="roster2">${tm.players.slice().sort(byName).map(prow).join('')}</ul><p class="hint">${t('editHint')}</p>`:`<p class="hint">${t('noPlayers')}</p>`}
@@ -1279,7 +1302,7 @@ function renderTeam(){
 }
 function renderSettings(){
   $('#tab-settings').innerHTML=`
-  <h2>${t('settingsH')}</h2>
+  <div class="brandhd"><img src="icon-192.png" alt=""><div><b>Team Delegate</b><small>${t('settingsH')}</small></div></div>
   <div class="panel"><h2>${t('language')}</h2>
     <div class="seg" role="group" aria-label="${t('language')}">${Object.keys(L).map(k=>`<button class="${S.lang===k?'act':''}" data-lang="${k}" aria-pressed="${S.lang===k}">${LANGNAME[k]}</button>`).join('')}</div></div>
   <div class="panel"><h2>${t('backup')}</h2>
@@ -1590,6 +1613,26 @@ function summaryText(m,players){
   if(np.length)out.push('',t('notPlayingLine')+np.map(p=>p.name).join(', '));
   return out.join('\n');
 }
+/* ---------- share a team setup with another delegate (copy/paste through WhatsApp) ----------
+   The message carries "PT1:" + base64(JSON). Player ids travel along, so an update matches the same players. */
+const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s)));
+function teamCode(){const tm=S.team;return 'PT1:'+b64e(JSON.stringify({v:1,team:{id:tm.id,name:tm.name,fixedNums:!!tm.fixedNums,settings:tm.settings,shirts:tm.shirts||[],
+  players:tm.players.map(p=>({id:p.id,name:p.name,num:p.num||'',size:p.size||'',pos:p.pos||[],pin:!!p.pin}))}}));}
+function shareTeam(){const tm=S.team;shareText(t('shareTeamMsg',{x:tName(tm),n:tm.players.length,s:(tm.shirts||[]).length,imp:t('importTeam')})+'\n\n'+teamCode());}
+function importTeam(txt){
+  let d=null;try{const mm=String(txt||'').replace(/\s+/g,'').match(/PT1:([A-Za-z0-9+/=]+)/);if(mm)d=JSON.parse(b64d(mm[1]));}catch(e){d=null;}
+  const it=d&&d.team;if(!it||!Array.isArray(it.players)){toast(t('importTeamBad'));return;}
+  const incoming=fixTeam(it);
+  const apply=tm=>{tm.name=incoming.name;tm.settings=incoming.settings;tm.shirts=incoming.shirts;tm.fixedNums=!!it.fixedNums;
+    incoming.players.forEach(np=>{const op=tm.players.find(p=>p.id===np.id)||tm.players.find(p=>normName(p.name)===normName(np.name));
+      if(op)Object.assign(op,{name:np.name,num:np.num,size:np.size,pos:np.pos,pin:np.pin});else tm.players.push(np);});};
+  const mine=[S.team,...S.teams.map(x=>x.team)].find(x=>x.id===incoming.id);
+  if(mine){ask(t('importTeamUpdQ',{x:tName(mine)}),t('updateBtn'),()=>{apply(mine);save();render();toast(t('importTeamUpd',{x:tName(mine)}));});return;}
+  const m=G();if(m&&m.runStart){toast(t('noSwitchRunning'));return;}
+  if(!S.team.players.length&&!S.history.length&&!S.game){S.team=incoming;}
+  else{S.teams.push({team:S.team,game:S.game,history:S.history});S.team=incoming;S.game=null;S.history=[];}
+  sel=null;undoStack=[];histSel=null;editPid=null;tab='team';save();render();toast(t('importTeamNew',{x:tName(incoming),n:incoming.players.length}));
+}
 async function shareText(text){
   try{if(navigator.share){await navigator.share({text});return;}}catch(e){if(e&&e.name==='AbortError')return;}
   try{await navigator.clipboard.writeText(text);toast(t('copied'));}
@@ -1647,6 +1690,8 @@ document.addEventListener('click',e=>{
     case 'otherapply':{const o=parseOther($('#inOther').value);if(!o.players.length&&!o.shirts.length){toast(t('otherBad'));break;}applyOther(m,o);save();render();toast(t('otherOk'));break;}
     case 'reshuffle':m.shirtLock={};if(m.step!=='prep'&&!m.started)applyShirts(m);save();render();toast(t('reshuffled'));break;
     case 'newteam':newTeam();break;
+    case 'shareteam':shareTeam();break;
+    case 'importteam':importTeam($('#inTeamCode').value);break;
     case 'delteam':deleteTeam();break;
     case 'otherclear':m.other=null;save();render();break;
     case 'sharesel':assignShirts(m);shareText(selShareText(m));break;
@@ -1710,7 +1755,7 @@ async function askPersist(){
     if(tab==='team')renderTeam();
   }catch(e){}
 }
-function backupName(){const n=(S.team.name||'team').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'team';return'playing-time-'+n+'-'+today()+'.json';}
+function backupName(){const n=(S.team.name||'team').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'team';return'team-delegate-'+n+'-'+today()+'.json';}
 async function exportBackup(){
   const data=clone(S);delete data.lastBackup;
   const blob=new Blob([JSON.stringify({app:'playing-time',v:2,date:today(),exported:new Date().toISOString(),data},null,1)],{type:'application/json'});

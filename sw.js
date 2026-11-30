@@ -1,7 +1,7 @@
 // Bump this version whenever you change index.html, so phones pick up the update.
-const CACHE = 'playing-time-v21';
+const CACHE = 'playing-time-v23';
 const FONTS = 'playing-time-fonts';
-const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icon-maskable-512.png'];
 
 // Fetch past the browser's HTTP cache (GitHub Pages lets browsers keep files for 10 minutes),
 // so a new version is picked up right away.
