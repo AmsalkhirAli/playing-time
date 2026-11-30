@@ -150,6 +150,8 @@ h3 span{font-family:"Barlow",sans-serif;font-size:14px;font-weight:500;color:var
 .r-GK{background:#d39b14!important}.r-DEF{background:#2f6fca!important}.r-MID{background:var(--on)!important}.r-ATT{background:#d0573a!important}.row2 .btn{flex:1 1 140px}
 .empty{text-align:center;color:var(--muted);padding:40px 16px}
 
+.bnr{border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px;line-height:1.4;background:#fdf0c8;color:#5b4300;border:1px solid #e9c760}
+.bnr .btn{margin-top:6px}.bnr .linkbtn{color:#5b4300;font-weight:600}
 .note{border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:15px;background:var(--surface2)}
 .note.warn{background:var(--bench-soft)}
 .note b{font-weight:600}
@@ -326,6 +328,7 @@ label.lbl{display:block;font-size:14px;color:var(--muted);margin:0 0 4px}
   </nav>
 </header>
 <main>
+  <div id="banner" hidden></div>
   <section class="tab" id="tab-team" hidden></section>
   <section class="tab" id="tab-game" hidden></section>
   <section class="tab" id="tab-stats" hidden>
@@ -353,6 +356,8 @@ en:{
   otherBad:'No players or shirt numbers found in that text.',otherUnknown:'Not in your squad: {x}',otherDefault:'other team',inOther:'with {t}',otherOk:'Other team’s selection applied',
   tardyBtn:'Late: starts on the bench',tardyTxt:'late – starts on the bench',tardyOff:'Not late after all',
   reshuffle:'Hand out all shirts again',reshuffled:'Shirts handed out again',
+  bkAfterQ:'Game saved. Make a backup now? If this phone gets lost or wiped, you keep everything.',bkLater:'Later',bkNever:'⚠️ No backup yet. If this phone is lost or wiped, all data is gone.',bkOld:'⚠️ Last backup {n} days ago.',bkNow:'Back up now',
+  iosWarn:'⚠️ You’re using the app in Safari. Safari can wipe the data and keeps it apart from the home-screen app. Tap Share ⬆️ → “Add to Home Screen” and always open the app from there.',hideBtn:'Hide',
   gkHint:'Tap 🧤 next to a player to select him as keeper: he gets a keeper shirt and starts in goal.',shirtGk:'Keeper shirt',gkName:'keeper',
   prepH:'Selection',prepHint:'Tap the players selected for this game. Each one gets a shirt in his size, with the same number as before when possible.',
   prepNoShirts:'Add the club shirts (number and size) in the Team tab and the app hands out the numbers for you.',selN:'<b>{n}</b> selected',shirtsN:'{n} shirts',noShirt:'no shirt',
@@ -436,6 +441,8 @@ nl:{
   otherBad:'Geen spelers of rugnummers gevonden in die tekst.',otherUnknown:'Niet in jouw kern: {x}',otherDefault:'andere ploeg',inOther:'bij {t}',otherOk:'Selectie andere ploeg toegepast',
   tardyBtn:'Te laat: start op de bank',tardyTxt:'te laat – start op de bank',tardyOff:'Toch niet te laat',
   reshuffle:'Alle truitjes opnieuw verdelen',reshuffled:'Truitjes opnieuw verdeeld',
+  bkAfterQ:'Wedstrijd bewaard. Nu een back-up maken? Als deze telefoon verloren of gewist wordt, hou je alles.',bkLater:'Later',bkNever:'⚠️ Nog geen back-up. Als deze telefoon verloren of gewist wordt, zijn alle gegevens weg.',bkOld:'⚠️ Laatste back-up {n} dagen geleden.',bkNow:'Nu back-uppen',
+  iosWarn:'⚠️ Je gebruikt de app in Safari. Safari kan de gegevens wissen en houdt ze apart van de app op je beginscherm. Tik op Deel ⬆️ → “Zet op beginscherm” en open de app altijd van daar.',hideBtn:'Verbergen',
   gkHint:'Tik op 🧤 naast een speler om hem als keeper te selecteren: hij krijgt een keepertruitje en start in doel.',shirtGk:'Keepertruitje',gkName:'keeper',
   prepH:'Selectie',prepHint:'Tik op de spelers die geselecteerd zijn voor deze wedstrijd. Elke speler krijgt een truitje in zijn maat, met hetzelfde nummer als vorige keer als dat kan.',
   prepNoShirts:'Voeg de clubtruitjes (nummer en maat) toe in het tabblad Team, dan deelt de app de nummers voor je uit.',selN:'<b>{n}</b> geselecteerd',shirtsN:'{n} truitjes',noShirt:'geen truitje',
@@ -519,6 +526,8 @@ fr:{
   otherBad:'Aucun joueur ni numéro trouvé dans ce texte.',otherUnknown:'Pas dans votre noyau : {x}',otherDefault:'autre équipe',inOther:'chez {t}',otherOk:'Sélection de l’autre équipe appliquée',
   tardyBtn:'En retard : commence sur le banc',tardyTxt:'en retard – commence sur le banc',tardyOff:'Finalement pas en retard',
   reshuffle:'Redistribuer tous les maillots',reshuffled:'Maillots redistribués',
+  bkAfterQ:'Match enregistré. Faire une sauvegarde maintenant ? Si ce téléphone est perdu ou effacé, vous gardez tout.',bkLater:'Plus tard',bkNever:'⚠️ Pas encore de sauvegarde. Si ce téléphone est perdu ou effacé, toutes les données sont perdues.',bkOld:'⚠️ Dernière sauvegarde il y a {n} jours.',bkNow:'Sauvegarder',
+  iosWarn:'⚠️ Vous utilisez l’app dans Safari. Safari peut effacer les données et les garde séparées de l’app sur l’écran d’accueil. Touchez Partager ⬆️ → « Sur l’écran d’accueil » et ouvrez toujours l’app depuis là.',hideBtn:'Masquer',
   gkHint:'Touchez 🧤 à côté d’un joueur pour le sélectionner comme gardien : il reçoit un maillot de gardien et commence dans le but.',shirtGk:'Maillot de gardien',gkName:'gardien',
   prepH:'Sélection',prepHint:'Touchez les joueurs sélectionnés pour ce match. Chacun reçoit un maillot à sa taille, avec le même numéro que la dernière fois si possible.',
   prepNoShirts:'Ajoutez les maillots du club (numéro et taille) dans l’onglet Équipe et l’app distribue les numéros pour vous.',selN:'<b>{n}</b> sélectionnés',shirtsN:'{n} maillots',noShirt:'pas de maillot',
@@ -925,6 +934,7 @@ function endPeriod(){
   else{m.period++;m.base=end;m.accum=0;m.periodStarts.push(end);m.onPitch.forEach(id=>m.stints.push({pid:id,period:m.period,s:end,e:null,pos:m.pos[id]||null,r:m.pos[id]?roleOf(m,m.pos[id]):null}));}
   if(m.finished){tab='stats';histSel=null;}
   save();render();
+  if(m.finished)ask(t('bkAfterQ'),t('bkNow'),exportBackup,t('bkLater'));
 }
 function autoLineup(){
   const m=G();if(!m||m.runStart||m.finished)return;
@@ -979,7 +989,7 @@ function beep(){try{if(!actx)return;const t0=actx.currentTime+0.05;[0,0.35,0.7].
 function buzz(){try{navigator.vibrate&&navigator.vibrate([400,150,400]);}catch(e){}beep();}
 let toastT;function toast(s){const el=$('#toast');el.textContent=s;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,1800);}
 let confirmCb=null;
-function ask(text,yesLabel,cb){$('#mText').textContent=text;$('#mYes').textContent=yesLabel||t('ok');confirmCb=cb;$('#modal').hidden=false;}
+function ask(text,yesLabel,cb,noLabel){$('#mText').textContent=text;$('#mYes').textContent=yesLabel||t('ok');$('#mNo').textContent=noLabel||t('cancel');confirmCb=cb;$('#modal').hidden=false;}
 $('#mNo').onclick=()=>{$('#modal').hidden=true;confirmCb=null;};
 $('#mYes').onclick=()=>{$('#modal').hidden=true;const c=confirmCb;confirmCb=null;c&&c();};
 function sheet(title,items){sheetItems=items;$('#shT').textContent=title;$('#shB').innerHTML=items.map((it,i)=>`<button class="btn" data-sh="${i}">${esc(it.label)}</button>`).join('');$('#sheet').hidden=false;}
@@ -1002,8 +1012,22 @@ function render(){
   if(tab==='game')renderGame();
   if(tab==='stats')renderStats();
   if(tab==='history')renderHistory();
+  renderBanner();
   renderSelbar();
   updateLive();
+}
+/* Data lives only on this phone: nag about backups, and warn iPhone users running in Safari
+   (Safari can wipe site data and keeps it apart from the home-screen app). */
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isStandalone=()=>navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+let hideIosWarn=false;
+function daysSince(d){return Math.floor((new Date(today()+'T12:00')-new Date(d+'T12:00'))/864e5);}
+function renderBanner(){
+  const el=$('#banner'),m=G(),busy=m&&m.started&&!m.finished;let x='';
+  if(isIOS&&!isStandalone()&&!hideIosWarn)x+=`<div class="bnr">${t('iosWarn')} <button class="linkbtn" data-act="hideios">${t('hideBtn')}</button></div>`;
+  const hasData=S.team.players.length&&(S.history.length||(m&&m.finished)),age=S.lastBackup?daysSince(S.lastBackup):null;
+  if(!busy&&hasData&&(age==null||age>7)&&tab!=='team')x+=`<div class="bnr">${age==null?t('bkNever'):t('bkOld',{n:age})} <button class="btn sm primary" data-act="export">${t('bkNow')}</button></div>`;
+  el.innerHTML=x;el.hidden=!x;
 }
 function renderHeader(){
   const m=G(),bS=$('#bStart'),bN=$('#bNext'),s=$('#state');
@@ -1437,6 +1461,7 @@ document.addEventListener('click',e=>{
     case 'histback':histSel=null;render();break;
     case 'sharehist':{const h=S.history.find(x=>x.id===histSel);if(h)shareText(summaryText(h,h.players||[]));break;}
     case 'export':exportBackup();break;
+    case 'hideios':hideIosWarn=true;render();break;
     case 'import':{const f=$('#inImport');f.value='';f.click();break;}
     case 'delhist':ask(t('delHistQ'),t('deleteBtn'),()=>{S.history=S.history.filter(h=>h.id!==histSel);if(G()&&G().id===histSel)S.game=null;histSel=null;save();render();});break;
   }
